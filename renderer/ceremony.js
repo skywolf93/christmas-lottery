@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════
    ceremony.js — Santa 抽签仪式（动漫改版 v2 · Q13 时序，不跳过）
-   入场 → 丢签 1.2s → 伸手搅动 2s → 悬念 1.6s（名字快闪） → 抽出举签 1.5s
+   入场 → 丢签 1.2s → 伸手搅动 2s → 悬念 0.8s → 抽出举签 1.5s
    → 顶部横幅+名字+奖章+彩带 ~4s → 谢幕
    视觉现状：静态占位（santa-chibi.webp + DOM 袋/签/手），
    Wan2.2 clip 就绪后换帧序列（相位切换复用本状态机）。
@@ -70,47 +70,6 @@ window.Ceremony = (() => {
     document.getElementById('santa-wrap').classList.remove('clip-on');
   }
 
-  /* ── 悬念名字快闪（Santa 化 2026-12-10 Zac 批准：滚轮窗悬念搬全屏）──
-     悬念相位聚光下候选名字快速闪动并减速，lift 前淡出交棒；
-     candidates 缺失/为空 → 静默跳过（仪式节奏不变）。代数计数器防旧定时器跨轮误清。 */
-  const suspEl = document.getElementById('cer-susp');
-  let suspRaf = null, suspGen = 0;
-  function suspStop() {
-    suspGen++;
-    if (suspRaf) { cancelAnimationFrame(suspRaf); suspRaf = null; }
-    if (suspEl) { suspEl.classList.remove('on'); suspEl.textContent = ''; }
-  }
-  function suspFlick(cands) {
-    if (!suspEl) return;
-    const list = (Array.isArray(cands) ? cands : []).filter((s) => s && String(s).trim());
-    if (!list.length) return;
-    const gen = ++suspGen;
-    const t0 = performance.now(), total = 1600, fadeAt = total - 240;
-    let last = -1e9;
-    suspEl.classList.add('on');
-    function tick(now) {
-      if (gen !== suspGen) return;
-      suspRaf = null;
-      const e = now - t0;
-      if (e >= fadeAt) {
-        suspEl.classList.remove('on');
-        setTimeout(() => { if (gen === suspGen) suspEl.textContent = ''; }, 260);
-        return;
-      }
-      const k = e / total;
-      const interval = 55 + k * k * 300; // 55ms → ~355ms 减速
-      if (now - last >= interval) {
-        last = now;
-        const nm = list[(Math.random() * list.length) | 0];
-        suspEl.textContent = nm;
-        const L = Array.from(String(nm)).length;
-        suspEl.style.fontSize = (L > 10 ? Math.max(30, Math.floor(640 / L)) : 56) + 'px';
-      }
-      suspRaf = requestAnimationFrame(tick);
-    }
-    suspRaf = requestAnimationFrame(tick);
-  }
-
   let busy = false;
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -148,7 +107,6 @@ window.Ceremony = (() => {
     hand.classList.remove('stir');
     root.classList.remove('name-on');
     clipReset();
-    suspStop();
   }
 
   async function run(opts) {
@@ -198,11 +156,10 @@ window.Ceremony = (() => {
     hand.classList.remove('stir');
     sack.classList.remove('wobble');
 
-    /* cue 3：悬念 1.6s（画面收暗 + 倒吸气 + 候选名字快闪——Santa 化接管滚轮窗悬念） */
+    /* cue 3：悬念 0.8s（画面收暗 + 倒吸气） */
     setPhase('suspense');
     Sound.gasp();
-    suspFlick(opts.candidates);
-    await wait(1600);
+    await wait(800);
 
     /* cue 4：抽出举签 1.5s（手到袋口抽出的同时签升起，与 clip 抬手同步） */
     setPhase('lift');

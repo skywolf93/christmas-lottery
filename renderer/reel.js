@@ -5,12 +5,6 @@
    ═══════════════════════════════════════════════════════════ */
 window.Reel = (() => {
   const cvs = document.getElementById('reel');
-  if (!cvs) {
-    // Santa 化（2026-12-10 Zac 批准）：滚轮窗随机台改造移除，模块降级为 no-op（同 tree.js 模式）。
-    // 将来若恢复滚轮窗，去掉本守卫即可；app.js 侧 Reel.* 调用无需变动。
-    const noop = () => {};
-    return { init: noop, spin: noop, setIdle: noop, resize: noop };
-  }
   const ctx = cvs.getContext('2d');
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const TAU = Math.PI * 2;
