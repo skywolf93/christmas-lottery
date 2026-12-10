@@ -170,3 +170,12 @@
 @media (prefers-reduced-motion: reduce) {
   #ceremony[data-phase="suspense"] .sack-mouth, .sack.wobble { animation: none !important; }
 }
+
+/* ── M4 stage 2：3D Santa 仪式容器（mode3d 时替代 webp 层 + DOM 袋/手） ── */
+#ceremony .cer-santa3d { position: absolute; left: 50%; top: 63%;
+  transform: translate(-50%, -50%); width: 56vh; height: 66vh;
+  z-index: 1; opacity: 0; transition: opacity 0.45s ease; pointer-events: none; }
+#ceremony .cer-santa3d.on { opacity: 1; }
+#ceremony.mode3d .santa-wrap,
+#ceremony.mode3d #sack,
+#ceremony.mode3d #santa-hand { display: none !important; }

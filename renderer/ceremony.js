@@ -19,6 +19,14 @@ window.Ceremony = (() => {
   const medal = document.getElementById('cer-medal');
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* M4 stage 2：3D Santa 容器 + 懒初始化（首次 run 才读 GLB，不拖启动） */
+  const cer3dEl = document.getElementById('santa3d-cer');
+  let s3dInitP = null, s3d = false;
+  function ensure3D() {
+    if (!s3dInitP && window.Santa3D && cer3dEl) s3dInitP = window.Santa3D.init({ container: cer3dEl });
+    return s3dInitP;
+  }
+
   /* ── Santa clip 帧序列播放器（Wan2.2 + isnet 抠图 · 81 帧 @16fps ≈5.06s）──
      相位映射：toss/stir/lift ↔ 同名序列；相位激活时从 0 帧按 16fps 播一遍，
      播完 hold 末帧直到相位推进；相位边界双层叠放 ~350ms opacity crossfade。
@@ -106,6 +114,8 @@ window.Ceremony = (() => {
     sack.classList.remove('wobble');
     hand.classList.remove('stir');
     root.classList.remove('name-on');
+    root.classList.remove('mode3d');
+    if (cer3dEl) cer3dEl.classList.remove('on');
     clipReset();
   }
 
@@ -134,23 +144,31 @@ window.Ceremony = (() => {
       return;
     }
 
+    /* 3D 探测（≤2.5s）：就绪则整场仪式接管视觉，否则回退 webp 帧序列 */
+    s3d = false;
+    const initP = ensure3D();
+    if (initP) {
+      const ok = await Promise.race([initP.then(() => window.Santa3D.ready), wait(2500).then(() => false)]);
+      s3d = !!ok;
+      if (s3d) { root.classList.add('mode3d'); cer3dEl.classList.add('on'); }
+    }
+
     /* cue 0：Santa 抱袋登场 */
     setPhase('enter');
+    if (s3d) window.Santa3D.crossfadeTo('wave_loop', true);
     Sound.click();
     await wait(500);
 
     /* cue 1：丢签 2.0s（签弧线路进袋口 + Santa 手回落，clip 完整播完） */
     setPhase('toss');
-    playClip('toss', 2600, 80);
+    if (s3d) window.Santa3D.crossfadeTo('offer_gift', true); else playClip('toss', 2600, 80);
     Sound.toss();
     slipFly.classList.add('go');
     await wait(2600);
 
     /* cue 2：伸手搅动 2s（ mitten 绕圈 + 袋身晃动 + 布料摩擦声） */
     setPhase('stir');
-    playClip('stir', 2600, 80);
-    hand.classList.add('stir');
-    sack.classList.add('wobble');
+    if (!s3d) { playClip('stir', 2600, 80); hand.classList.add('stir'); sack.classList.add('wobble'); }
     Sound.stir(2.6);
     await wait(2600);
     hand.classList.remove('stir');
@@ -163,7 +181,7 @@ window.Ceremony = (() => {
 
     /* cue 4：抽出举签 1.5s（手到袋口抽出的同时签升起，与 clip 抬手同步） */
     setPhase('lift');
-    playClip('lift', 1600, 32);
+    if (s3d) window.Santa3D.crossfadeTo('celebrate', true); else playClip('lift', 1600, 32);
     slipDraw.classList.add('rise');
     Sound.sparkle();
     await wait(1600);
