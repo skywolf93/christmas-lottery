@@ -1,1 +1,0 @@
-(self.webpackChunk=self.webpackChunk||[]).push([[56714],{13004:(e,a,u)=>{u.r(a),u.d(a,{SuperhumanGoHome:()=>n});var n,o=u(68060),m=u(90952),h=u(7664);!function(e){e.page=(0,m.Hw)({name:"superhuman-go-home",domain:o.aT},[...h.M.newLayoutRules,h.M.iframeHostRule])}(n||(n={}))}}]);

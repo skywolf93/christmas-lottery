@@ -1,1 +1,0 @@
-function e(e){let t=e instanceof Error?e.message:typeof e==`string`?e:``;if(!/failed to fetch|networkerror|network request failed|load failed/i.test(t))return;let n=typeof navigator<`u`&&navigator.onLine===!1?`网络已断开，请检查网络连接后重试`:`网络连接失败，请检查网络连接后重试`;return globalThis.i18n?.(n)||n}export{e as t};

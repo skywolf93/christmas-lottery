@@ -1,1 +1,0 @@
-import{o as e}from"./sync-BglU0OZa.js";function t(t,n){let r=0,i,a=()=>{r++,i=void 0};return{run:async(o,s=!1)=>{s&&a();let c=n();if(!c||s){await o();return}let l=r,[u,d]=await e();if(l!==r||n()!==c)return;if(u||!d?.stores)throw Error(u||`同步摘要读取失败`);let f=d.stores[t]?.hash??null;i?.owner===c&&i.hash===f||(await o(),l===r&&n()===c&&(i={owner:c,hash:f}))},invalidate:a}}export{t};

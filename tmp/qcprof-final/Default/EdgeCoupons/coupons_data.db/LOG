@@ -1,5 +1,0 @@
-2026/12/09-01:46:58.186 5ad0 Creating DB C:\Users\user\.openclaw\workspace\christmas-lottery\tmp\qcprof-final\Default\EdgeCoupons/coupons_data.db since it was missing.
-2026/12/09-01:46:58.191 5ad0 Reusing MANIFEST C:\Users\user\.openclaw\workspace\christmas-lottery\tmp\qcprof-final\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
-2026/12/09-01:46:58.244 95ac Level-0 table #5: started
-2026/12/09-01:46:58.246 95ac Level-0 table #5: 683273 bytes OK
-2026/12/09-01:46:58.247 95ac Delete type=0 #3

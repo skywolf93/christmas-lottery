@@ -1,1 +1,0 @@
-(self.webpackChunk=self.webpackChunk||[]).push([[21353],{34839:(a,e,n)=>{function t(a){a.languages.arff={comment:/%.*/,string:{pattern:/(["'])(?:\\.|(?!\1)[^\\\r\n])*\1/,greedy:!0},keyword:/@(?:attribute|data|end|relation)\b/i,number:/\b\d+(?:\.\d+)?\b/,punctuation:/[{},]/}}n.r(e),n.d(e,{default:()=>t}),t.displayName="arff",t.aliases=[]}}]);

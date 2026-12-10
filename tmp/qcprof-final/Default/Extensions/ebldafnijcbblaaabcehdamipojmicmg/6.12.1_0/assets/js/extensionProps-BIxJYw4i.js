@@ -1,1 +1,0 @@
-function e(){return typeof globalThis<`u`&&!globalThis._EXT_PROPS__&&(globalThis._EXT_PROPS__={}),typeof globalThis<`u`?globalThis._EXT_PROPS__:void 0}function t(t){return e()?.[t]}var n=()=>t(`position`)===`inner`,r=()=>t(`position`)===`sider`,i=()=>t(`position`)===`background`;export{n,r,i as t};

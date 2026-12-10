@@ -1,1 +1,0 @@
-import{t as e}from"./env-DM6AyrLb.js";import{p as t}from"./utils-SxAO8-Zv.js";import{n}from"./ajax-Cze-RAe2.js";t(n.jsonp);var r=async()=>{try{return[null,(await n.get(`${e}search/adid`,null,{_single:!0,_delay:100}))?.data||{baidu:void 0,expireTime:void 0}]}catch(e){return[e]}};export{r as getAdId};

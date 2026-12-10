@@ -1,5 +1,0 @@
-﻿STATE {"chips":1,"drawn":"1","pool":"0","hasSound":true}
-RATTLE_MS undefined
-CONSOLE {}
-SHOT 50-smoke-102.png
-DONE

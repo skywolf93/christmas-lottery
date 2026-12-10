@@ -1,1 +1,0 @@
-(self.webpackChunk=self.webpackChunk||[]).push([[8618],{22604:(e,n,a)=>{a.r(n),a.d(n,{WSIB:()=>s});var s,i=a(68060),o=a(90952),r=a(7664);!function(e){const n=r.M.newLayoutRules;e.page=(0,o.Hw)({name:"wsib",domain:i.VJ,forceIntegrationEntirelyInsideIframe:!0},n)}(s||(s={}))}}]);

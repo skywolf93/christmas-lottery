@@ -1,1 +1,0 @@
-import{t as e}from"./env-DM6AyrLb.js";import{n as t}from"./ajax-Cze-RAe2.js";function n(e){if(e?.code===0)return e.data;throw Error(e?.message||`功能权限请求失败`)}async function r(){return n(await t.get(`${e}features/access`,null,{_authOption:!0,_delay:0}))}export{r as fetchFeatureAccess};

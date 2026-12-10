@@ -1,1 +1,0 @@
-(self.webpackChunk=self.webpackChunk||[]).push([[19688],{73250:(e,m,a)=>{function t(e){e.languages.git={comment:/^#.*/m,deleted:/^[-–].*/m,inserted:/^\+.*/m,string:/("|')(?:\\.|(?!\1)[^\\\r\n])*\1/,command:{pattern:/^.*\$ git .*$/m,inside:{parameter:/\s--?\w+/}},coord:/^@@.*@@$/m,"commit-sha1":/^commit \w{40}$/m}}a.r(m),a.d(m,{default:()=>t}),t.displayName="git",t.aliases=[]}}]);

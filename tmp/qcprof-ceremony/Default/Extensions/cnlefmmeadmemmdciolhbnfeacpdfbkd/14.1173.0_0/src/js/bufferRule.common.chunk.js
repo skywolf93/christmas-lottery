@@ -1,1 +1,0 @@
-(self.webpackChunk=self.webpackChunk||[]).push([[40495],{50775:(e,n,r)=>{r.r(n),r.d(n,{Buffer:()=>a});var a,i=r(61814),c=r(41248),f=r(15127),u=r(20523),p=r(68060),s=r(90952);!function(e){e.page=(0,s.Hw)({name:"buffer",domain:p.QO},[i.n.generic(e=>({genericOpts:{}})),c.Xr.generic(e=>({genericOpts:{validationRules:[...f.Q,(0,u.wM)(20)]}}))])}(a||(a={}))}}]);

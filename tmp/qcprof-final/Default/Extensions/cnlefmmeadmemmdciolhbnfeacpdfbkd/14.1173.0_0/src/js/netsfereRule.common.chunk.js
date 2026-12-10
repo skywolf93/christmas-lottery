@@ -1,1 +1,0 @@
-(self.webpackChunk=self.webpackChunk||[]).push([[91837],{77741:(e,a,n)=>{n.r(a),n.d(a,{Netsfere:()=>t});var t,i=n(17169),r=n(50119),s=n(15127),d=n(68060),f=n(90952);!function(e){e.page=(0,f.Hw)({name:"netsfere",domain:d.Av},[r.c.textarea("Netsfere",e=>({validationRules:s.Q,createLayout:()=>new i.K3(e.field,{pretendFieldPositioned:!0})}))])}(t||(t={}))}}]);

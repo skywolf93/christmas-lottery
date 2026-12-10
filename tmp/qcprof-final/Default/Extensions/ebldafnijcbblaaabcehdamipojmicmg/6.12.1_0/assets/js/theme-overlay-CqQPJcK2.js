@@ -1,1 +1,0 @@
-import{t as e}from"./cloneDeep-Br221bY1.js";function t(t){if(!t.themeOverlay)return t;let n=e(t);return n.visualSettings.backgroundType=`image`,n.contentSource.imageIdentifier=t.themeOverlay.wallpaperId,n.contentSource.imageSourceUrl=t.themeOverlay.src,n.contentSource.resourceRef=t.themeOverlay.resourceRef,n}export{t};

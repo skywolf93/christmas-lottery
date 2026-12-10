@@ -1,1 +1,0 @@
-import{Tt as e,V as t,d as n,s as r}from"./vendor-vue-DWPVDMYX.js";import{t as i}from"./vue-global-variable-D0MFc-XJ.js";import{t as a}from"./pinia-QMkiu7_I.js";import o from"./home-yH6QUWiv.js";r();function s(r,s){let c=e({...s}),l=n({render:()=>t(o,c)});return i(l),l.use(a),l.mount(r),{onChangeState:e=>Object.assign(c,e),unmount:()=>l.unmount()}}export{s as mountHome};

@@ -1,1 +1,0 @@
-import{s as e,t}from"./light-DpwAPC3D.js";import{t as n}from"./light-0uzp6MtM.js";import{t as r}from"./light-mYHq7J0v.js";function i(e){let{boxShadow2:t}=e;return{menuBoxShadow:t}}var a=e({name:`AutoComplete`,common:t,peers:{InternalSelectMenu:n,Input:r},self:i});export{i as n,a as t};

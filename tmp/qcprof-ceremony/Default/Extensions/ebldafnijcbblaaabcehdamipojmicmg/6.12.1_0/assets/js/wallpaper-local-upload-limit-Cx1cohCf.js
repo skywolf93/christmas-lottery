@@ -1,1 +1,0 @@
-function e(e,t){let n=t?200:50;return e<=n*1024*1024?null:t?`视频不能超过${n}M`:`图片不能超过${n}M`}export{e as t};

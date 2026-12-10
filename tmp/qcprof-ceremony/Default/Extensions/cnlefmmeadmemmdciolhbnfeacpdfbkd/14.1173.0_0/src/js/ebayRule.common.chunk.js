@@ -1,1 +1,0 @@
-(self.webpackChunk=self.webpackChunk||[]).push([[49326],{69540:(a,e,n)=>{n.r(e),n.d(e,{Ebay:()=>u});var u,t=n(87530),b=n(50119),c=n(90952),w=n(7664),y=n(68060);!function(a){a.page=(0,c.Hw)({name:"ebay",domain:y.V1},[b.c.textarea("Ebay",()=>({createLayout:a=>new t.D(a)})),...w.M.newLayoutRules])}(u||(u={}))}}]);

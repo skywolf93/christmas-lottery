@@ -1,1 +1,0 @@
-(self.webpackChunk=self.webpackChunk||[]).push([[70347],{68627:(a,e,n)=>{n.r(e),n.d(e,{default:()=>s});const s={"contextualPrompts.loading.creatingSuggestions":"Criando sugestões personalizadas...","contextualPrompts.loading.tailoringHelp":"Personalizando a ajuda..."}}}]);

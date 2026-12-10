@@ -1,1 +1,0 @@
-import{Dt as e,O as t,s as n}from"./vendor-vue-DWPVDMYX.js";n();var r=(n,r,i)=>{let a=e(n);return r.onChangeState=e=>{a.value={...e}},{propsState:a,HomeComp:t(()=>i?i[a.value.size]||(console.warn(`⚠️ Widget 尺寸 '${a.value.size}' 没有对应的组件，尝试回退`),i.m||i.s||null):null)}};export{r as t};

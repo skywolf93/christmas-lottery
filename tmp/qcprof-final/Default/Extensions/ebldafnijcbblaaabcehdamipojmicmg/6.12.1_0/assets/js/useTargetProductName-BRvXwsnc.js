@@ -1,1 +1,0 @@
-import{t as e}from"./movetab-H88ITo5y.js";import{O as t,s as n}from"./vendor-vue-DWPVDMYX.js";import{t as r}from"./i18n-CqMyae0k.js";n();function i(t=r.value){return t===`en-US`?e.extensionNameEn:e.extensionName}function a(){return t(()=>i(r.value))}export{a as n,i as t};

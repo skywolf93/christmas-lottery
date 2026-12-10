@@ -1,1 +1,0 @@
-(function(){(function(){chrome.runtime.onMessage.addListener((e,t,n)=>!1)})()})();

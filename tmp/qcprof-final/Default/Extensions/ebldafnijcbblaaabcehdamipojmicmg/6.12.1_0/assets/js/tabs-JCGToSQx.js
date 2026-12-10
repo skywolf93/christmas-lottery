@@ -1,1 +1,0 @@
-var e=((...e)=>chrome.tabs.create(...e)),t=((...e)=>chrome.tabs.update(...e)),n=((...e)=>chrome.tabs.getCurrent(...e));export{n,t as r,e as t};

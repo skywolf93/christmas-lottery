@@ -1,1 +1,0 @@
-var e=`ss`,t=2001,n=(t,n)=>n||(t?`${e}-${t}`:e),r=()=>t++,i=(e=2e3)=>{let t=e,n=document.querySelectorAll(`*`);for(let e of n){let n=window.getComputedStyle(e).zIndex;if(n!==`auto`&&n!==``){let e=parseInt(n,10);!isNaN(e)&&e>t&&(t=e)}}return t+10};export{t as i,n,r,i as t};

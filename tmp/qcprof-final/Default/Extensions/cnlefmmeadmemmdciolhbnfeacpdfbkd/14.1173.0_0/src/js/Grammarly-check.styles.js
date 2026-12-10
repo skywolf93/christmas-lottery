@@ -1,1 +1,0 @@
-window.GR_RESOURCE_ROOT=window.chrome.runtime.getURL(""),window.GR_INLINE_STYLES="";

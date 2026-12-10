@@ -1,1 +1,0 @@
-(self.webpackChunk=self.webpackChunk||[]).push([[99903],{43969:(e,n,a)=>{a.r(n),a.d(n,{WordCounter:()=>o});var o,r=a(3277),t=a(17169),u=a(50119),d=a(90952),c=a(68060);!function(e){e.page=(0,d.Hw)({domain:c.WN,name:"wordcounter"},[u.c.textarea("WordCounter",e=>({createLayout:()=>new t.K3(e.field,{gbuttonMinPadding:r.SG})}))])}(o||(o={}))}}]);

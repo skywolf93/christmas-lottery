@@ -1,6 +1,0 @@
-2026/12/09-01:46:34.910 879c Creating DB C:\Users\user\.openclaw\workspace\christmas-lottery\tmp\qcprof-ceremony\Default\IndexedDB\chrome-extension_cnlefmmeadmemmdciolhbnfeacpdfbkd_0.indexeddb.leveldb since it was missing.
-2026/12/09-01:46:34.915 879c Reusing MANIFEST C:\Users\user\.openclaw\workspace\christmas-lottery\tmp\qcprof-ceremony\Default\IndexedDB\chrome-extension_cnlefmmeadmemmdciolhbnfeacpdfbkd_0.indexeddb.leveldb/MANIFEST-000001
-2026/12/09-01:46:37.823 2408 Level-0 table #5: started
-2026/12/09-01:46:37.825 2408 Level-0 table #5: 4202 bytes OK
-2026/12/09-01:46:37.826 2408 Delete type=0 #3
-2026/12/09-01:46:37.827 5278 Manual compaction at level-0 from '\x00\x01\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x02\x00\x00\x00' @ 0 : 0; will stop at (end)

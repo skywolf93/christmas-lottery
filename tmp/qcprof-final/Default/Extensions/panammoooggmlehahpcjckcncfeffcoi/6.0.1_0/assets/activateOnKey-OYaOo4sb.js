@@ -1,1 +1,0 @@
-function e(e){return function(t){t.target===t.currentTarget&&(t.key===`Enter`||t.key===` `)&&(t.preventDefault(),e())}}export{e as t};

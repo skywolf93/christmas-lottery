@@ -1,1 +1,0 @@
-import{r as e}from"./rolldown-runtime-CMxvf4Kt.js";import{t}from"./env-DM6AyrLb.js";import{n}from"./ajax-Cze-RAe2.js";var r=e({getQuotaOverview:()=>i});async function i(){try{let e=await n.get(`${t}quota/overview`,{},{_auth:!0});return e.code===0&&e.data?[null,e.data]:[e.message||`获取配额信息失败`,null]}catch(e){return[e?.message||`网络错误`,null]}}export{r as n,i as t};
