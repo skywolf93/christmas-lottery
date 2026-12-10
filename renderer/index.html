@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: blob:; connect-src 'self' data: blob:">
 <title>圣诞抽奖 · Christmas Lucky Draw</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="scene-draw.css">
@@ -259,6 +259,8 @@
   </div>
 </div>
 
+<script src="vendor/santa3d-bundle.js"></script>
+<script src="santa3d.js"></script>
 <script src="music.js"></script>
 <script src="scene.js"></script>
 <script src="reel.js"></script>

@@ -4,12 +4,17 @@
   "version": "1.2.7",
   "description": "Christmas Lucky Draw - festive party raffle desktop app",
   "main": "main.js",
+  "scripts": {
+    "bundle3d": "esbuild tools/santa3d-entry.js --bundle --outfile=renderer/vendor/santa3d-bundle.js --format=iife --minify --log-level=warning"
+  },
   "private": true,
   "author": "ApogeeX",
   "license": "UNLICENSED",
   "devDependencies": {
     "electron": "^33.2.0",
-    "electron-builder": "^25.1.8"
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
   },
   "build": {
     "appId": "pro.apogeex.christmas-lottery",

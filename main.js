@@ -79,6 +79,15 @@ ipcMain.handle('state:save', (_event, data) => {
 
 ipcMain.handle('app:version', () => app.getVersion());
 
+/* M4: santa3d 实时渲染的 GLB 二进制（renderer 无 fetch file:// 权限，走 IPC） */
+ipcMain.handle('santa3d:glb', () => {
+  try {
+    return fs.readFileSync(path.join(__dirname, 'renderer', 'assets', 'santa3d', 'santa.glb'));
+  } catch {
+    return null;
+  }
+});
+
 ipcMain.on('win:minimize', () => {
   if (win) win.minimize();
 });
