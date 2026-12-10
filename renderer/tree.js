@@ -12,6 +12,7 @@ window.Tree = (() => {
   let ornaments = [];       // {bornAt, color, x, y, r}
   let glow = 0;             // 0..1 里程碑金光
   let t = 0, lastT = 0;
+  let idleCleared = false;  // 空闲守卫：无装饰无金光状态下 canvas 已清空调用
   const COLORS = ['#f5c542', '#e63946', '#9fd8ff', '#7ce0b0'];
 
   const GA = 0.6180339887; // 黄金比，用于均匀散布
@@ -68,6 +69,14 @@ window.Tree = (() => {
     lastT = now;
     t += dt;
     if (glow > 0) glow = Math.max(0, glow - dt * 0.5);
+
+    // 马拉松 R9 空闲守卫：无彩球且无金光时 canvas 应为透明（树身为独立 PNG 层，
+    // canvas 内容只可能来自金光/彩球绘制）；清一次后跳过后续帧，避免每帧空 clearRect。
+    if (ornaments.length === 0 && glow <= 0.01) {
+      if (!idleCleared) { ctx.clearRect(0, 0, W, H); idleCleared = true; }
+      return;
+    }
+    idleCleared = false;
 
     ctx.clearRect(0, 0, W, H);
 
