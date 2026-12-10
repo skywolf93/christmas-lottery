@@ -1,0 +1,47 @@
+# Christmas Lucky Draw（圣诞抽奖）
+
+Zac 个人圣诞聚会抽奖桌面 App。Electron 33 + electron-builder 25，Windows portable 单文件目标。
+当前版本 **1.2.6**（git tag `v1.2.6`）。
+
+## 结构
+
+- `main.js` — 主进程：单实例锁、无框窗口（1280×840，min 960×620）、state IPC（userData/lottery-state.json）、frame-health watchdog 日志
+- `preload.js` — contextIsolation + contextBridge 白名单 IPC
+- `renderer/`
+  - `index.html` / `style.css` / `ceremony.css` / `scene-draw.css` — 界面与仪式样式
+  - `app.js` — 主流程（home/setting/draw/credit 屏、状态持久化、里程碑）
+  - `reel.js` / `tree.js` / `fx.js` / `music.js` / `scene.js` — 轮盘、圣诞树进度、粒子特效、音效、场景绘制
+  - `scene-draw.js` — 客厅背景 cover-fit 锚点（SOCKS 袜子名字槽 / SCREEN 轮盘区矩形）
+  - `ceremony.js` — Santa 仪式状态机：相位 enter/toss/stir/suspense/lift，WebP 帧序列播放（toss/stir 各 81 帧、lift 81 帧末 32 帧 hold）
+- `renderer/assets/` — **全部 WebP q88**（alpha 无损）：仪式帧 `santa-clips/{toss,stir,lift}/frame_XXX.webp`、装饰精灵；PNG 原档备份在工作区 `.scratch\`（不入库）
+- `tools/` — make-icon.js、qc-build.ps1、qc-server.js；`qc/` — 历史 QC 脚本
+
+## 构建（Windows 坑位备忘）
+
+```
+npx.cmd electron-builder --win portable
+```
+
+- PowerShell 执行策略禁 npm.ps1 → 一律 `npm.cmd` / `npx.cmd`
+- electron postinstall 若被 allowScripts 拦 → 手动 `node node_modules\electron\install.js`
+- winCodeSign 缓存解压失败（darwin 符号链接权限）→ 手动用项目内 7za 解到 `%LOCALAPPDATA%\electron-builder\Cache\winCodeSign\winCodeSign-2.6.0`（忽略 symlink 错误）
+- `package.json` description 保持 ASCII（NSIS codepage 会把 CJK 弄乱码）
+- 产物 `dist/ChristmasLottery-<version>-portable.exe`；`dist/` 不入库（.gitignore）
+
+## QC 流程（electron-cdp-qc 摘要）
+
+1. 隔离启动：`electron.exe --remote-debugging-port=9223 --user-data-dir=<scratch>`（Win32_Process.Create 分离启动，勿用 Start-Process）
+2. node 脚本走 raw CDP WebSocket；读值取 `r.result.result.value`；先查 `exceptionDetails`
+3. 截图前 SetForegroundWindow 激活窗口（`[W3.U3]::` 写法）
+4. reduced-motion 三 pass：base → `Emulation.setEmulatedMedia` reduce → 清空恢复；无限动画必须 `animation: none`（只改 duration 会闪）
+5. 收尾 `taskkill /F /IM <exe> /T` + 确认进程数 0 + 删隔离 userdata
+
+## reduced-motion 覆盖位置
+
+- `style.css`：4 个 `@media (prefers-reduced-motion: reduce)` 块（ceremony 名/章/光、home 精灵、机器灯/跑马灯等）
+- `ceremony.css` 文末块：sack-mouth 辉光 + sack wobble（2026-12-10 审计补齐）
+
+## 仪式相位时长（1.2.6 实测，Zac 未另行拍板前以此为准）
+
+enter 前置 ~3.4s 机器转动；toss ≈1.5s；stir ≈2.6s；suspense ≈1.5s；lift → 结果页。
+clip 播放参数：toss/stir totalMs 2600（80 帧）、lift 1600（末 32 帧 hold）。
