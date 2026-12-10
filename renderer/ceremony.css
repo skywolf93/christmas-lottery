@@ -166,3 +166,7 @@
 }
 #ceremony[data-phase="banner"] .cer-caption::after { animation: bannerSweep 1.3s ease-in-out 0.3s; }
 @keyframes bannerSweep { to { left: 130%; } }
+/* reduced-motion audit 2026-12-10: kill infinite glow/wobble under reduce */
+@media (prefers-reduced-motion: reduce) {
+  #ceremony[data-phase="suspense"] .sack-mouth, .sack.wobble { animation: none !important; }
+}
