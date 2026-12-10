@@ -45,3 +45,9 @@ npx.cmd electron-builder --win portable
 
 enter 前置 ~3.4s 机器转动；toss ≈1.5s；stir ≈2.6s；suspense ≈1.5s；lift → 结果页。
 clip 播放参数：toss/stir totalMs 2600（80 帧）、lift 1600（末 32 帧 hold）。
+
+## 1.2.8 候选（已 commit 未打包；打包逐次批准）
+
+- R10：`saveNow()` 检查 `api.saveState` 返回——磁盘写失败（false/异常）toast「保存失败：无法写入磁盘，下次操作将自动重试」，同文案合并计数；commit `7fc4dc2`
+- QC 双路：正常保存 0 toast + 状态文件落盘 OK；失败路真注入（userData\lottery-state.json 预建为目录 → rename EISDIR → 真实 false）→ toast 文案正确、console 零错误。注：覆写 `window.lottery.saveState` 注入无效（contextBridge 代理不吃属性覆写），验失败分支须真磁盘失败
+- R10 后全量回归重跑全绿（RM 三 pass 双向、五相位、赢家、console 零错误）
