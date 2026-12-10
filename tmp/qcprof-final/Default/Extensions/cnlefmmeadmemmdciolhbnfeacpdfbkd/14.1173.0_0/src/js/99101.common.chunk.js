@@ -1,0 +1,1 @@
+(self.webpackChunk=self.webpackChunk||[]).push([[99101],{18937:(a,e,n)=>{function t(a){a.languages.brainfuck={pointer:{pattern:/<|>/,alias:"keyword"},increment:{pattern:/\+/,alias:"inserted"},decrement:{pattern:/-/,alias:"deleted"},branching:{pattern:/\[|\]/,alias:"important"},operator:/[.,]/,comment:/\S+/}}n.r(e),n.d(e,{default:()=>t}),t.displayName="brainfuck",t.aliases=[]}}]);

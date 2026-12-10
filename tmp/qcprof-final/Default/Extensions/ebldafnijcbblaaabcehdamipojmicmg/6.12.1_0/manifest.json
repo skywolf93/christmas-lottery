@@ -1,0 +1,39 @@
+{
+   "action": {
+      "default_icon": {
+         "48": "icons/icon_action_48.png"
+      },
+      "default_popup": "popup/index.html",
+      "default_title": "__MSG_name__"
+   },
+   "background": {
+      "service_worker": "serviceworker.js"
+   },
+   "chrome_url_overrides": {
+      "newtab": "index.html"
+   },
+   "content_scripts": [ {
+      "js": [ "content.js" ],
+      "matches": [ "*://*.jianyueku.com/*", "*://*.movetab.top/*" ]
+   } ],
+   "content_security_policy": {
+   },
+   "default_locale": "zh_CN",
+   "description": "__MSG_description__",
+   "icons": {
+      "128": "icons/icon_128.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoPgh8xsdMYFzbvRxtfFRPe+5KvWIevc6P7DSnmlZXUVYcUo0fgXczFyr1DxSv4SeUTrlAbFVFkzlw2+OX2DIAi1NVQqksqa1M1fbY2nEfYR9oogHoEfF/EYgq2ReAWB2CrCblkQld+rPJGd4aYPwtAgHHiA5wZmkoPvo30vuNTuE1tCjRwaKPR9qvEHJtfPHtEUDk+DOqOsHclaNg+67IzbGj7wPWqbKNex/uaWrbABBuVDaa0/UKodV/HIKh8aTepYYRl1XFHdPhqslyAL9vFNZ/0CN/44v3WUtkead3gZ9WwsgcspSEE3G3IYnHYP6p9hvlylWvOVM66HnxWomAQIDAQAB",
+   "manifest_version": 3,
+   "minimum_chrome_version": "88.0.0",
+   "name": "__MSG_name__",
+   "optional_host_permissions": [ "\u003Call_urls>" ],
+   "optional_permissions": [ "bookmarks", "history", "system.cpu", "system.memory", "favicon", "downloads" ],
+   "permissions": [ "tabs" ],
+   "update_url": "https://edge.microsoft.com/extensionwebstorebase/v1/crx",
+   "version": "6.12.1",
+   "web_accessible_resources": [ {
+      "matches": [ "\u003Call_urls>" ],
+      "resources": [ "_favicon/*" ]
+   } ]
+}

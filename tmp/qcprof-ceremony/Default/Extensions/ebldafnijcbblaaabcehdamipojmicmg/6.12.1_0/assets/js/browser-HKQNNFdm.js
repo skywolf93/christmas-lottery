@@ -1,0 +1,1 @@
+var e=typeof document<`u`&&typeof window<`u`,t=e&&`chrome`in window;e&&navigator.userAgent.includes(`Firefox`);var n=e&&navigator.userAgent.includes(`Safari`)&&!t;export{e as n,n as t};

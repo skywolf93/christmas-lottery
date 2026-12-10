@@ -1,0 +1,1 @@
+import{O as e,mt as t,s as n}from"./vendor-vue-DWPVDMYX.js";n();function r(n,r){return t(n,e=>{e!==void 0&&(r.value=e)}),e(()=>n.value===void 0?r.value:n.value)}export{r as t};

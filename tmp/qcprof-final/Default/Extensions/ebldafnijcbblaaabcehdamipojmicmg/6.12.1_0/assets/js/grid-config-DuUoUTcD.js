@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-CMxvf4Kt.js";import{o as t}from"./types-BXjHEGEM.js";import{n}from"./vendor-vue-DWPVDMYX.js";import{s as r,w as i}from"./chunk-KDXYF7ED-CvACHQI-.js";var a=e({useGridConfigStore:()=>o}),o=n(t.gridConfig,{state:()=>({current:i(r)}),actions:{updateConfig(e){this.current=e}},getters:{cols:e=>e.current.cols}});export{o as n,a as t};

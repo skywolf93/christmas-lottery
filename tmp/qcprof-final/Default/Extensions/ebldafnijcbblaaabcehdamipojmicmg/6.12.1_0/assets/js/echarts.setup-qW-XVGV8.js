@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-CMxvf4Kt.js";import{H as t,h as n,mt as r,n as i,on as a,r as o,t as s}from"./installCanvasRenderer-BJwAZt8Q.js";var c=e({init:()=>d}),l=!1;function u(){l||(l=!0,r([n,t,o,i,s]))}var d=(...e)=>(u(),a(...e));export{d as n,c as t};

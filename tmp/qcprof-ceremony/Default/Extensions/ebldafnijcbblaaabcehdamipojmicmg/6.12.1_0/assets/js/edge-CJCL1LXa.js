@@ -1,0 +1,1 @@
+var e=`/assets/img/DjYyXAi7.svg`;export{e as t};

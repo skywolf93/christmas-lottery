@@ -1,0 +1,1 @@
+import{t as e}from"./env-DM6AyrLb.js";import{n as t}from"./ajax-Cze-RAe2.js";async function n(n){try{let r=await t.get(`${e}history/today`,{date:n},{_single:!0});return r.code===0&&r.data?[null,r.data]:[`request error`]}catch{return[`request error`]}}export{n as getHistoryToday};

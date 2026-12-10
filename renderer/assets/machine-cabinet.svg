@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="cab" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c3068"/>
+      <stop offset=".55" stop-color="#101d44"/>
+      <stop offset="1" stop-color="#0a1330"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset=".5" stop-color="#f5c542"/>
+      <stop offset="1" stop-color="#b8860b"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".10"/>
+      <stop offset=".38" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="win" cx=".5" cy=".42" r=".8">
+      <stop offset="0" stop-color="#12204d"/>
+      <stop offset="1" stop-color="#060c22"/>
+    </radialGradient>
+    <g id="rosette">
+      <g fill="#ffe08a" opacity=".95">
+        <circle cx="0" cy="-12.5" r="2.7"/><circle cx="8.8" cy="-8.8" r="2.7"/><circle cx="12.5" cy="0" r="2.7"/><circle cx="8.8" cy="8.8" r="2.7"/><circle cx="0" cy="12.5" r="2.7"/><circle cx="-8.8" cy="8.8" r="2.7"/><circle cx="-12.5" cy="0" r="2.7"/><circle cx="-8.8" cy="-8.8" r="2.7"/>
+      </g>
+      <circle r="9.2" fill="url(#gold)"/>
+      <circle r="9.2" fill="none" stroke="#7a4e00" stroke-opacity=".5" stroke-width="1"/>
+      <circle r="3.4" fill="#e63946"/>
+    </g>
+  </defs>
+
+  <!-- 机台柜体 -->
+  <rect x="5" y="5" width="630" height="350" rx="26" fill="url(#cab)"/>
+  <rect x="5" y="5" width="630" height="350" rx="26" fill="url(#sheen)"/>
+  <rect x="6.5" y="6.5" width="627" height="347" rx="24.5" stroke="url(#gold)" stroke-width="3"/>
+  <rect x="14" y="14" width="612" height="332" rx="19" stroke="#f5c542" stroke-opacity=".35" stroke-width="1.4"/>
+  <path d="M34 9h572" stroke="#ffffff" stroke-opacity=".13" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- 顶部铭牌座（文字由 UI 层渲染） -->
+  <path d="M250 24c-16 0-25-7-27-16" stroke="url(#gold)" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+  <path d="M390 24c16 0 25-7 27-16" stroke="url(#gold)" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+  <rect x="246" y="2" width="148" height="34" rx="12" fill="#0b1533"/>
+  <rect x="246" y="2" width="148" height="34" rx="12" stroke="url(#gold)" stroke-width="2.4"/>
+  <circle cx="261" cy="19" r="3" fill="#f5c542"/>
+  <circle cx="379" cy="19" r="3" fill="#f5c542"/>
+
+  <!-- 四角玫瑰饰 -->
+  <use href="#rosette" x="31" y="31"/>
+  <use href="#rosette" x="609" y="31"/>
+  <use href="#rosette" x="31" y="329"/>
+  <use href="#rosette" x="609" y="329"/>
+
+  <!-- 灯带轨道 -->
+  <rect x="62" y="47" width="516" height="4" rx="2" fill="#f5c542" fill-opacity=".16"/>
+  <rect x="17" y="82" width="4" height="196" rx="2" fill="#f5c542" fill-opacity=".16"/>
+  <rect x="619" y="82" width="4" height="196" rx="2" fill="#f5c542" fill-opacity=".16"/>
+
+  <!-- 滚轮窗（内嵌 reel-frame 的槽位） -->
+  <rect x="34" y="64" width="572" height="252" rx="14" fill="url(#win)"/>
+  <rect x="34" y="64" width="572" height="252" rx="14" stroke="#f5c542" stroke-opacity=".5" stroke-width="2"/>
+  <rect x="37.5" y="67.5" width="565" height="245" rx="11.5" stroke="#000000" stroke-opacity=".5" stroke-width="3"/>
+  <path d="M50 67h540" stroke="#ffffff" stroke-opacity=".10" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- 底部台唇 -->
+  <rect x="70" y="329" width="500" height="7" rx="3.5" fill="#f5c542" fill-opacity=".22"/>
+  <rect x="120" y="352" width="400" height="5" rx="2.5" fill="#000000" fill-opacity=".35"/>
+</svg>

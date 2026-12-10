@@ -1,0 +1,1 @@
+import{a as e,t}from"./vendor-vue-DWPVDMYX.js";import{i as n}from"./pinia-plugin-BpxAAzLU.js";var r=t();r.use(n),e(r);export{r as t};

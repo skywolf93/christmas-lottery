@@ -1,0 +1,1 @@
+import{t as e}from"./light-DpwAPC3D.js";function t(e){return{borderRadius:e.borderRadius}}var n={name:`QrCode`,common:e,self:t};export{n as t};

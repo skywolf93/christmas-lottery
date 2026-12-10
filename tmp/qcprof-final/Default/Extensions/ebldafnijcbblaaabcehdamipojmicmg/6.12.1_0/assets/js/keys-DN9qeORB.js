@@ -1,0 +1,1 @@
+import{t as e}from"./isArrayLike-CndjNLDr.js";import{c as t,n,t as r}from"./_overArg-DuPlqiJA.js";var i=r(Object.keys,Object),a=Object.prototype.hasOwnProperty;function o(e){if(!t(e))return i(e);var n=[];for(var r in Object(e))a.call(e,r)&&r!=`constructor`&&n.push(r);return n}function s(t){return e(t)?n(t):o(t)}export{s as t};

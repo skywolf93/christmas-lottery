@@ -1,0 +1,1 @@
+import{s as e,t}from"./light-DpwAPC3D.js";import{i as n}from"./Popover-CfjSih8o.js";import{t as r}from"./light-0uzp6MtM.js";function i(e){let{boxShadow2:t}=e;return{menuBoxShadow:t}}var a=e({name:`Popselect`,common:t,peers:{Popover:n,InternalSelectMenu:r},self:i});export{a as t};

@@ -1,0 +1,1 @@
+(function(){let e=null;function t(){e=setInterval(()=>{self.postMessage(`tick`)},1e3)}function n(){e&&clearInterval(e)}self.onmessage=e=>{e.data===`clear`&&n()},t()})();

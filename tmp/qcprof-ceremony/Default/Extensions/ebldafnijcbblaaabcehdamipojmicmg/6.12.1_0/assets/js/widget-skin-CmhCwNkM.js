@@ -1,0 +1,1 @@
+function e(e){let t={};for(let n of[`background`,`text`,`muted`,`accent`,`onAccent`,`surface`,`divider`,`shadow`,`rowShadow`])e?.[n]&&(t[`--widget-skin-${n}`]=e[n]);return t}export{e as t};

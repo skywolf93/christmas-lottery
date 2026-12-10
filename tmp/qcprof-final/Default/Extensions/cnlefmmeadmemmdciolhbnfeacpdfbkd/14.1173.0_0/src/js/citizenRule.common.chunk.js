@@ -1,0 +1,1 @@
+(self.webpackChunk=self.webpackChunk||[]).push([[31263],{47989:(e,a,i)=>{i.r(a),i.d(a,{Citizen:()=>n});var n,t=i(17169),l=i(50119),u=i(15127),c=i(90952),d=i(7664),f=i(68060);!function(e){const a=l.c.textarea("Citizen",e=>({createLayout:()=>new t.K3(e.field),validationRules:u.Q}));e.page=(0,c.Hw)({name:"citizen",domain:f.ap},[a,...d.M.defaultFieldRuleSet])}(n||(n={}))}}]);

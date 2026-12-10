@@ -1,0 +1,29 @@
+{
+   "active_navigation_add": {
+      "message": "Add website to navigation."
+   },
+   "address": {
+      "message": "url"
+   },
+   "backgroundColor": {
+      "message": "background"
+   },
+   "confirm": {
+      "message": "confirm"
+   },
+   "description": {
+      "message": "Highly customizable new tab with free layout, widgets and dark mode"
+   },
+   "icon": {
+      "message": "icon"
+   },
+   "name": {
+      "message": "SimpleTab"
+   },
+   "upload": {
+      "message": "upload"
+   },
+   "wordName": {
+      "message": "name"
+   }
+}

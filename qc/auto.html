@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>html,body{margin:0;height:100%;overflow:hidden}iframe{border:0;width:100vw;height:100vh;display:block}</style>
+</head>
+<body>
+<iframe id="f" src="../index.html"></iframe>
+<script>
+/* QC 自动驱动 harness：配合 headless --virtual-time-budget 确定式抓关键帧
+   ?phase=roster|spin|ceremony|final  控制流程推进到哪一步 */
+const q = new URLSearchParams(location.search);
+const phase = q.get('phase') || 'roster';
+// 慢加载图：挂起 window load 事件，让 headless --screenshot 在真实时钟的指定时刻抓帧
+const DELAYS = { roster: 2600, spin: 4300, ceremony: 7600, final: 12500 };
+const slowImg = document.createElement('img');
+slowImg.src = 'http://127.0.0.1:8765/slow?ms=' + (DELAYS[phase] || 2600);
+document.body.appendChild(slowImg);
+const f = document.getElementById('f');
+f.addEventListener('load', () => {
+  const w = f.contentWindow, d = f.contentDocument;
+  const inp = d.getElementById('input-name');
+  ['Zac', 'Alice', 'Bob', 'Charlie', 'Diana', 'Evan'].forEach((n) => {
+    inp.value = n;
+    inp.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+  });
+  if (phase === 'roster') return;
+  // 等 splash 退场后进入抽奖屏并开转
+  setTimeout(() => {
+    d.getElementById('btn-start').click();
+    d.getElementById('btn-draw').click();
+  }, 1800);
+  // ASCII 诊断：headless --dump-dom 抓 <div id=qcdebug>，判定仪式是否真正跑完
+  const dbg = document.createElement('div');
+  dbg.id = 'qcdebug';
+  document.body.appendChild(dbg);
+  setInterval(() => {
+    try {
+      const cer = d.getElementById('ceremony');
+      const sd = d.getElementById('screen-draw');
+      dbg.textContent = 'QCDEBUG ' + JSON.stringify({
+        vt: Math.round(performance.now()),
+        label: d.getElementById('stage-label').textContent.length,
+        btn: d.getElementById('btn-draw').textContent.indexOf('抽奖') >= 0 ? 'spinning' : 'idle',
+        cerCls: cer.className,
+        sdOpacity: w.getComputedStyle(sd).opacity,
+        dimBg: w.getComputedStyle(d.querySelector('.cer-dim')).backgroundColor
+      });
+    } catch (e) { dbg.textContent = 'QCDEBUG_ERR ' + e.message; }
+  }, 300);
+});
+</script>
+</body>
+</html>

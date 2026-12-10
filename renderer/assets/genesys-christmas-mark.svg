@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="gm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4fc3f7"/>
+      <stop offset="1" stop-color="#1565d8"/>
+    </linearGradient>
+  </defs>
+  <!-- 括号（暗底反白） -->
+  <path d="M322 100 H148 Q84 100 84 164 V276 Q84 340 148 340 H322 M322 340 V296" fill="none" stroke="#e6eeff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- M 渐变 -->
+  <path d="M128 302 V152 L200 222 L272 152 V302 H234 V236 L200 270 L166 236 V302 Z" fill="url(#gm)"/>
+  <!-- 圣诞帽（左上角） -->
+  <g transform="rotate(-12 100 60)">
+    <path d="M68 60 Q76 18 118 12 Q152 8 160 28 Q136 24 126 42 Q118 58 100 60 Z" fill="#e0393e"/>
+    <rect x="58" y="54" width="80" height="20" rx="10" fill="#ffffff"/>
+    <circle cx="162" cy="26" r="12" fill="#ffffff"/>
+  </g>
+  <!-- 雪花 -->
+  <g stroke="#cfe9ff" stroke-linecap="round" fill="none">
+    <path stroke-width="6" d="M352 48 V80 M338 56 L366 72 M366 56 L338 72"/>
+    <path stroke-width="4" d="M368 192 V208 M360 196 L376 204 M376 196 L360 204"/>
+  </g>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 210" width="200" height="210">
+  <defs>
+    <linearGradient id="medalGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe08a"/><stop offset=".5" stop-color="#f5c542"/><stop offset="1" stop-color="#c9971b"/>
+    </linearGradient>
+    <linearGradient id="ribbonL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff7787"/><stop offset="1" stop-color="#c22733"/>
+    </linearGradient>
+    <linearGradient id="ribbonR" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f25563"/><stop offset="1" stop-color="#8f1d2c"/>
+    </linearGradient>
+  </defs>
+  <path d="M68 4 L98 4 L88 78 L60 62 Z" fill="url(#ribbonL)" stroke="#5e121d" stroke-width="2"/>
+  <path d="M132 4 L102 4 L112 78 L140 62 Z" fill="url(#ribbonR)" stroke="#5e121d" stroke-width="2"/>
+  <circle cx="100" cy="130" r="64" fill="url(#medalGold)" stroke="#8a6d1a" stroke-width="3"/>
+  <circle cx="100" cy="130" r="50" fill="#0a1638" stroke="rgba(255,224,138,.65)" stroke-width="2"/>
+  <g stroke="#ffe08a" stroke-width="3" stroke-linecap="round" fill="none">
+    <line x1="100" y1="94" x2="100" y2="166"/>
+    <line x1="68.7" y1="112" x2="131.3" y2="148"/>
+    <line x1="68.7" y1="148" x2="131.3" y2="112"/>
+    <path d="M100 104 L94 98 M100 104 L106 98"/>
+    <path d="M100 156 L94 162 M100 156 L106 162"/>
+    <path d="M78 118 L70 116 M78 118 L75 110"/>
+    <path d="M122 142 L130 144 M122 142 L125 150"/>
+    <path d="M78 142 L75 150 M78 142 L70 144"/>
+    <path d="M122 118 L125 110 M122 118 L130 116"/>
+  </g>
+  <circle cx="100" cy="130" r="5" fill="#ffe08a"/>
+  <circle cx="64" cy="96" r="3" fill="#ffe08a" opacity=".8"/>
+  <circle cx="136" cy="96" r="3" fill="#ffe08a" opacity=".8"/>
+</svg>

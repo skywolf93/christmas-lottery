@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 74" width="600" height="74">
+  <path d="M0 12 Q75 44 150 20 T300 24 T450 20 T600 12" fill="none" stroke="rgba(223,233,255,.4)" stroke-width="2.5" stroke-linecap="round"/>
+  <g>
+    <g transform="translate(38,26)"><line y2="7" stroke="rgba(223,233,255,.5)" stroke-width="2"/><circle r="11" fill="#ffe08a" opacity=".22"/><circle cy="13" r="6.5" fill="#ffe08a"/><circle cx="-2" cy="11" r="2.2" fill="rgba(255,255,255,.8)"/></g>
+    <g transform="translate(112,34)"><line y2="7" stroke="rgba(223,233,255,.5)" stroke-width="2"/><circle r="11" fill="#ff6b7a" opacity=".22"/><circle cy="13" r="6.5" fill="#ff6b7a"/><circle cx="-2" cy="11" r="2.2" fill="rgba(255,255,255,.8)"/></g>
+    <g transform="translate(188,26)"><line y2="7" stroke="rgba(223,233,255,.5)" stroke-width="2"/><circle r="11" fill="#7ce0b0" opacity=".22"/><circle cy="13" r="6.5" fill="#7ce0b0"/><circle cx="-2" cy="11" r="2.2" fill="rgba(255,255,255,.8)"/></g>
+    <g transform="translate(262,28)"><line y2="7" stroke="rgba(223,233,255,.5)" stroke-width="2"/><circle r="11" fill="#9fd8ff" opacity=".22"/><circle cy="13" r="6.5" fill="#9fd8ff"/><circle cx="-2" cy="11" r="2.2" fill="rgba(255,255,255,.8)"/></g>
+    <g transform="translate(338,28)"><line y2="7" stroke="rgba(223,233,255,.5)" stroke-width="2"/><circle r="11" fill="#ffe08a" opacity=".22"/><circle cy="13" r="6.5" fill="#ffe08a"/><circle cx="-2" cy="11" r="2.2" fill="rgba(255,255,255,.8)"/></g>
+    <g transform="translate(412,26)"><line y2="7" stroke="rgba(223,233,255,.5)" stroke-width="2"/><circle r="11" fill="#ff6b7a" opacity=".22"/><circle cy="13" r="6.5" fill="#ff6b7a"/><circle cx="-2" cy="11" r="2.2" fill="rgba(255,255,255,.8)"/></g>
+    <g transform="translate(488,26)"><line y2="7" stroke="rgba(223,233,255,.5)" stroke-width="2"/><circle r="11" fill="#7ce0b0" opacity=".22"/><circle cy="13" r="6.5" fill="#7ce0b0"/><circle cx="-2" cy="11" r="2.2" fill="rgba(255,255,255,.8)"/></g>
+    <g transform="translate(562,20)"><line y2="7" stroke="rgba(223,233,255,.5)" stroke-width="2"/><circle r="11" fill="#9fd8ff" opacity=".22"/><circle cy="13" r="6.5" fill="#9fd8ff"/><circle cx="-2" cy="11" r="2.2" fill="rgba(255,255,255,.8)"/></g>
+  </g>
+</svg>

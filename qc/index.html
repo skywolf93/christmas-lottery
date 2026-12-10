@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>圣诞抽奖 · Christmas Lucky Draw</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div id="garland" aria-hidden="true"></div>
+
+<header id="titlebar">
+  <div class="tb-left">
+    <span class="tb-logo">🎄</span>
+    <span class="tb-title">圣诞抽奖 <span class="tb-sub">Christmas Lucky Draw</span></span>
+  </div>
+  <div class="tb-right">
+    <button id="btn-sound" class="tb-btn" title="声音开关 (M)">🔊</button>
+    <button id="btn-fullscreen" class="tb-btn" title="全屏 (F11)">⛶</button>
+    <span class="tb-sep"></span>
+    <button id="btn-min" class="tb-btn" title="最小化"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="1" y="5.5" width="10" height="1.4" rx="0.7" fill="currentColor"/></svg></button>
+    <button id="btn-max" class="tb-btn" title="最大化"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+    <button id="btn-close" class="tb-btn tb-close" title="关闭"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 2 L10 10 M10 2 L2 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <!-- 名单管理 -->
+  <section id="screen-roster" class="screen active">
+    <div class="roster-wrap">
+      <div class="card card-add">
+        <h2>🎁 添加参与者</h2>
+        <div class="add-row">
+          <input id="input-name" type="text" maxlength="24" placeholder="输入名字，按回车添加" autocomplete="off">
+          <button id="btn-add" class="btn btn-gold">添加</button>
+        </div>
+        <button id="btn-bulk" class="btn btn-ghost btn-block">📋 批量粘贴（一行一个名字）</button>
+        <p class="hint">自动去重 · 点击名单中的名字可以改名 · 点 × 移除</p>
+      </div>
+      <div class="card card-list">
+        <div class="list-head">
+          <h2>🎅 参与名单</h2>
+          <span id="roster-count" class="count-pill">0 人</span>
+        </div>
+        <ul id="name-list" class="name-list"></ul>
+        <div id="roster-empty" class="empty-hint">名单还是空的，先添加几位小伙伴吧 ❄️</div>
+      </div>
+    </div>
+    <div class="roster-footer">
+      <button id="btn-start" class="btn btn-primary btn-xl">🎰 开始抽奖</button>
+    </div>
+  </section>
+
+  <!-- 抽奖 -->
+  <section id="screen-draw" class="screen">
+    <div class="draw-wrap">
+      <div class="draw-main">
+        <div class="stats-row">
+          <span class="stat">🎯 未抽 <b id="stat-pool">0</b></span>
+          <span class="stat">🎉 已抽 <b id="stat-drawn">0</b></span>
+          <span class="stat">👥 总数 <b id="stat-total">0</b></span>
+        </div>
+        <div class="stage" id="stage">
+          <div class="rays" id="rays" aria-hidden="true"></div>
+          <div class="stage-card">
+            <div id="stage-label" class="stage-label">准备好了吗？</div>
+            <div id="reel" class="reel">❄️</div>
+            <div id="stage-sub" class="stage-sub">点击「开始抽奖」，抽出第一位幸运儿</div>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="btn-draw" class="btn btn-primary btn-xl">🎲 开始抽奖</button>
+          <div class="controls-row2">
+            <button id="btn-undo" class="btn btn-ghost">↩️ 撤销上一个</button>
+            <button id="btn-reset" class="btn btn-danger-ghost">🔄 重置</button>
+            <button id="btn-back" class="btn btn-ghost">📋 返回名单</button>
+          </div>
+          <p class="kbd-hint">空格 = 抽奖 · F11 = 全屏 · M = 静音</p>
+        </div>
+      </div>
+      <aside class="card winners-panel">
+        <h2>🏆 获奖记录</h2>
+        <ol id="winner-list" class="winner-list"></ol>
+        <div id="winners-empty" class="empty-hint">还没有人获奖</div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<!-- 批量添加 -->
+<div id="modal-bulk" class="overlay hidden">
+  <div class="modal">
+    <h3>📋 批量添加名字</h3>
+    <p class="hint">一行一个名字（也支持逗号分隔），自动去重</p>
+    <textarea id="bulk-text" rows="8" placeholder="例如：&#10;小明&#10;小红&#10;阿珍"></textarea>
+    <div class="modal-btns">
+      <button id="bulk-cancel" class="btn btn-ghost">取消</button>
+      <button id="bulk-ok" class="btn btn-gold">添加</button>
+    </div>
+  </div>
+</div>
+
+<!-- 确认框 -->
+<div id="modal-confirm" class="overlay hidden">
+  <div class="modal">
+    <h3 id="confirm-title">确认</h3>
+    <p id="confirm-msg" class="confirm-msg"></p>
+    <div class="modal-btns">
+      <button id="confirm-cancel" class="btn btn-ghost">取消</button>
+      <button id="confirm-ok" class="btn btn-primary">确定</button>
+    </div>
+  </div>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+window.lottery = {
+  loadState: async () => ({
+    names: [
+      { id: 'qc1', name: '小明' }, { id: 'qc2', name: '小红' }, { id: 'qc3', name: '阿珍' },
+      { id: 'qc4', name: 'Zac' }, { id: 'qc5', name: '老王' }, { id: 'qc6', name: '花轮' },
+      { id: 'qc7', name: '阿美' }, { id: 'qc8', name: 'Ken' }
+    ],
+    drawn: [],
+    sound: true
+  }),
+  saveState: async () => true,
+  minimize: () => {}, toggleMaximize: () => {}, close: () => {}, setFullscreen: () => {}
+};
+</script>
+<script src="sound.js"></script>
+<script src="fx.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

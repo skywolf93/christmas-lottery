@@ -1,0 +1,1 @@
+(self.webpackChunk=self.webpackChunk||[]).push([[36956],{3104:(e,t,a)=>{a.d(t,{getAiChatInterceptGeneralPurposePageRuleFactories:()=>p});var n=a(57378),r=a(1207),i=a(90952);function p(e){return n.V.map(e=>(0,i.Nm)({...e,andCanExecute:e=>(0,r.z)(e.experimentClient)},[e.pageIntegrationFactory],`aiChatIntercept-${e.name}-${e.domain.toString()}`))}}}]);

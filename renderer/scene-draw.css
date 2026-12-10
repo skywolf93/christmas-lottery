@@ -1,0 +1,65 @@
+/* ══ 1.2.6 scene: 客厅抽奖屏背景（图4 cartoon2_00004）══
+   叠加层：后加载，覆盖 style.css 同优先级规则。 */
+
+#screen-draw { background: #081226; overflow: hidden; }
+
+/* 全屏 cover 背景 + 边缘压暗（HUD 可读性） */
+#screen-draw .draw-bg { position: absolute; inset: 0; z-index: 0; }
+#screen-draw .draw-bg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#screen-draw .draw-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(120% 90% at 50% 40%, rgba(0,0,0,0) 55%, rgba(4,10,24,.50) 100%),
+    linear-gradient(180deg, rgba(4,10,24,.30), rgba(0,0,0,0) 16%, rgba(0,0,0,0) 72%, rgba(4,10,24,.55));
+}
+
+/* 布局改绝对模型：原 grid 流式面板全部透明化/定位化 */
+#screen-draw .draw-layout { position: relative; z-index: 2; display: block; height: 100%; }
+#screen-draw .stage-col { display: block; }
+#screen-draw .stage-panel {
+  position: static; background: transparent; border: none;
+  box-shadow: none; backdrop-filter: none; padding: 0;
+}
+
+/* 机器 = 定位到图内机器屏幕区（JS 写 inline px，此处为兜底默认） */
+#screen-draw .machine {
+  position: absolute; z-index: 2; margin: 0;
+  left: 36.1%; top: 33.6%; width: 29.4%; height: 30.4%;
+}
+#screen-draw .machine-cabinet,
+#screen-draw .machine-marquee,
+#screen-draw .machine-lamps,
+#screen-draw .machine-glass { display: none; }
+#screen-draw .reel-frame { position: absolute; left: 4%; top: 5%; right: 4%; bottom: 7%; }
+
+/* 文字/控制/统计：浮动 HUD */
+#screen-draw .stage-label {
+  position: absolute; z-index: 3; top: 6.5%; left: 50%; transform: translateX(-50%);
+  text-align: center; width: max-content; max-width: 82%;
+}
+#screen-draw .stage-sub {
+  position: absolute; z-index: 3; top: 13%; left: 50%; transform: translateX(-50%);
+  text-align: center; width: max-content; max-width: 82%;
+}
+#screen-draw .draw-controls { position: absolute; z-index: 3; bottom: 3%; left: 50%; transform: translateX(-50%); }
+#screen-draw .stats-row { position: absolute; z-index: 3; bottom: 11.5%; left: 50%; transform: translateX(-50%); }
+#screen-draw .back-btn { position: absolute; z-index: 3; top: 2.5%; left: 1.5%; }
+
+/* 侧栏 = 右侧 HUD 浮层（半透明玻璃） */
+#screen-draw .side-col {
+  position: absolute; z-index: 3; top: 6%; right: 1.2%;
+  width: 264px; max-height: 86%; overflow: auto;
+}
+#screen-draw .side-col .panel.glass { background: rgba(8,18,38,.62); }
+
+/* 袜子名字槽（JS 定位+填充） */
+#sock-tags { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.sock-tag {
+  position: absolute; transform: translate(-50%, -50%);
+  max-width: 8.5%; padding: 2px 8px; border-radius: 9px;
+  background: rgba(122,22,28,.92); border: 1px solid rgba(255,214,138,.8);
+  color: #ffd98a; font-weight: 700; font-size: clamp(10px, 1.05vw, 15px);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  box-shadow: 0 2px 10px rgba(0,0,0,.45);
+}
+.sock-tag.hidden { display: none; }

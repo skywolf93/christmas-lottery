@@ -1,0 +1,53 @@
+<!-- 更新通知页静态模板，负责在脚本挂载前提供基础 meta 与 loading 骨架。 -->
+<!DOCTYPE html>
+<html class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+  />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+  
+  <title>更新通知</title>
+  
+  
+  <style>
+    body {
+      margin: 0;
+      background: #fffaf4;
+    }
+    #update-notice-loading {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+    #update-notice-loading > div {
+      width: 38px;
+      height: 38px;
+      border: 3px solid rgba(148, 163, 184, 0.2);
+      border-top-color: rgba(15, 118, 110, 0.76);
+      border-radius: 50%;
+      animation: notice-spin 0.8s linear infinite;
+    }
+    @keyframes notice-spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+<link rel="shortcut icon" href="/favicon.webp">
+<link rel="modulepreload" crossorigin href="/assets/js/widget-desktop-runtime.registry-7hnTUdt-.js">
+<link rel="stylesheet" href="/assets/css/main-C01EhyaL.css">
+<link rel="stylesheet" href="/assets/css/style-To8gc6Fd.css">
+</head>
+<body class="h-full overflow-y-auto overflow-x-hidden">
+  <div id="update-notice" class="h-full">
+    <div id="update-notice-loading"><div></div></div>
+  </div>
+<script type="module" crossorigin src="/update-notice/update-notice-B6AQ5cdT.js"></script>
+</body>
+</html>

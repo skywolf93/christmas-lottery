@@ -1,0 +1,1 @@
+(self.webpackChunk=self.webpackChunk||[]).push([[76362],{55238:(e,a,n)=>{n.r(a),n.d(a,{SquareSpace:()=>r});var r,u=n(90952),c=n(68060),d=n(7664);!function(e){e.page=(0,u.Hw)({name:"SquareSpace",domain:c.dL,forceIntegrationEntirelyInsideIframe:!0},d.M.defaultFieldRuleSet)}(r||(r={}))}}]);

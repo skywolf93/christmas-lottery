@@ -1,0 +1,1 @@
+import{j as e,u as t}from"./env-DM6AyrLb.js";import"./edge-CJCL1LXa.js";var n=t&&typeof chrome<`u`&&chrome.runtime?.getURL?chrome.runtime.getURL(`agreement`):e(`/agreement`),r=e=>`${n}/${e}`,i=r(`privacy.html`),a=r(`terms.html`);r(`payment.html`);var o=r(`payment.html`);i18n(`安装教程`),i18n(`Jtab官网`);export{i as n,a as r,o as t};

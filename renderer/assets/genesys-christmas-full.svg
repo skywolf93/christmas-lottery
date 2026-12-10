@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 400">
+  <defs>
+    <linearGradient id="gm2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4fc3f7"/>
+      <stop offset="1" stop-color="#1565d8"/>
+    </linearGradient>
+  </defs>
+  <!-- 标记（与 mark.svg 同构） -->
+  <g transform="translate(16 8) scale(0.96)">
+    <path d="M322 100 H148 Q84 100 84 164 V276 Q84 340 148 340 H322 M322 340 V296" fill="none" stroke="#e6eeff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M128 302 V152 L200 222 L272 152 V302 H234 V236 L200 270 L166 236 V302 Z" fill="url(#gm2)"/>
+    <g transform="rotate(-12 100 60)">
+      <path d="M68 60 Q76 18 118 12 Q152 8 160 28 Q136 24 126 42 Q118 58 100 60 Z" fill="#e0393e"/>
+      <rect x="58" y="54" width="80" height="20" rx="10" fill="#ffffff"/>
+      <circle cx="162" cy="26" r="12" fill="#ffffff"/>
+    </g>
+    <g stroke="#cfe9ff" stroke-linecap="round" fill="none">
+      <path stroke-width="6" d="M352 48 V80 M338 56 L366 72 M366 56 L338 72"/>
+      <path stroke-width="4" d="M368 192 V208 M360 196 L376 204 M376 196 L360 204"/>
+    </g>
+  </g>
+  <!-- 字标（暗底反白 + 品牌蓝） -->
+  <text x="430" y="188" font-family="'Arial Black','Arial',sans-serif" font-weight="900" font-size="96" letter-spacing="6" fill="#f2f7ff">GENESYS</text>
+  <text x="430" y="330" font-family="'Arial Black','Arial',sans-serif" font-weight="900" font-size="96" letter-spacing="16" fill="url(#gm2)">MATRIX</text>
+  <!-- 雪花点缀 -->
+  <g stroke="#cfe9ff" stroke-linecap="round" fill="none">
+    <path stroke-width="6" d="M1076 96 V140 M1057 107 L1095 129 M1095 107 L1057 129"/>
+    <path stroke-width="4" d="M1108 268 V296 M1096 275 L1120 289 M1120 275 L1096 289"/>
+  </g>
+</svg>

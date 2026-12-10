@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-CMxvf4Kt.js";import{n as t}from"./setting-DiHmXFLX.js";import{n}from"./points-center.store-BeGdyTwN.js";var r=e({usePointsCenter:()=>i}),i=()=>{let e=n(),r=t();return{open:t=>{r.changeSettingShow(!1),e.open(t)},close:()=>{e.close()}}};export{i as n,r as t};

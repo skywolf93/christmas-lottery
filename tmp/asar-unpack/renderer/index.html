@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:">
+<title>圣诞抽奖 · Christmas Lucky Draw</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- 统一线性图标 sprite（stroke=currentColor, 24 viewBox） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-flake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M4.2 7.5l15.6 9"/><path d="M19.8 7.5l-15.6 9"/><path d="M12 3l-2 2M12 3l2 2"/><path d="M12 21l-2-2M12 21l2-2"/></g></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></g></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5H4Z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></g></symbol>
+<symbol id="i-fullscreen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5"/><path d="M15 4h5v5"/><path d="M4 15v5h5"/><path d="M15 20h5v-5"/></g></symbol>
+<symbol id="i-exitfs" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4"/><path d="M20 9h-5V4"/><path d="M9 20v-5H4"/><path d="M15 20v-5h5"/></g></symbol>
+<symbol id="i-dice" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.3" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.3" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.3" fill="currentColor" stroke="none"/></g></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5V19"/></g></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.9-6.2"/><path d="M20 4v4.8h-4.8"/></g></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l-6 6 6 6"/><path d="M4 12h16"/></g></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></g></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></g></symbol>
+<symbol id="i-medal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="M8.8 13.6L7 21.5l5-2.7 5 2.7-1.8-7.9"/><path d="M12 6.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 8.6l2-.3z"/></g></symbol>
+<symbol id="i-power" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9"/><path d="M6.3 6.6a8 8 0 1 0 11.4 0"/></g></symbol>
+<symbol id="i-tree" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L7.5 9h2.5L6 15h5v6h2v-6h5l-4-6h2.5L12 3Z"/></g></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v6a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5c0 3 1.4 4.6 3.4 4.6"/><path d="M16 6h3c0 3-1.4 4.6-3.4 4.6"/><path d="M12 14v3"/><path d="M8 20h8"/><path d="M9.5 17h5"/></g></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M12 10v10"/><path d="M4 14h16"/><path d="M12 9.5c-2.8 0-4-1.3-4-2.7 0-1.5 2.6-2 4 2.7 1.4-4.7 4-4.2 4-2.7 0 1.4-1.2 2.7-4 2.7Z"/></g></symbol>
+</defs></svg>
+<!-- 全屏圣诞夜景 + 粒子层 -->
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="vignette" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<!-- 标题栏 -->
+<header id="titlebar">
+  <div class="tb-left">
+    <span class="tb-logo"><svg class="ic"><use href="#i-flake"/></svg></span>
+    <span class="tb-title">圣诞抽奖 <em>Christmas Lucky Draw</em></span>
+  </div>
+  <div class="tb-right">
+    <button id="btn-sound" class="tb-btn" title="声音开关 (M)"><svg class="ic"><use id="use-sound" href="#i-sound"/></svg></button>
+    <button id="btn-fullscreen" class="tb-btn" title="全屏 (F11)"><svg class="ic"><use id="use-fs" href="#i-fullscreen"/></svg></button>
+    <span class="tb-sep"></span>
+    <button id="btn-min" class="tb-btn win" title="最小化">─</button>
+    <button id="btn-max" class="tb-btn win" title="最大化">□</button>
+    <button id="btn-close" class="tb-btn win close" title="关闭">✕</button>
+  </div>
+</header>
+
+<main>
+  <!-- ══ 首页 ══ -->
+  <section id="screen-home" class="screen active">
+    <img class="home-drift" src="assets/snow-drift.svg" alt="" aria-hidden="true">
+    <div class="home-wrap">
+      <img class="home-garland" src="assets/garland.svg" alt="" aria-hidden="true">
+      <div class="home-title-block">
+        <h1 class="home-title">圣诞抽奖</h1>
+        <div class="home-sub">CHRISTMAS LUCKY DRAW</div>
+      </div>
+      <div class="home-menu">
+        <button id="home-start" class="home-card">
+          <span class="home-card-ic"><svg class="ic"><use href="#i-dice"/></svg></span>
+          <span class="home-card-label">Start</span>
+          <span class="home-card-sub">开始抽奖</span>
+          <span id="home-start-badge" class="home-badge hidden">名单为空</span>
+        </button>
+        <button id="home-setting" class="home-card">
+          <span class="home-card-ic"><svg class="ic"><use href="#i-gear"/></svg></span>
+          <span class="home-card-label">Setting</span>
+          <span class="home-card-sub">名单设置</span>
+        </button>
+        <button id="home-credit" class="home-card">
+          <span class="home-card-ic"><svg class="ic"><use href="#i-medal"/></svg></span>
+          <span class="home-card-label">Credit</span>
+          <span class="home-card-sub">制作者</span>
+        </button>
+        <button id="home-exit" class="home-card danger">
+          <span class="home-card-ic"><svg class="ic"><use href="#i-power"/></svg></span>
+          <span class="home-card-label">Exit</span>
+          <span class="home-card-sub">退出程序</span>
+        </button>
+      </div>
+      <div class="home-stats">
+        <span class="count-pill" id="home-stat-names">0 人在名单</span>
+        <span class="count-pill" id="home-stat-drawn">0 位已产生</span>
+        <span class="count-pill" id="home-stat-left">0 位待抽</span>
+      </div>
+      <div class="home-scene" aria-hidden="true">
+        <img class="hs-open" src="assets/gift_open.png" alt="">
+        <img class="hs-globe" src="assets/snowglobe.png" alt="">
+        <img class="hs-tree" src="assets/tree_lit.png" alt="">
+        <img class="hs-gift-r" src="assets/gift_red_closed.png" alt="">
+        <img class="hs-gift-b" src="assets/gift_blue_closed.png" alt="">
+      </div>
+      <div class="home-foot">v1.1.2 · MERRY CHRISTMAS &amp; GOOD LUCK 🎄</div>
+    </div>
+  </section>
+
+  <!-- ══ 名单设置屏 ══ -->
+  <section id="screen-setting" class="screen">
+    <button id="setting-back" class="btn ghost small back-btn setting-back"><svg class="ic"><use href="#i-home"/></svg><span class="btn-label">首页</span></button>
+    <div class="panel glass roster-panel">
+      <h1 class="panel-title">名单设置</h1>
+      <p class="panel-sub">添加、改名或批量导入参与者 · 自动保存</p>
+      <div class="add-row">
+        <input id="input-name" type="text" maxlength="24" placeholder="输入名字，回车添加…" autocomplete="off">
+        <button id="btn-add" class="btn">添 加</button>
+        <button id="btn-bulk" class="btn ghost">批量粘贴</button>
+      </div>
+      <div class="roster-meta">
+        <span id="roster-count" class="count-pill">0 人</span>
+        <span class="hint">点击名字可改名 · × 移除</span>
+      </div>
+      <ul id="name-list" class="chip-grid"></ul>
+      <div id="roster-empty" class="empty hidden">
+        <div class="empty-icon"><svg class="ic"><use href="#i-gift"/></svg></div>
+        <p>名单还是空的，先添加参与者吧</p>
+      </div>
+      <div class="roster-foot">
+        <button id="btn-start" class="btn primary big"><svg class="ic"><use href="#i-dice"/></svg><span class="btn-label">开始抽奖</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 抽奖屏 ══ -->
+  <section id="screen-draw" class="screen">
+    <div class="draw-layout">
+      <div class="stage-col">
+        <button id="btn-back" class="btn ghost small back-btn"><svg class="ic"><use href="#i-home"/></svg><span class="btn-label">首页</span></button>
+        <div class="panel glass stage-panel">
+          <div id="stage-label" class="stage-label">准备好了吗？</div>
+          <div id="stage-sub" class="stage-sub">点击「开始抽奖」，抽出第一位幸运儿</div>
+          <div id="machine" class="machine st-idle">
+            <img class="machine-cabinet" src="assets/machine-cabinet.svg" alt="" aria-hidden="true">
+            <div id="machine-marquee" class="machine-marquee">LUCKY DRAW</div>
+            <div class="machine-lamps mt" aria-hidden="true"></div>
+            <div class="machine-lamps ml" aria-hidden="true"></div>
+            <div class="machine-lamps mr" aria-hidden="true"></div>
+            <div id="reel-frame" class="reel-frame">
+              <canvas id="reel"></canvas>
+              <div class="reel-glow"></div>
+              <div class="reel-pointer left">▶</div>
+              <div class="reel-pointer right">◀</div>
+            </div>
+            <div class="machine-glass" aria-hidden="true"></div>
+          </div>
+          <div class="draw-controls">
+            <button id="btn-draw" class="btn primary big"><svg class="ic"><use href="#i-dice"/></svg><span class="btn-label">开始抽奖</span></button>
+            <button id="btn-undo" class="btn ghost"><svg class="ic"><use href="#i-undo"/></svg><span class="btn-label">撤销</span></button>
+            <button id="btn-reset" class="btn ghost danger"><svg class="ic"><use href="#i-reset"/></svg><span class="btn-label">重置</span></button>
+          </div>
+        </div>
+        <div class="stats-row">
+          <div class="stat glass"><span class="stat-num" id="stat-pool">0</span><span class="stat-cap">待抽</span></div>
+          <div class="stat glass"><span class="stat-num" id="stat-drawn">0</span><span class="stat-cap">已抽</span></div>
+          <div class="stat glass"><span class="stat-num" id="stat-total">0</span><span class="stat-cap">总人数</span></div>
+        </div>
+      </div>
+      <aside class="side-col">
+        <div class="panel glass tree-panel">
+          <div class="tree-head"><span class="head-ic"><svg class="ic"><use href="#i-tree"/></svg>圣诞树进度</span><span id="tree-progress" class="count-pill">0%</span></div>
+          <div class="tree-stage">
+            <img id="tree-base-img" class="tree-img" src="assets/tree_plain.png" alt="" aria-hidden="true">
+            <img id="tree-lit-img" class="tree-img tree-lit" src="assets/tree_lit.png" alt="" aria-hidden="true">
+            <canvas id="tree-canvas"></canvas>
+          </div>
+        </div>
+        <div class="panel glass winners-panel">
+          <div class="winners-head"><svg class="ic"><use href="#i-trophy"/></svg>获奖记录</div>
+          <ul id="winner-list"></ul>
+          <div id="winners-empty" class="empty small hidden"><p>还没有人获奖</p></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ══ 制作者屏 ══ -->
+  <section id="screen-credit" class="screen">
+    <img class="credit-drift" src="assets/snow-drift.svg" alt="" aria-hidden="true">
+    <div class="panel glass credit-panel">
+      <button id="credit-back" class="btn ghost small back-btn credit-back"><svg class="ic"><use href="#i-home"/></svg><span class="btn-label">首页</span></button>
+      <img class="credit-medal" src="assets/credit-medal.svg" alt="Medal emblem" aria-hidden="true">
+      <h1 class="credit-name">Victor Tong</h1>
+      <div class="credit-role">CREATOR · DEVELOPER · 制作者</div>
+      <div class="credit-divider" aria-hidden="true"></div>
+      <p class="credit-quote">“May every draw bring a little Christmas magic.” 🎄</p>
+      <div class="credit-meta">ChristmasLottery v1.1.2 · Windows Portable</div>
+    </div>
+  </section>
+</main>
+
+<!-- ══ 揭示仪式层 ══ -->
+<div id="ceremony" class="hidden" aria-hidden="true">
+  <div class="cer-dim"></div>
+  <div class="cer-spot"></div>
+  <div class="cer-stage">
+    <div class="cer-rays" id="cer-rays" aria-hidden="true"></div>
+    <div class="giftbox" id="giftbox">
+      <img id="gb-body-img" src="assets/giftbox-body.svg" alt="" aria-hidden="true">
+      <img id="gb-lid" class="gb-lid" src="assets/giftbox-lid.svg" alt="" aria-hidden="true">
+    </div>
+    <div class="cer-burst" id="cer-burst"></div>
+    <div class="cer-shock" id="cer-shock"></div>
+    <img class="cer-medal" id="cer-medal" src="assets/star_medal.png" alt="" aria-hidden="true">
+    <div class="cer-name" id="cer-name"></div>
+    <div class="cer-caption" id="cer-caption"></div>
+  </div>
+</div>
+
+<!-- 里程碑横幅 -->
+<div id="milestone" class="hidden"><span id="milestone-text"></span></div>
+
+<!-- ══ 弹窗 ══ -->
+<div id="modal-bulk" class="modal hidden">
+  <div class="modal-card glass">
+    <h2>批量粘贴名字</h2>
+    <p class="modal-sub">用换行、逗号或顿号分隔</p>
+    <textarea id="bulk-text" rows="8" placeholder="张三&#10;李四&#10;王五"></textarea>
+    <div class="modal-actions">
+      <button id="bulk-cancel" class="btn ghost">取消</button>
+      <button id="bulk-ok" class="btn primary">添 加</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-confirm" class="modal hidden">
+  <div class="modal-card glass">
+    <h2 id="confirm-title">确认</h2>
+    <p id="confirm-msg" class="modal-sub"></p>
+    <div class="modal-actions">
+      <button id="confirm-cancel" class="btn ghost">取消</button>
+      <button id="confirm-ok" class="btn danger">确 定</button>
+    </div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<!-- ══ 开场 ══ -->
+<div id="splash">
+  <div class="splash-inner">
+    <img class="splash-flake" src="assets/splash-flake.svg" width="110" height="110" alt="" aria-hidden="true">
+    <div class="splash-title">圣诞抽奖</div>
+    <div class="splash-sub">CHRISTMAS LUCKY DRAW</div>
+  </div>
+</div>
+
+<script src="music.js"></script>
+<script src="scene.js"></script>
+<script src="reel.js"></script>
+<script src="tree.js"></script>
+<script src="ceremony.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

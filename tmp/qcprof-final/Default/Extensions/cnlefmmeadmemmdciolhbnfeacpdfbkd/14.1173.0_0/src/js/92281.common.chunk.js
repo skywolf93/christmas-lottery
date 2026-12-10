@@ -1,0 +1,1 @@
+(self.webpackChunk=self.webpackChunk||[]).push([[92281],{1223:(a,e,p)=>{function r(a){a.languages.hpkp={directive:{pattern:/\b(?:includeSubDomains|max-age|pin-sha256|preload|report-to|report-uri|strict)(?=[\s;=]|$)/i,alias:"property"},operator:/=/,punctuation:/;/}}p.r(e),p.d(e,{default:()=>r}),r.displayName="hpkp",r.aliases=[]}}]);

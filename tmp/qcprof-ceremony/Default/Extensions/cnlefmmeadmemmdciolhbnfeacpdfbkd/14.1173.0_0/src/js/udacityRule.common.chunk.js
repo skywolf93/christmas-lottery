@@ -1,0 +1,1 @@
+(self.webpackChunk=self.webpackChunk||[]).push([[88482],{20714:(e,n,a)=>{a.r(n),a.d(n,{Udacity:()=>t});var t,c=a(41248),u=a(68060),d=a(90952),i=a(7664);!function(e){const n=c.Xr.generic(()=>({replaceEvent:"paste",deletionEvent:"keydown"}));e.page=(0,d.Hw)({name:"udacity",domain:u.TY},[n,...i.M.newLayoutRules])}(t||(t={}))}}]);

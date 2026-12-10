@@ -1,0 +1,1 @@
+import{s as e,t}from"./light-DpwAPC3D.js";import{t as n}from"./light-mYHq7J0v.js";import{t as r}from"./light-R7HsENd1.js";function i(e){let{textColorDisabled:t}=e;return{iconColorDisabled:t}}var a=e({name:`InputNumber`,common:t,peers:{Button:r,Input:n},self:i});export{a as t};
