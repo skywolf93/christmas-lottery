@@ -14,7 +14,7 @@ Zac 个人圣诞聚会抽奖桌面 App。Electron 33 + electron-builder 25，Win
   - `scene-draw.js` — 客厅背景 cover-fit 锚点（SOCKS 袜子名字槽 / SCREEN 轮盘区矩形）
   - `ceremony.js` — Santa 仪式状态机：相位 enter/toss/stir/suspense/lift，WebP 帧序列播放（toss/stir 各 81 帧、lift 81 帧末 32 帧 hold）
 - `renderer/assets/` — **全部 WebP q88**（alpha 无损）：仪式帧 `santa-clips/{toss,stir,lift}/frame_XXX.webp`、装饰精灵；PNG 原档备份在工作区 `.scratch\`（不入库）
-- `tools/` — make-icon.js、qc-build.ps1、qc-server.js；`qc/` — 历史 QC 脚本
+- `tools/` — make-icon.js、qc-build.ps1、qc-server.js；`qc/` — 历史 QC 脚本；2026-12-10 马拉松归档：`regression-127.js`（RM 三 pass+五相位+console）、`smoke-127.js`（三屏+版本核对）、`toast-fail-128.js`（R10 失败路真注入）。脚本内截图 OUT 路径为工作区 `.scratch\` 约定，跑前按需改
 
 ## 构建（Windows 坑位备忘）
 
