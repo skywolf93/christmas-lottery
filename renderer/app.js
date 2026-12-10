@@ -46,8 +46,16 @@
     clearTimeout(saveTimer);
     saveTimer = null;
     state.version = 2;
-    if (api) api.saveState(state);
-    else { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ } }
+    if (api) {
+      // R10（1.2.8 候选）：磁盘写失败不再静默——state:save 返回 false/异常时 toast 提示，
+      // 同文案自动合并计数；下次任意改动仍会防抖重试保存。
+      const warn = () => toast('保存失败：无法写入磁盘，下次操作将自动重试');
+      try {
+        const r = api.saveState(state);
+        if (r && typeof r.then === 'function') r.then((ok) => { if (ok === false) warn(); }, warn);
+        else if (r === false) warn();
+      } catch (e) { warn(); }
+    } else { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ } }
   }
   function save() {
     clearTimeout(saveTimer);
