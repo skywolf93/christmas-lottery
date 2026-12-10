@@ -527,7 +527,7 @@
       if (d.round === 1) {
         const medal = document.createElement('img');
         medal.className = 'w-medal';
-        medal.src = 'assets/star_medal.png';
+        medal.src = 'assets/star_medal.webp';
         medal.alt = '';
         li.appendChild(medal);
       }
@@ -679,7 +679,7 @@
    v1.2.2（Zac 反馈 2026-12-09「到边界的时候fade出去，转好后在fade进来」）：边界淡出转弯——到达路径最左/最右点（朝向翻转点）前雪橇淡出，不可见期间完成朝向翻转（速率提至 0.25 快速收敛），转好后淡入；过零硬翻不再可见。淡出/隐藏时长由 TURN_FADE_OUT/TURN_FADE_HOLD 可调。
    v1.2.2 修订：翻转点 u 改为 measure() 后数值校准（右极端真实 u≈0.844 而非控制点 0.8；写死会让右侧转弯暴露在淡入后）；切线改 ±0.01u 居中宽窗吞掉左边界双谷过冲，消除 scaleX 抖动。
    纯装饰：.home-sky 在 .home-wrap 之下，不挡任何按钮；
-   reduced-motion 时本模块不启动，由 CSS 给静态外观（仍用旧静态素材 sleigh_deco.png）。
+   reduced-motion 时本模块不启动，由 CSS 给静态外观（仍用旧静态素材 sleigh_deco.webp）。
    ═══════════════════════════════════════════════════════════ */
 (() => {
   const img = document.querySelector('.home-sleigh');
@@ -689,10 +689,10 @@
 
   // 跑动帧动画：先预加载 4 帧，再切 src，避免播放中白闪/卡顿
   const RUN_FRAMES = [
-    'assets/sleigh_run_f1.png', 'assets/sleigh_run_f2.png',
-    'assets/sleigh_run_f3.png', 'assets/sleigh_run_f4.png',
-    'assets/sleigh_run_f5.png', 'assets/sleigh_run_f6.png',
-    'assets/sleigh_run_f7.png', 'assets/sleigh_run_f8.png'
+    'assets/sleigh_run_f1.webp', 'assets/sleigh_run_f2.webp',
+    'assets/sleigh_run_f3.webp', 'assets/sleigh_run_f4.webp',
+    'assets/sleigh_run_f5.webp', 'assets/sleigh_run_f6.webp',
+    'assets/sleigh_run_f7.webp', 'assets/sleigh_run_f8.webp'
   ];
   const FRAME_MS = 65;               // v1.1.9 8 帧：单帧 65ms，循环周期 ~520ms 与旧 4 帧一致
   RUN_FRAMES.forEach(s => { const pre = new Image(); pre.src = s; });
