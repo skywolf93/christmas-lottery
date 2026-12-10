@@ -400,23 +400,18 @@
     spinning = true;
     setMachineState('spin');
     Sound.ensure();
-    Sound.riser(1.25);
     el.stageLabel.textContent = '好运降临中…';
-    el.stageSub.textContent = '命运之轮转动中';
+    el.stageSub.textContent = '圣诞老人正在翻找签文…';
     updateDrawButton();
 
     const targetIdx = (Math.random() * p.length) | 0;
     const target = p[targetIdx];
-    Reel.spin({
-      names: p.map((n) => n.name),
-      targetIndex: targetIdx,
-      duration: 2700 + Math.random() * 700,
-      onTick: (prog) => Sound.tick(prog),
-      onDone: () => commitAndReveal(target)
-    });
+    // Santa 化（2026-12-10 Zac 批准）：滚轮窗已拆，悬念段搬全屏仪式层——
+    // 抽签后直接进仪式；悬念相位由候选名字快闪（ceremony.js suspFlick）接管原滚轮滚动悬念。
+    commitAndReveal(target, p.map((n) => n.name));
   }
 
-  function commitAndReveal(target) {
+  function commitAndReveal(target, candidates) {
     // v1.1.7 B2：取 max(round)+1 兜底，保证编号唯一递增
     const round = state.drawn.reduce((m, d) => Math.max(m, d.round || 0), 0) + 1;
     state.drawn.push({ id: target.id, name: target.name, at: Date.now(), round: round });
@@ -426,6 +421,7 @@
     Ceremony.run({
       name: target.name,
       round: round,
+      candidates: candidates, // Santa 化：悬念相位候选名字快闪池（startSpin 传入）
       onDone: () => {
         setMachineState('win');
         el.stageLabel.textContent = '🎉 第 ' + round + ' 位幸运儿';
