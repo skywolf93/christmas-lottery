@@ -5,6 +5,8 @@
    ═══════════════════════════════════════════════════════════ */
 window.Tree = (() => {
   const cvs = document.getElementById('tree-canvas');
+  // 2026-12-10 Zac 拍板移除树进度面板 → canvas 不存在，整模块降级 no-op，app.js 调用点零改动
+  if (!cvs) return { init() {}, add() {}, removeLast() {}, reset() {}, setGlow() {} };
   const ctx = cvs.getContext('2d');
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

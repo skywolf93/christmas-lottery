@@ -382,7 +382,7 @@
     animateNum(el.statDrawn, state.drawn.length);
     animateNum(el.statTotal, state.names.length);
     const pct = state.names.length ? Math.round((state.drawn.length / state.names.length) * 100) : 0;
-    el.treeProgress.textContent = pct + '%';
+    if (el.treeProgress) el.treeProgress.textContent = pct + '%';
     el.btnUndo.disabled = state.drawn.length === 0;
     updateDrawButton();
     // 树随进度点亮：tree_lit 覆盖层透明度 = 进度（首球保底可见）
