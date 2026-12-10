@@ -1,7 +1,7 @@
 # Christmas Lucky Draw（圣诞抽奖）
 
 Zac 个人圣诞聚会抽奖桌面 App。Electron 33 + electron-builder 25，Windows portable 单文件目标。
-当前版本 **1.2.6**（git tag `v1.2.6`）。
+当前版本 **1.2.7**（git tag `v1.2.7`）。
 
 ## 结构
 
