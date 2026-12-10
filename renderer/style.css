@@ -877,6 +877,11 @@ body.exiting { animation: appExit 0.34s ease forwards; }
 /* 机台状态灯：idle 慢追光 / spin 快追光增亮 / win 全亮+铭牌脉冲 */
 #machine.st-spin .machine-lamps { animation-duration: 0.32s; opacity: 1; filter: brightness(1.45); }
 #machine.st-spin .machine-cabinet { filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 18px rgba(245, 197, 66, 0.22)); }
+
+/* 2026-12-10 Zac 批准：机台装饰层（金边 trim + 底座 bar + 名牌 ribbon）；纯装饰，不动轮盘逻辑 */
+.machine::before { content: ''; position: absolute; inset: -12px; border-radius: 26px; border: 2px solid rgba(245, 197, 66, 0.75); box-shadow: 0 0 26px rgba(245, 197, 66, 0.22), inset 0 0 20px rgba(245, 197, 66, 0.10); pointer-events: none; z-index: 5; }
+.machine::after { content: ''; position: absolute; left: 10%; right: 10%; bottom: -26px; height: 14px; background: linear-gradient(#f5c542, #a8802a); border-radius: 7px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5); pointer-events: none; z-index: 2; }
+.machine-plate { position: absolute; left: 50%; transform: translateX(-50%); bottom: -56px; padding: 4px 20px; background: linear-gradient(#132643, #0d1b30); border: 1px solid rgba(245, 197, 66, 0.65); border-radius: 999px; color: #f0d488; font: 600 12px/1.6 system-ui, sans-serif; letter-spacing: 2px; white-space: nowrap; pointer-events: none; z-index: 5; }
 #machine.st-win .machine-lamps { animation: none; opacity: 1; filter: brightness(1.6) saturate(1.2); }
 #machine.st-win .machine-cabinet { filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 26px rgba(245, 197, 66, 0.4)); }
 #machine.st-win .machine-marquee { animation: marqueeWin 1.1s ease-in-out infinite; }
