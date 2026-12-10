@@ -13,6 +13,7 @@ window.Santa3D = (() => {
   let clips = [];
   let container = null;   // stage 2: 挂进仪式容器（null = 全屏演示路由）
   let fade = null;        // {from,to,t0,ms} 交叉淡入权重
+  let canvasEl = null;    // M5-B: blocking 捕获源
 
   function dims() {
     if (container) return [container.clientWidth || 1, container.clientHeight || 1];
@@ -46,6 +47,7 @@ window.Santa3D = (() => {
     if (!lib || !lib.THREE) { console.error('[santa3d] vendor bundle missing'); return Promise.resolve(); }
     const THREE = lib.THREE;
     const canvas = document.createElement('canvas');
+    canvasEl = canvas;
     if (container) {
       canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:1;';
       container.appendChild(canvas);
@@ -133,6 +135,28 @@ window.Santa3D = (() => {
     return true;
   }
 
+  /* M5-B blocking 捕获：硬切到 clip、seek 到 tSec、同步渲染一帧返回 dataURL。
+     用途：rig+clips 当动作/镜头 blocking 层 → 喂本地 Wan2.2 I2V 验镜头可控性。 */
+  function captureAt(name, tSec) {
+    if (!mixer || !canvasEl) return null;
+    const clip = clips.find((c) => c.name === name);
+    if (!clip) return null;
+    fade = null;
+    const THREE = window.SantaThree.THREE;
+    const a = mixer.clipAction(clip);
+    a.reset();
+    a.setLoop(THREE.LoopOnce, Infinity);
+    a.clampWhenFinished = true;
+    a.setEffectiveWeight(1);
+    if (current && current !== a) current.stop();
+    current = a;
+    a.play();
+    a.time = Math.max(0, Math.min(tSec, clip.duration));
+    mixer.update(0);
+    renderer.render(scene, camera);
+    return canvasEl.toDataURL('image/png');
+  }
+
   function autoMount() {
     if (location.hash !== '#santa3d') return;
     const boot = () => { init(); };
@@ -142,7 +166,7 @@ window.Santa3D = (() => {
   autoMount();
 
   return {
-    init, play, crossfadeTo,
+    init, play, crossfadeTo, captureAt,
     get ready() { return ready; },
     get clips() { return clips.map((c) => c.name); }
   };
