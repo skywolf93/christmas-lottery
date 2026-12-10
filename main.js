@@ -56,7 +56,9 @@ function createWindow() {
 
 ipcMain.handle('state:load', () => {
   try {
-    return JSON.parse(fs.readFileSync(STATE_FILE(), 'utf8'));
+    const data = JSON.parse(fs.readFileSync(STATE_FILE(), 'utf8'));
+    // Only accept plain objects; corrupted or wrong-shape payloads fall back to fresh state.
+    return (data && typeof data === 'object' && !Array.isArray(data)) ? data : null;
   } catch {
     return null;
   }
@@ -64,7 +66,11 @@ ipcMain.handle('state:load', () => {
 
 ipcMain.handle('state:save', (_event, data) => {
   try {
-    fs.writeFileSync(STATE_FILE(), JSON.stringify(data));
+    const file = STATE_FILE();
+    const tmp = file + '.tmp';
+    // Atomic write: tmp + rename. A crash mid-write can no longer truncate the state file.
+    fs.writeFileSync(tmp, JSON.stringify(data));
+    fs.renameSync(tmp, file);
     return true;
   } catch {
     return false;
