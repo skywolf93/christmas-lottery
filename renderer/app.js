@@ -672,6 +672,8 @@
     };
     setTimeout(killSplash, 1600);
     sp.addEventListener('click', killSplash);
+    // 仪式v3：空闲预载 — 3D 探测 + 仪式 clip 帧，START 零等待
+    setTimeout(() => { try { Ceremony.warmup(); } catch (e) { /* 预载失败不影响主流程 */ } }, 2400);
   }
   init();
 })();

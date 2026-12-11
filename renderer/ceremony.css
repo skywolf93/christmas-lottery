@@ -179,3 +179,138 @@
 #ceremony.mode3d .santa-wrap,
 #ceremony.mode3d #sack,
 #ceremony.mode3d #santa-hand { display: none !important; }
+
+/* ═══ 仪式 v3 节奏重排版（2026-12-11）：雪帘/雪人/闪切/跳过提示/定格微颤/签纸冲镜头 ═══ */
+
+/* 跳过：仪式期间层捕获点击（空格由 JS 绑定），结束后恢复穿透 */
+#ceremony.on { pointer-events: auto; }
+
+/* ── 雪帘视差：远层小密慢、近层大疏快带漂移 ── */
+.cer-snow {
+  position: absolute; inset: 0; pointer-events: none;
+  background-repeat: repeat;
+}
+.cer-snow-far {
+  opacity: 0.5;
+  background-image:
+    radial-gradient(0.35vh 0.35vh at 22% 18%, rgba(255,255,255,0.9) 50%, transparent 51%),
+    radial-gradient(0.28vh 0.28vh at 68% 42%, rgba(255,255,255,0.75) 50%, transparent 51%),
+    radial-gradient(0.4vh 0.4vh at 41% 71%, rgba(255,255,255,0.8) 50%, transparent 51%),
+    radial-gradient(0.3vh 0.3vh at 87% 84%, rgba(255,255,255,0.7) 50%, transparent 51%),
+    radial-gradient(0.32vh 0.32vh at 9% 56%, rgba(255,255,255,0.8) 50%, transparent 51%);
+  background-size: 34vh 34vh, 27vh 27vh, 41vh 41vh, 31vh 31vh, 23vh 23vh;
+  animation: cerSnowFar 26s linear infinite;
+}
+.cer-snow-near {
+  opacity: 0.75;
+  background-image:
+    radial-gradient(0.8vh 0.8vh at 30% 25%, rgba(255,255,255,0.95) 50%, transparent 51%),
+    radial-gradient(0.6vh 0.6vh at 75% 55%, rgba(255,255,255,0.85) 50%, transparent 51%),
+    radial-gradient(0.9vh 0.9vh at 52% 82%, rgba(255,255,255,0.9) 50%, transparent 51%);
+  background-size: 48vh 48vh, 39vh 39vh, 56vh 56vh;
+  animation: cerSnowNear 15s linear infinite;
+}
+@keyframes cerSnowFar { to { background-position: 6vh 34vh, -5vh 27vh, 4vh 41vh, -3vh 31vh, 5vh 23vh; } }
+@keyframes cerSnowNear { to { background-position: -10vh 48vh, 8vh 39vh, -6vh 56vh; } }
+
+/* ── 雪人剪影：横幅/谢幕相位出现并鼓掌（纯 CSS 造型） ── */
+.cer-snowmen {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 20vh;
+  pointer-events: none; opacity: 0; transition: opacity 0.7s ease; z-index: 2;
+}
+#ceremony[data-phase="banner"] .cer-snowmen,
+#ceremony[data-phase="curtain"] .cer-snowmen { opacity: 1; }
+.snowman { position: absolute; bottom: 1.5vh; width: 10vh; height: 15vh; }
+.sm-l { left: 5vw; }
+.sm-r { right: 5vw; }
+.snowman::before { /* 身体 */
+  content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 10vh; height: 9.5vh; border-radius: 50% 50% 46% 46%;
+  background: radial-gradient(90% 90% at 50% 20%, #16224a 0%, #0b1330 70%);
+}
+.snowman::after { /* 头 + 帽檐剪影 */
+  content: ''; position: absolute; bottom: 8.6vh; left: 50%; transform: translateX(-50%);
+  width: 6.2vh; height: 6.2vh; border-radius: 50%;
+  background: radial-gradient(90% 90% at 50% 25%, #1b2a58 0%, #0d1533 75%);
+  box-shadow: 0 -1.5vh 0 -0.8vh #0a1026;
+}
+.sn-arm {
+  position: absolute; bottom: 6.4vh; width: 5.4vh; height: 0.9vh;
+  border-radius: 0.5vh; background: #0b1330;
+}
+.sn-arm.a-l { left: -3.2vh; transform-origin: 90% 50%; }
+.sn-arm.a-r { right: -3.2vh; transform-origin: 10% 50%; }
+#ceremony[data-phase="banner"] .sm-l .sn-arm.a-l { animation: snClapL 0.55s ease-in-out infinite; }
+#ceremony[data-phase="banner"] .sm-l .sn-arm.a-r { animation: snClapR 0.55s ease-in-out infinite; }
+#ceremony[data-phase="banner"] .sm-r .sn-arm.a-l { animation: snClapL 0.55s ease-in-out 0.18s infinite; }
+#ceremony[data-phase="banner"] .sm-r .sn-arm.a-r { animation: snClapR 0.55s ease-in-out 0.18s infinite; }
+@keyframes snClapL { 0%, 100% { transform: rotate(16deg); } 50% { transform: rotate(-22deg); } }
+@keyframes snClapR { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(22deg); } }
+
+/* ── match-cut：签纸冲镜头放大占满全屏 + 金光闪 + Santa 淡出，横幅接棒 ── */
+.cer-flash {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: 6;
+  background: radial-gradient(62% 62% at 50% 44%, rgba(255,246,220,0.95) 0%, rgba(255,214,110,0.55) 42%, transparent 74%);
+}
+#ceremony[data-phase="cut"] .cer-flash { animation: cerFlash 0.44s ease-out forwards; }
+@keyframes cerFlash { 0% { opacity: 0; } 26% { opacity: 1; } 100% { opacity: 0; } }
+#ceremony[data-phase="cut"] .slip-draw { animation: slipZoom 0.42s cubic-bezier(0.55, 0, 0.85, 0.5) forwards; }
+@keyframes slipZoom {
+  0% { left: 71%; top: 22%; transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+  100% { left: 50%; top: 44%; transform: translate(-50%, -50%) scale(26) rotate(0deg); opacity: 0.95; }
+}
+#ceremony[data-phase="cut"] .santa-clip-img,
+#ceremony[data-phase="cut"] .santa-img,
+#ceremony[data-phase="cut"] .sack,
+#ceremony[data-phase="cut"] .santa-hand,
+#ceremony[data-phase="cut"] .cer-santa3d { opacity: 0; }
+
+/* ── 读签停顿：全场缓推近签纸 + 签纸金光呼吸 ── */
+#ceremony[data-phase="read"] .santa-wrap {
+  transition: transform 0.45s ease;
+  transform: translate(-50%, -50%) scale(1.055);
+}
+#ceremony[data-phase="read"] .slip-draw { animation: slipGlow 0.9s ease-in-out infinite; }
+@keyframes slipGlow {
+  0%, 100% { filter: drop-shadow(0 0 14px rgba(245, 197, 66, 0.5)); }
+  50% { filter: drop-shadow(0 0 30px rgba(245, 197, 66, 0.95)); }
+}
+
+/* ── 定格微颤：freeze 相位整体轻颤五次后静止（animation 优先级高于常态 transform） ── */
+#ceremony[data-phase="freeze"] .santa-wrap { animation: cerTremor 0.1s linear 5; }
+@keyframes cerTremor {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  30% { transform: translate(-50.35%, -50%) scale(1); }
+  70% { transform: translate(-49.65%, -50.2%) scale(1); }
+}
+
+/* ── 抽出瞬间小跳：快速弹跳一次（JS 挂 yank 类 340ms） ── */
+.santa-wrap.yank { animation: cerYank 0.3s ease-out; }
+@keyframes cerYank {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  40% { transform: translate(-50%, -51.5%) scale(1.05); }
+}
+
+/* ── 聚光灯相位聚焦：lift/read 光束收窄增亮，聚焦签纸 ── */
+#ceremony[data-phase="lift"] .cer-spot,
+#ceremony[data-phase="read"] .cer-spot {
+  clip-path: polygon(46.5% 0, 53.5% 0, 66% 100%, 34% 100%);
+  filter: blur(5px) brightness(1.3);
+}
+
+/* ── 跳过提示 ── */
+.cer-skip {
+  position: absolute; bottom: 3.2vh; left: 50%; transform: translateX(-50%);
+  font-size: 1.7vh; letter-spacing: 0.25em; color: rgba(255, 236, 190, 0.6);
+  opacity: 0; transition: opacity 0.6s ease; z-index: 7; pointer-events: none;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+#ceremony.skippable .cer-skip { opacity: 1; }
+
+/* ── reduced-motion：新增循环/抖动动画全部停掉 ── */
+@media (prefers-reduced-motion: reduce) {
+  .cer-snow-far, .cer-snow-near { animation: none !important; }
+  #ceremony[data-phase="freeze"] .santa-wrap, .santa-wrap.yank { animation: none !important; }
+  #ceremony[data-phase="banner"] .sn-arm { animation: none !important; }
+  #ceremony[data-phase="read"] .slip-draw { animation: none !important; }
+}

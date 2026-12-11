@@ -3,6 +3,7 @@
    BGM：八音盒音色循环演奏 Jingle Bells（公有领域旋律）+ 柔 pad
    SFX：tick(音高爬升)/riser/boom/sparkle/fanfare/bell/click/rattle/pop
         + v1.1.2 C4：gasp(人群倒吸气)/applause(掌声)/medalDing(奖章清音)
+        + 仪式v3：tinkle(短铃·绑搅动节奏)/hush(唱针静默·揭晓前全静)
    ═══════════════════════════════════════════════════════════ */
 window.Sound = (() => {
   let ctx = null, master = null, musicGain = null, sfxGain = null;
@@ -330,6 +331,22 @@ window.Sound = (() => {
       src.connect(filt); filt.connect(g); g.connect(sfxGain);
       src.start(t); src.stop(t + dur + 0.05);
       lfo.start(t); lfo.stop(t + dur + 0.05);
+    },
+    // 仪式v3 短铃 tinkle：与 stir 布料摩擦 2.2Hz AM 同步，摇袋一拍一铃
+    tinkle() {
+      if (!ctx || !enabled) return;
+      const t = now();
+      pluck(NOTE_FREQ['E7'], t, 0.3, sfxGain, 0.3);
+      pluck(NOTE_FREQ['B6'], t + 0.05, 0.2, sfxGain, 0.26);
+      noise(t, 0.025, 'highpass', 6000, 6000, 0.05);
+    },
+    // 仪式v3 唱针静默 hush：音乐瞬间沉底到 level，dur 后抬起 — 揭晓前全静反差
+    hush(dur, level) {
+      if (!ctx || !musicGain) return;
+      const t = now();
+      musicGain.gain.cancelScheduledValues(t);
+      musicGain.gain.setTargetAtTime(level == null ? 0.015 : level, t, 0.03);
+      musicGain.gain.setTargetAtTime(0.5, t + dur, 0.18);
     }
   };
 
