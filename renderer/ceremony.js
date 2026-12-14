@@ -115,7 +115,7 @@ window.Ceremony = (() => {
     busy = true;
     skipHit = false; skipRes = null;
     setName(opts.name);
-    const capText = '第 ' + opts.round + ' 位幸运儿 · 本周之星';
+    const capText = '第 ' + opts.round + ' 位幸运儿';
     capEl.textContent = capText;
     root.classList.remove('hidden', 'on');
     cleanup();
