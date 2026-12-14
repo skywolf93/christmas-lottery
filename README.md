@@ -1,7 +1,7 @@
 # Christmas Lucky Draw（圣诞抽奖）
 
 Zac 个人圣诞聚会抽奖桌面 App。Electron 33 + electron-builder 25，Windows portable 单文件目标。
-当前版本 **1.3.0**（git tag `v1.2.7` 为最后打标版本）。
+当前版本 **1.3.1**（git tag `v1.2.7` 为最后打标版本）。
 
 ## 结构
 
@@ -45,6 +45,12 @@ npx.cmd electron-builder --win portable
 
 enter 前置 ~3.4s 机器转动；toss ≈1.5s；stir ≈2.6s；suspense ≈1.5s；lift → 结果页。
 clip 播放参数：toss/stir totalMs 2600（80 帧）、lift 1600（末 32 帧 hold）。
+
+## 1.3.1 ceremony 场景 polish（2026-12-14）
+
+- 灯光 polish：新增暖色 AREA rim light `PF_rim`（90W、size 1.0、位置 (0.35,1.1,1.9)、色 (1.0,0.72,0.45)、瞄准 (0.35,-0.1,1.2)），主体与背景分离；两轮 QC 收敛地面光溢（收紧后无不明光源误读）
+- enter 机位镜头 40→35mm 加宽：壁炉＋礼物盒入镜，构图更完整
+- 全量重渲 182 帧（headless EEVEE ~114s），WebP q90 覆盖 ceremony/ 182 帧；QC 抽帧 enter/lift/cut 通过
 
 ## 1.3.0 ceremony 动捕 retarget（2026-12-14）
 
