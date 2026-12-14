@@ -12,7 +12,7 @@ Zac 个人圣诞聚会抽奖桌面 App。Electron 33 + electron-builder 25，Win
   - `app.js` — 主流程（home/setting/draw/credit 屏、状态持久化、里程碑）
   - `reel.js` / `tree.js` / `fx.js` / `music.js` / `scene.js` — 轮盘、圣诞树进度、粒子特效、音效、场景绘制
   - `scene-draw.js` — 客厅背景 cover-fit 锚点（SOCKS 袜子名字槽 / SCREEN 轮盘区矩形）
-  - `ceremony.js` — Santa 仪式状态机：相位 enter/toss/stir/suspense/lift，WebP 帧序列播放（toss/stir 各 81 帧、lift 81 帧末 32 帧 hold）
+  - `ceremony.js` — Santa 仪式状态机：相位 enter/stir/freeze/suspense/lift（＋banner 谢幕），预渲染序列播放器播 `ceremony/frame_000..181` @24fps（BF_TOTAL=182），相位帧界见 `docs/storyboard-freeze.md`；suspense/hush 无视觉帧→冻末帧；帧加载失败回退静态图＋DOM 效果（旧 stir/lift CLIP_SPEC 路径保留兼容）
 - `renderer/assets/` — **全部 WebP q88**（alpha 无损）：仪式帧 `santa-clips/{toss,stir,lift}/frame_XXX.webp`、装饰精灵；PNG 原档备份在工作区 `.scratch\`（不入库）
 - `tools/` — make-icon.js、qc-build.ps1、qc-server.js；`qc/` — 历史 QC 脚本；2026-12-10 马拉松归档：`regression-127.js`（RM 三 pass+五相位+console）、`smoke-127.js`（三屏+版本核对）、`toast-fail-128.js`（R10 失败路真注入）。脚本内截图 OUT 路径为工作区 `.scratch\` 约定，跑前按需改
 
