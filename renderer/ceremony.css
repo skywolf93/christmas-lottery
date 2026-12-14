@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   ceremony.css — 开奖仪式样式（v1.4.9 清理版）
+   ceremony.css — 开奖仪式样式（v1.4.11 版）
    相位驱动：#ceremony[data-phase="suspense|banner|curtain"] + 元素类
    v1.4.9（2026-12-14，Zac 批准）：Santa 退役后遗留死规则全清——
    santa-wrap/img/clip/hand、sack、slip、cer-bf、cer-santa3d/mode3d、
@@ -13,6 +13,38 @@
 
 /* 悬念相位：全场收暗，压力感拉满 */
 #ceremony[data-phase="suspense"] .cer-dim { background: rgba(2, 5, 16, 0.78); }
+
+/* ── 悬念拍装饰（v1.4.11，Zac 批准项 5）：星光闪烁 + 金光聚拢，揭晓前预热氛围 ── */
+.cer-spark {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: 4;
+  background-image:
+    radial-gradient(0.55vh 0.55vh at 14% 28%, rgba(255,240,190,0.95) 45%, transparent 56%),
+    radial-gradient(0.4vh 0.4vh at 26% 62%, rgba(255,255,255,0.85) 45%, transparent 56%),
+    radial-gradient(0.65vh 0.65vh at 38% 18%, rgba(255,224,138,0.9) 45%, transparent 56%),
+    radial-gradient(0.45vh 0.45vh at 47% 74%, rgba(255,240,190,0.8) 45%, transparent 56%),
+    radial-gradient(0.6vh 0.6vh at 58% 34%, rgba(255,255,255,0.9) 45%, transparent 56%),
+    radial-gradient(0.4vh 0.4vh at 66% 58%, rgba(255,224,138,0.85) 45%, transparent 56%),
+    radial-gradient(0.55vh 0.55vh at 76% 22%, rgba(255,240,190,0.9) 45%, transparent 56%),
+    radial-gradient(0.45vh 0.45vh at 86% 48%, rgba(255,255,255,0.8) 45%, transparent 56%),
+    radial-gradient(0.5vh 0.5vh at 92% 72%, rgba(255,224,138,0.85) 45%, transparent 56%),
+    radial-gradient(0.4vh 0.4vh at 8% 82%, rgba(255,255,255,0.75) 45%, transparent 56%),
+    radial-gradient(0.5vh 0.5vh at 33% 44%, rgba(255,240,190,0.7) 45%, transparent 56%),
+    radial-gradient(0.45vh 0.45vh at 70% 80%, rgba(255,255,255,0.8) 45%, transparent 56%);
+}
+#ceremony[data-phase="suspense"] .cer-spark { opacity: 1; animation: cerSparkBreathe 1.2s ease-in-out; }
+@keyframes cerSparkBreathe {
+  0% { opacity: 0; transform: scale(0.96); }
+  35% { opacity: 0.95; }
+  70% { opacity: 0.55; }
+  100% { opacity: 0.9; transform: scale(1.02); }
+}
+/* 金光聚拢：悬念拍预热 cer-flash，与揭幕瞬间衔接 */
+#ceremony[data-phase="suspense"] .cer-flash { animation: cerGather 1.2s ease-in-out; }
+@keyframes cerGather {
+  0% { opacity: 0; }
+  60% { opacity: 0.34; }
+  100% { opacity: 0.1; }
+}
 
 /* ── 顶部横幅（Q4：复用 #cer-caption，改横幅样式） ── */
 #ceremony .cer-caption {
@@ -123,4 +155,6 @@
 @media (prefers-reduced-motion: reduce) {
   .cer-snow-far, .cer-snow-near { animation: none !important; }
   #ceremony[data-phase="banner"] .sn-arm { animation: none !important; }
+  #ceremony[data-phase="suspense"] .cer-spark,
+  #ceremony[data-phase="suspense"] .cer-flash { animation: none !important; }
 }

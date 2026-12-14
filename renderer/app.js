@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   app.js — v1.4.10 状态 + 界面逻辑（首页路由 + 四屏切换）
+   app.js — v1.4.11 状态 + 界面逻辑（首页路由 + 四屏切换）
    state schema 兼容 v1：{names:[{id,name}], drawn:[{id,name,at,round}], sound}
    v2 新增 version:2（旧档自动迁移）
    ═══════════════════════════════════════════════════════════ */
@@ -421,10 +421,12 @@
 
     const targetIdx = cryptoPick(p.length);
     const target = p[targetIdx];
+    // v1.4.11: 名单大时轮盘密、名字飞过快——超 20 人每人加 90ms，封顶 +1800ms
+    const durBonus = Math.min(1800, Math.max(0, p.length - 20) * 90);
     Reel.spin({
       names: p.map((n) => n.name),
       targetIndex: targetIdx,
-      duration: 2700 + Math.random() * 700,
+      duration: 2700 + Math.random() * 700 + durBonus,
       onTick: (prog) => Sound.tick(prog),
       onDone: () => commitAndReveal(target)
     });
