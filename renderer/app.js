@@ -393,6 +393,15 @@
     updateHomeStats();
   }
 
+  // v1.4.10: 抽奖随机源改用 crypto（Web Crypto），拒绝采样消除取模偏差
+  function cryptoPick(n) {
+    const limit = Math.floor(0x100000000 / n) * n;
+    const buf = new Uint32Array(1);
+    let x;
+    do { crypto.getRandomValues(buf); x = buf[0]; } while (x >= limit);
+    return x % n;
+  }
+
   function startSpin() {
     if (spinning || Ceremony.busy) return;
     const p = pool();
@@ -405,7 +414,7 @@
     el.stageSub.textContent = '命运之轮转动中';
     updateDrawButton();
 
-    const targetIdx = (Math.random() * p.length) | 0;
+    const targetIdx = cryptoPick(p.length);
     const target = p[targetIdx];
     Reel.spin({
       names: p.map((n) => n.name),
