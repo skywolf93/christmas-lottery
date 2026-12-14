@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   app.js — v1.1.9 状态 + 界面逻辑（首页路由 + 四屏切换）
+   app.js — v1.4.10 状态 + 界面逻辑（首页路由 + 四屏切换）
    state schema 兼容 v1：{names:[{id,name}], drawn:[{id,name,at,round}], sound}
    v2 新增 version:2（旧档自动迁移）
    ═══════════════════════════════════════════════════════════ */
@@ -278,6 +278,11 @@
 
   function go(name) {
     if (name === current || navLock || !screenEl(name)) return;
+    // v1.4.10: 抽奖/仪式进行期间禁止切屏——防止转盘期间删名导致幽灵赢家、仪式横幅盖到其他屏
+    if (current === 'draw' && name !== 'draw' && (spinning || Ceremony.busy)) {
+      toast('抽奖进行中，稍等一下 🎄');
+      return;
+    }
     const from = screenEl(current), to = screenEl(name);
     navLock = true;
     from.classList.remove('active', 'in-right', 'in-left');

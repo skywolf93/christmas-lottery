@@ -8,6 +8,5 @@ contextBridge.exposeInMainWorld('lottery', {
   close: () => ipcRenderer.send('win:close'),
   setFullscreen: (flag) => ipcRenderer.send('win:set-fullscreen', flag),
   getVersion: () => ipcRenderer.invoke('app:version'),
-  getSantaGLB: () => ipcRenderer.invoke('santa3d:glb'),
   frameHealth: (event, info) => ipcRenderer.send('frame-health', { event: String(event), info: info || null })
 });

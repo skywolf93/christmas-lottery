@@ -104,8 +104,6 @@ window.Ceremony = (() => {
     setTimeout(() => Scene.firework(W * 0.78, H * 0.24, 'gold'), 260);
     setTimeout(() => Scene.firework(W * 0.55, H * 0.16, 'ice'), 520);
     setTimeout(() => Sound.applause(2.1), 430);
-    // fx.js 随动漫背景改版退役（未挂进 index.html）；庆祝效果已由 Scene 覆盖，guard 防孤儿调用卡死 busy。
-    if (window.FX && typeof FX.revealBurst === 'function') FX.revealBurst();
     await wait(Math.max(600, 4000 - letterInfo.doneMs));
     setPhase('curtain');
     await wait(700);
