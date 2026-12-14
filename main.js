@@ -1,8 +1,30 @@
-const { app, BrowserWindow, ipcMain, Menu } = require('electron');
+const { app, BrowserWindow, ipcMain, Menu, dialog } = require('electron');
 const path = require('path');
 const fs = require('fs');
 
 const STATE_FILE = () => path.join(app.getPath('userData'), 'lottery-state.json');
+
+/* 审计第二轮（2026-12-15）：frame-health 日志统一写入——超 1MB 保留尾部 512KB（丢弃残缺首行），绝不抛错 */
+function healthWrite(obj) {
+  try {
+    const f = path.join(app.getPath('userData'), 'frame-health.log');
+    try {
+      const sz = fs.statSync(f).size;
+      if (sz > 1048576) {
+        const fd = fs.openSync(f, 'r');
+        try {
+          const len = Math.min(sz, 524288);
+          const buf = Buffer.alloc(len);
+          fs.readSync(fd, buf, 0, len, Math.max(0, sz - len));
+          const txt = buf.toString('utf8');
+          const nl = txt.indexOf('\n');
+          fs.writeFileSync(f, nl >= 0 ? txt.slice(nl + 1) : '');
+        } finally { fs.closeSync(fd); }
+      }
+    } catch { /* 文件尚不存在，属正常 */ }
+    fs.appendFileSync(f, JSON.stringify(obj) + '\n');
+  } catch { /* watchdog 自身绝不抛错 */ }
+}
 
 let win = null;
 
@@ -52,13 +74,30 @@ function createWindow() {
   // 审计加固（2026-12-14 P3）：拒绝开新窗与外部导航——单页本地应用无需外链
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (event) => { event.preventDefault(); });
-  // 审计加固：renderer 崩溃时记日志并自动重载，避免静默白屏
+  // 审计第二轮（2026-12-15）：崩溃恢复封顶——确定性崩溃不得形成无限重载循环（30s 窗内 ≤3 次）
+  let goneCount = 0, goneWindowStart = Date.now();
   win.webContents.on('render-process-gone', (_e, details) => {
-    try {
-      fs.appendFileSync(path.join(app.getPath('userData'), 'frame-health.log'),
-        JSON.stringify({ t: new Date().toISOString(), event: 'render-process-gone', reason: details && details.reason }) + '\n');
-    } catch { /* 记录失败忽略 */ }
+    const now = Date.now();
+    if (now - goneWindowStart > 30000) { goneWindowStart = now; goneCount = 0; }
+    goneCount++;
+    healthWrite({ t: new Date().toISOString(), event: 'render-process-gone', reason: details && details.reason, goneCount: goneCount });
+    if (goneCount > 3) return; // 封顶：停止重载避免死循环，现场留日志
     if (win && !win.isDestroyed()) win.reload();
+  });
+  // 审计第二轮：页面加载失败——限次重试 2 次；封顶后原生对话框回退，不再静默白屏
+  let failLoadRetries = 0, failLoadShown = false;
+  win.webContents.on('did-fail-load', (_e, code, desc, _url, isMainFrame) => {
+    if (!isMainFrame) return;
+    healthWrite({ t: new Date().toISOString(), event: 'did-fail-load', code: code, desc: desc, retries: failLoadRetries });
+    if (failLoadRetries < 2) {
+      failLoadRetries++;
+      setTimeout(() => { if (win && !win.isDestroyed()) win.loadFile(path.join(__dirname, 'renderer', 'index.html')); }, 800 * failLoadRetries);
+      return;
+    }
+    if (!failLoadShown) {
+      failLoadShown = true;
+      try { dialog.showErrorBox('Christmas Lucky Draw', '页面加载失败（安装文件可能损坏）：' + desc); } catch { /* 对话框失败忽略 */ }
+    }
   });
   win.on('closed', () => {
     win = null;
@@ -66,18 +105,27 @@ function createWindow() {
 }
 
 ipcMain.handle('state:load', () => {
+  const file = STATE_FILE();
+  let data = null;
   try {
-    const data = JSON.parse(fs.readFileSync(STATE_FILE(), 'utf8'));
-    // Only accept plain objects; corrupted or wrong-shape payloads fall back to fresh state.
-    return (data && typeof data === 'object' && !Array.isArray(data)) ? data : null;
+    data = JSON.parse(fs.readFileSync(file, 'utf8'));
   } catch {
-    return null;
+    data = null;
   }
+  // Only accept plain objects; corrupted or wrong-shape payloads fall back to fresh state.
+  if (data && typeof data === 'object' && !Array.isArray(data)) return data;
+  // 审计第二轮：损坏/错形时先留现场再开新状态，避免旧数据静默丢失
+  try {
+    if (fs.existsSync(file)) fs.renameSync(file, file + '.corrupt-' + Date.now());
+  } catch { /* 留证失败忽略 */ }
+  return null;
 });
 
 ipcMain.handle('state:save', (_event, data) => {
   try {
     const file = STATE_FILE();
+    // 审计第二轮：覆盖前留一份 .bak 保险（防错误内容保存毁掉好状态）
+    try { if (fs.existsSync(file)) fs.copyFileSync(file, file + '.bak'); } catch { /* 备份失败忽略 */ }
     const tmp = file + '.tmp';
     // Atomic write: tmp + rename. A crash mid-write can no longer truncate the state file.
     fs.writeFileSync(tmp, JSON.stringify(data));
@@ -110,10 +158,5 @@ ipcMain.on('win:set-fullscreen', (_event, flag) => {
 
 /* 帧健康 watchdog 日志：renderer 检测到冻结/低帧率时写入 userData/frame-health.log */
 ipcMain.on('frame-health', (_event, payload) => {
-  try {
-    const line = JSON.stringify(Object.assign({ t: new Date().toISOString() }, payload || {})) + '\n';
-    const logFile = path.join(app.getPath('userData'), 'frame-health.log');
-    try { if (fs.statSync(logFile).size > 1048576) fs.writeFileSync(logFile, ''); } catch { /* 文件尚不存在，属正常 */ }
-    fs.appendFileSync(logFile, line);
-  } catch { /* watchdog 自身绝不抛错 */ }
+  healthWrite(Object.assign({ t: new Date().toISOString() }, payload || {}));
 });
