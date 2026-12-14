@@ -42,12 +42,12 @@
     <span class="tb-title">圣诞抽奖 <em>Christmas Lucky Draw</em></span>
   </div>
   <div class="tb-right">
-    <button id="btn-sound" class="tb-btn" title="声音开关 (M)"><svg class="ic"><use id="use-sound" href="#i-sound"/></svg></button>
-    <button id="btn-fullscreen" class="tb-btn" title="全屏 (F11)"><svg class="ic"><use id="use-fs" href="#i-fullscreen"/></svg></button>
+    <button id="btn-sound" class="tb-btn" title="声音开关 (M)" aria-label="声音开关"><svg class="ic"><use id="use-sound" href="#i-sound"/></svg></button>
+    <button id="btn-fullscreen" class="tb-btn" title="全屏 (F11)" aria-label="全屏"><svg class="ic"><use id="use-fs" href="#i-fullscreen"/></svg></button>
     <span class="tb-sep"></span>
-    <button id="btn-min" class="tb-btn win" title="最小化">─</button>
-    <button id="btn-max" class="tb-btn win" title="最大化">□</button>
-    <button id="btn-close" class="tb-btn win close" title="关闭">✕</button>
+    <button id="btn-min" class="tb-btn win" title="最小化" aria-label="最小化">─</button>
+    <button id="btn-max" class="tb-btn win" title="最大化" aria-label="最大化">□</button>
+    <button id="btn-close" class="tb-btn win close" title="关闭" aria-label="关闭">✕</button>
   </div>
 </header>
 
@@ -224,8 +224,8 @@
 
 <!-- ══ 弹窗 ══ -->
 <div id="modal-bulk" class="modal hidden">
-  <div class="modal-card glass">
-    <h2>批量粘贴名字</h2>
+  <div class="modal-card glass" role="dialog" aria-modal="true" aria-labelledby="bulk-title">
+    <h2 id="bulk-title">批量粘贴名字</h2>
     <p class="modal-sub">用换行、逗号或顿号分隔</p>
     <textarea id="bulk-text" rows="8" placeholder="张三&#10;李四&#10;王五"></textarea>
     <div class="modal-actions">
@@ -236,7 +236,7 @@
 </div>
 
 <div id="modal-confirm" class="modal hidden">
-  <div class="modal-card glass">
+  <div class="modal-card glass" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
     <h2 id="confirm-title">确认</h2>
     <p id="confirm-msg" class="modal-sub"></p>
     <div class="modal-actions">
@@ -260,7 +260,6 @@
 <script src="music.js"></script>
 <script src="scene.js"></script>
 <script src="reel.js"></script>
-<script src="tree.js"></script>
 <script src="ceremony.js"></script>
 <script src="app.js"></script>
 <script src="scene-draw.js"></script>

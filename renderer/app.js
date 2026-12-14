@@ -20,7 +20,6 @@
     homeStart: $('home-start'), homeSetting: $('home-setting'), homeCredit: $('home-credit'), homeExit: $('home-exit'),
     homeBadge: $('home-start-badge'),
     homeStatNames: $('home-stat-names'), homeStatDrawn: $('home-stat-drawn'), homeStatLeft: $('home-stat-left'),
-    treeLit: $('tree-lit-img'),
     inputName: $('input-name'), btnAdd: $('btn-add'), btnBulk: $('btn-bulk'),
     nameList: $('name-list'), rosterCount: $('roster-count'), rosterEmpty: $('roster-empty'),
     btnStart: $('btn-start'),
@@ -28,7 +27,6 @@
     stageLabel: $('stage-label'), stageSub: $('stage-sub'), machine: $('machine'),
     btnDraw: $('btn-draw'), btnUndo: $('btn-undo'), btnReset: $('btn-reset'), btnBack: $('btn-back'),
     winnerList: $('winner-list'), winnersEmpty: $('winners-empty'),
-    treeProgress: $('tree-progress'),
     milestone: $('milestone'), milestoneText: $('milestone-text'),
     btnSound: $('btn-sound'), btnFullscreen: $('btn-fullscreen'),
     btnMin: $('btn-min'), btnMax: $('btn-max'), btnClose: $('btn-close'),
@@ -136,6 +134,7 @@
     el.confirmMsg.textContent = msg;
     confirmCb = cb;
     el.modalConfirm.classList.remove('hidden');
+    setTimeout(() => el.confirmCancel.focus(), 60);
   }
   el.confirmOk.addEventListener('click', () => {
     el.modalConfirm.classList.add('hidden');
@@ -181,7 +180,7 @@
     const inDrawn = state.drawn.some((d) => d.id === id);
     state.drawn = state.drawn.filter((d) => d.id !== id);
     state.drawn.forEach((d, i) => { d.round = i + 1; }); // v1.1.7 B2：删除赢家后重排 round，编号连续不重复
-    syncTreeWithDrawn();
+    syncMilestoneLevel();
     save(); renderRoster(); renderWinners(); updateStats();
     toast(inDrawn ? '已移除「' + gone.name + '」（含获奖记录）' : '已移除「' + gone.name + '」');
   }
@@ -386,15 +385,8 @@
     animateNum(el.statPool, pool().length);
     animateNum(el.statDrawn, state.drawn.length);
     animateNum(el.statTotal, state.names.length);
-    const pct = state.names.length ? Math.round((state.drawn.length / state.names.length) * 100) : 0;
-    if (el.treeProgress) el.treeProgress.textContent = pct + '%';
     el.btnUndo.disabled = state.drawn.length === 0;
     updateDrawButton();
-    // 树随进度点亮：tree_lit 覆盖层透明度 = 进度（首球保底可见）
-    if (el.treeLit) {
-      const prog = state.names.length ? state.drawn.length / state.names.length : 0;
-      el.treeLit.style.opacity = state.drawn.length ? String(Math.max(0.3, prog)) : '0';
-    }
     updateHomeStats();
   }
 
@@ -438,7 +430,6 @@
     state.drawn.push({ id: target.id, name: target.name, at: Date.now(), round: round });
     save();
     spinning = false;
-    Tree.add();
     Ceremony.run({
       name: target.name,
       round: round,
@@ -478,7 +469,6 @@
       100: '🎄🎁 全部抽完！完美收官'
     };
     showMilestone(texts[lv]);
-    Tree.setGlow();
     Sound.bell();
     Scene.sparkleBurst(window.innerWidth * 0.5, window.innerHeight * 0.32, 30);
     if (lv === 100) {
@@ -496,7 +486,6 @@
       Sound.click();
       state.drawn.pop();
       save();
-      Tree.removeLast();
       syncMilestoneLevel();
       Reel.setIdle();
       setMachineState('idle');
@@ -514,7 +503,6 @@
       Sound.click();
       state.drawn = [];
       save();
-      Tree.reset();
       milestoneLevel = 0;
       Reel.setIdle();
       setMachineState('idle');
@@ -526,15 +514,6 @@
     });
   });
 
-  // 名单变动后，让树上的彩球数量与 drawn 对齐
-  function syncTreeWithDrawn() {
-    // 简化处理：按当前 drawn 数量重建（位置序列一致）
-    Tree.reset();
-    for (let i = 0; i < state.drawn.length; i++) {
-      Tree.add();
-    }
-    syncMilestoneLevel();
-  }
 
   // ---------- 获奖记录 ----------
   function fmtTime(ts) {
@@ -583,6 +562,7 @@
     const use = el.btnSound.querySelector('use');
     if (use) use.setAttribute('href', state.sound ? '#i-sound' : '#i-mute');
     el.btnSound.title = state.sound ? '静音 (M)' : '开启声音 (M)';
+    el.btnSound.setAttribute('aria-label', state.sound ? '静音' : '开启声音');
   }
   function toggleSound() {
     state.sound = !state.sound;
@@ -631,6 +611,17 @@
         el.modalConfirm.classList.add('hidden');
         confirmCb = null;
       }
+      else if (e.key === 'Tab') {
+        // 审计修复（P3）：弹窗内简易焦点陷阱，Tab 不逃出模态
+        const modal = bulkOpen ? el.modalBulk : el.modalConfirm;
+        const f = modal.querySelectorAll('button, textarea, input');
+        if (f.length) {
+          const first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+          else if (!modal.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+        }
+      }
       return;
     }
     if (tag === 'INPUT' || tag === 'TEXTAREA') return;
@@ -673,7 +664,6 @@
     } catch (e) { /* 保留静态 fallback 版本号 */ }
     Scene.init();
     Reel.init();
-    Tree.init();
     Sound.setEnabled(state.sound);
     renderSoundBtn();
     renderRoster();
@@ -692,8 +682,6 @@
     };
     setTimeout(killSplash, 1600);
     sp.addEventListener('click', killSplash);
-    // 仪式v3：空闲预载 — 3D 探测 + 仪式 clip 帧，START 零等待
-    setTimeout(() => { try { Ceremony.warmup(); } catch (e) { /* 预载失败不影响主流程 */ } }, 2400);
   }
   init();
 })();

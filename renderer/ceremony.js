@@ -155,14 +155,10 @@ window.Ceremony = (() => {
       root.classList.add('hidden');
       cleanup();
       busy = false;
-      /* 轮间空闲钩子（现 no-op，保导出接口） */
-      setTimeout(() => { try { warmup(); } catch (e) { /* 预载失败不影响主流程 */ } }, 600);
       if (opts.onDone) opts.onDone();
     });
   }
 
-  /* 空闲预载钩子：v1.4.5 起 no-op（Santa 表演已退役），保留导出接口兼容 app.js 调用。 */
-  function warmup() { /* v1.4.5: Santa performance removed; BF/clip/3D preload offline */ }
 
-  return { run, warmup, get busy() { return busy; } };
+  return { run, get busy() { return busy; } };
 })();

@@ -49,6 +49,17 @@ function createWindow() {
   });
   win.once('ready-to-show', () => win.show());
   win.loadFile(path.join(__dirname, 'renderer', 'index.html'));
+  // 审计加固（2026-12-14 P3）：拒绝开新窗与外部导航——单页本地应用无需外链
+  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  win.webContents.on('will-navigate', (event) => { event.preventDefault(); });
+  // 审计加固：renderer 崩溃时记日志并自动重载，避免静默白屏
+  win.webContents.on('render-process-gone', (_e, details) => {
+    try {
+      fs.appendFileSync(path.join(app.getPath('userData'), 'frame-health.log'),
+        JSON.stringify({ t: new Date().toISOString(), event: 'render-process-gone', reason: details && details.reason }) + '\n');
+    } catch { /* 记录失败忽略 */ }
+    if (win && !win.isDestroyed()) win.reload();
+  });
   win.on('closed', () => {
     win = null;
   });
@@ -101,6 +112,8 @@ ipcMain.on('win:set-fullscreen', (_event, flag) => {
 ipcMain.on('frame-health', (_event, payload) => {
   try {
     const line = JSON.stringify(Object.assign({ t: new Date().toISOString() }, payload || {})) + '\n';
-    fs.appendFileSync(path.join(app.getPath('userData'), 'frame-health.log'), line);
+    const logFile = path.join(app.getPath('userData'), 'frame-health.log');
+    try { if (fs.statSync(logFile).size > 1048576) fs.writeFileSync(logFile, ''); } catch { /* 文件尚不存在，属正常 */ }
+    fs.appendFileSync(logFile, line);
   } catch { /* watchdog 自身绝不抛错 */ }
 });
