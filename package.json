@@ -4,14 +4,13 @@
   "version": "1.4.11",
   "description": "Christmas Lucky Draw - festive party raffle desktop app",
   "main": "main.js",
-  "scripts": {
-  },
+  "scripts": {},
   "private": true,
   "author": "ApogeeX",
   "license": "UNLICENSED",
   "devDependencies": {
     "electron": "^33.2.0",
-    "electron-builder": "^25.1.8"
+    "electron-builder": "^26.18.0"
   },
   "build": {
     "appId": "pro.apogeex.christmas-lottery",
