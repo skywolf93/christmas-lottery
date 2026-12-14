@@ -12,6 +12,11 @@
   opacity: 0;
   transition: opacity 0.45s ease, filter 0.5s ease, transform 0.9s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
+/* 预渲染全场景序列层（Phase 2）：stack 最底，bf-on 淡入；santa-wrap 隐藏（内容已烘进帧） */
+.cer-bf { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transition: opacity 0.35s ease; z-index: 0; pointer-events: none; }
+#ceremony.bf-on .cer-bf { opacity: 1; }
+#ceremony.bf-on .santa-wrap, #ceremony.bf-on .cer-santa3d { display: none; }
 #ceremony.on .santa-wrap { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 /* 悬念相位：全场收暗 + Santa 缓推近 + 袋口金光汇聚，压力感拉满 */
 #ceremony[data-phase="suspense"] .cer-dim { background: rgba(2, 5, 16, 0.78); }

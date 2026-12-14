@@ -125,6 +125,40 @@ window.Ceremony = (() => {
     wrapEl.classList.remove('clip-on');
   }
 
+  /* ── 预渲染全场景序列播放器（Phase 2 混合路线主路径）──
+     assets/santa-clips/ceremony/frame_000..181.webp @24fps；相位帧界见 docs/storyboard-freeze.md。
+     suspense/hush 无视觉帧 → bfHold() 冻末帧；跳过路径由 fastBanner 统一收。 */
+  const BF_TOTAL = 182;
+  const cerBfEl = document.getElementById('cer-bf');
+  const bfSrc = (i) => 'assets/santa-clips/ceremony/frame_' + String(i).padStart(3, '0') + '.webp';
+  const loadImg = (src) => new Promise((res, rej) => {
+    const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src;
+  });
+  let bfRaf = null, bfCur = null, bfOkP = null;
+  function bfStop() { if (bfRaf) { cancelAnimationFrame(bfRaf); bfRaf = null; } bfCur = null; }
+  /* bfSetSeg(start, last, ms)：帧 start..last 在 ms 内播完 hold 末帧（单层，无 crossfade） */
+  function bfSetSeg(start, last, ms) {
+    bfStop();
+    if (!cerBfEl) return;
+    bfCur = { s0: start, lf: last, idx: start, t0: performance.now(), fms: ms / Math.max(1, last - start) };
+    cerBfEl.src = bfSrc(start);
+    const tick = (now) => {
+      bfRaf = null;
+      if (!bfCur) return;
+      const idx = Math.max(bfCur.s0, Math.min(bfCur.lf, bfCur.s0 + Math.floor((now - bfCur.t0) / bfCur.fms)));
+      if (idx !== bfCur.idx) { bfCur.idx = idx; cerBfEl.src = bfSrc(idx); }
+      if (idx < bfCur.lf) bfRaf = requestAnimationFrame(tick);
+    };
+    bfRaf = requestAnimationFrame(tick);
+  }
+  function bfHold() { bfStop(); } // suspense/hush：冻末帧
+  function probeBf() {
+    if (bfOkP) return bfOkP;
+    bfOkP = Promise.all([loadImg(bfSrc(0)), loadImg(bfSrc(BF_TOTAL - 1))]).then(() => true).catch(() => false);
+    return bfOkP;
+  }
+  function preloadBfAll() { for (let i = 0; i < BF_TOTAL; i++) { const im = new Image(); im.src = bfSrc(i); } }
+
   let busy = false;
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   let skipHit = false, skipRes = null, bellTimer = null, skipHintTimer = null;
@@ -199,6 +233,8 @@ window.Ceremony = (() => {
     root.classList.remove('skippable');
     if (cer3dEl) cer3dEl.classList.remove('on');
     clipReset();
+    bfStop();
+    root.classList.remove('bf-on');
     stopBells();
     if (skipHintTimer) { clearTimeout(skipHintTimer); skipHintTimer = null; }
     detachSkip();
@@ -216,6 +252,7 @@ window.Ceremony = (() => {
   /* 横幅+名字+奖章+彩带 ~4s → 谢幕（正常路径与跳过路径共用；不受 skip 影响） */
   async function bannerSequence(opts) {
     detachSkip();
+    root.classList.remove('bf-on'); bfStop(); // 预渲染层淡出，横幅接棒 app 背景
     root.classList.remove('skippable');
     setPhase('banner');
     Sound.pop();
@@ -272,10 +309,15 @@ window.Ceremony = (() => {
       return;
     }
 
-    /* 3D 探测：warmup 已在空闲期探过，这里通常即时命中；未就绪最多再等 1.2s */
-    const ok = await Promise.race([probe3D(), wait(1200).then(() => false)]);
-    s3d = !!ok;
-    if (s3d) { root.classList.add('mode3d'); cer3dEl.classList.add('on'); }
+    /* Phase 2 混合路线：预渲染全场景序列为主路径；资产缺失才回退 3D 探测（rig Phase 3 退役） */
+    let bfOk = false;
+    try { bfOk = await probeBf(); } catch (e) { bfOk = false; }
+    if (bfOk) root.classList.add('bf-on');
+    if (!bfOk) {
+      const ok = await Promise.race([probe3D(), wait(1200).then(() => false)]);
+      s3d = !!ok;
+      if (s3d) { root.classList.add('mode3d'); cer3dEl.classList.add('on'); }
+    }
 
     /* 跳过提示：开场几秒可见 */
     root.classList.add('skippable');
@@ -283,7 +325,8 @@ window.Ceremony = (() => {
 
     /* cue 0：登场 0.7s — Santa 抱袋亮相（名字已预装袋中） */
     setPhase('enter');
-    if (s3d) window.Santa3D.crossfadeTo('wave_loop', true);
+    if (bfOk) bfSetSeg(0, 16, 700);
+    else if (s3d) window.Santa3D.crossfadeTo('wave_loop', true);
     Sound.click();
     await pw(700);
     if (skipHit) return fastBanner(opts);
@@ -292,7 +335,10 @@ window.Ceremony = (() => {
     setPhase('stir');
     const stirTotal = STIR_A_MS + STIR_B_MS;
     let stirClipOk = false;
-    if (s3d) {
+    if (bfOk) {
+      bfSetSeg(17, 77, STIR_A_MS); // 61 帧快搅
+      startBells(455);
+    } else if (s3d) {
       window.Santa3D.crossfadeTo('offer_gift', true);
     } else {
       stirClipOk = await Promise.race([clipPreload('stir'), wait(1500).then(() => false)]);
@@ -307,7 +353,10 @@ window.Ceremony = (() => {
     Sound.stir(stirTotal / 1000);
     await pw(STIR_A_MS);
     if (skipHit) return fastBanner(opts);
-    if (!s3d && stirClipOk) {
+    if (bfOk) {
+      bfSetSeg(78, 97, STIR_B_MS); // 20 帧放慢段：连续播放
+      startBells(700);
+    } else if (!s3d && stirClipOk) {
       playClip('stir', STIR_B_MS, specLast('stir'), STIR_A_LAST + 1); // 放慢段：同层续播
       startBells(700); // 节奏放慢，铃声跟着慢
     }
@@ -319,12 +368,14 @@ window.Ceremony = (() => {
     hand.classList.remove('stir');
     sack.classList.remove('wobble');
     stopBells();
+    if (bfOk) bfSetSeg(98, 110, 520);
     Sound.tinkle();
     await pw(520);
     if (skipHit) return fastBanner(opts);
 
     /* cue 2：悬念 0.8s — 画面收暗 + 倒吸气（gasp 自带音乐 duck） */
     setPhase('suspense');
+    if (bfOk) bfHold(); // 冻在 freeze 末帧，画面收暗 + gasp
     Sound.gasp();
     await pw(800);
     if (skipHit) return fastBanner(opts);
@@ -334,7 +385,9 @@ window.Ceremony = (() => {
     setPhase('lift');
     const liftMs = specMs('lift');
     let liftClipOk = false;
-    if (s3d) {
+    if (bfOk) {
+      bfSetSeg(111, 159, liftMs); // 49 帧 @24fps
+    } else if (s3d) {
       window.Santa3D.crossfadeTo('celebrate', true);
     } else {
       liftClipOk = await Promise.race([clipPreload('lift'), wait(1500).then(() => false)]);
@@ -352,17 +405,20 @@ window.Ceremony = (() => {
 
     /* cue 4：读签停顿 0.48s — Santa（末帧）注视签纸，全场缓推近，轻铃一声 */
     setPhase('read');
+    if (bfOk) bfSetSeg(160, 171, 480);
     Sound.tinkle();
     await pw(480);
     if (skipHit) return fastBanner(opts);
 
     /* cue 5：match-cut 0.43s — 签纸冲镜头放大占满全屏 + 金光闪，Santa 淡出 */
     setPhase('cut');
+    if (bfOk) bfSetSeg(172, 181, 430);
     Sound.riser(0.45);
     await pw(430);
     if (skipHit) return fastBanner(opts);
 
     /* cue 6：唱针静默 0.26s — 音乐瞬间沉底，爆发前全静 */
+    if (bfOk) bfHold(); // hush：冻在 cut 末帧
     Sound.hush(0.32);
     await pw(260);
     if (skipHit) return fastBanner(opts);
@@ -386,6 +442,7 @@ window.Ceremony = (() => {
   function warmup() {
     probe3D().catch(() => { /* 探测失败走 clip 路径 */ });
     clipPreload('stir').then((ok) => { if (ok) clipPreload('lift'); });
+    probeBf().then((ok) => { if (ok) preloadBfAll(); });
   }
 
   return { run, warmup, get busy() { return busy; } };

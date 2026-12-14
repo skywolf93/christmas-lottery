@@ -46,6 +46,13 @@ npx.cmd electron-builder --win portable
 enter 前置 ~3.4s 机器转动；toss ≈1.5s；stir ≈2.6s；suspense ≈1.5s；lift → 结果页。
 clip 播放参数：toss/stir totalMs 2600（80 帧）、lift 1600（末 32 帧 hold）。
 
+## 1.2.9 ceremony 动画 Phase 2b 重制（2026-12-14）
+
+- 弃锅、礼物袋唯一道具；6 镜分镜 enter(到达挥手)→stir(搅袋)→freeze→lift(举签)→read(读签)→cut(冲镜头)，182 帧 @24fps，720p EEVEE
+- WebP q90 替换旧 182 帧（旧 v1.2.8 为 q88+alpha，新帧不透明）
+- 修复 lerp_pose 世界/armature 局部矩阵错换导致过渡段人物出画；lift/read 签纸改为面对镜头
+- 仪式 Santa 采用写实 char1（弃 Q 版参考图）
+
 ## 1.2.8 候选（已 commit 未打包；打包逐次批准）
 
 - R10：`saveNow()` 检查 `api.saveState` 返回——磁盘写失败（false/异常）toast「保存失败：无法写入磁盘，下次操作将自动重试」，同文案合并计数；commit `7fc4dc2`
