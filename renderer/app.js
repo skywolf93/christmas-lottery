@@ -474,17 +474,21 @@
   // ---------- 撤销 / 重置 ----------
   el.btnUndo.addEventListener('click', () => {
     if (!state.drawn.length || spinning || Ceremony.busy) return;
-    Sound.click();
-    const last = state.drawn.pop();
-    save();
-    Tree.removeLast();
-    syncMilestoneLevel();
-    Reel.setIdle();
-    setMachineState('idle');
-    el.stageLabel.textContent = '已撤销';
-    el.stageSub.textContent = '「' + last.name + '」已放回奖池';
-    renderWinners();
-    updateStats();
+    // v1.4.9: undo adds confirmation (same confirm box as reset), prevent accidental pop-back
+    const last = state.drawn[state.drawn.length - 1];
+    showConfirm('撤销抽奖', '确定要撤销吗？「' + last.name + '」将回到奖池。', () => {
+      Sound.click();
+      state.drawn.pop();
+      save();
+      Tree.removeLast();
+      syncMilestoneLevel();
+      Reel.setIdle();
+      setMachineState('idle');
+      el.stageLabel.textContent = '已撤销';
+      el.stageSub.textContent = '「' + last.name + '」已放回奖池';
+      renderWinners();
+      updateStats();
+    });
   });
 
   el.btnReset.addEventListener('click', () => {

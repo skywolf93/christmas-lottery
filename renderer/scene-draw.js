@@ -28,7 +28,10 @@
       tags[i].style.top = (oy + SOCKS[i][1] * h) + 'px';
     }
     // 通知 reel.js 等依赖测量的模块重算 canvas
-    window.dispatchEvent(new Event('resize'));
+    // v1.4.8 修复：原先派发 'resize' 会触发本模块自己的 resize 监听 → rAF 无限反馈环，
+    // 每帧重跑 layout→resize→cvs.width= 清掉 reel 画布 bitmap（轮盘窗口全空的根因，2026-12-14 Zac 反馈）。
+    // 改用自定义事件，本模块不监听它，环断。
+    window.dispatchEvent(new Event('scene-layout'));
   }
 
   function syncSocks() {

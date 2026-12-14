@@ -22,8 +22,11 @@ window.Reel = (() => {
 
   function resize() {
     const r = cvs.parentElement.getBoundingClientRect();
+    const nW = Math.max(50, r.width), nH = Math.max(50, r.height);
+    // v1.4.8 幂等守卫：尺寸未变不重设 backing（cvs.width= 赋值会清 bitmap）
+    if (nW === W && nH === H && cvs.width > 0) return;
     DPR = Math.min(window.devicePixelRatio || 1, 2);
-    W = Math.max(50, r.width); H = Math.max(50, r.height);
+    W = nW; H = nH;
     cvs.width = Math.round(W * DPR); cvs.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   }
@@ -224,6 +227,7 @@ window.Reel = (() => {
   function init() {
     resize();
     window.addEventListener('resize', resize);
+    window.addEventListener('scene-layout', resize);
     // 屏幕隐藏时 rect=0 会初始化成 50×50 再被 CSS 拉伸糊掉：观察父盒尺寸变化重算
     if (window.ResizeObserver) new ResizeObserver(() => resize()).observe(cvs.parentElement);
     setIdle();
