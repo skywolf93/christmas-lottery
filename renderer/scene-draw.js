@@ -22,6 +22,10 @@
    控制条居中于布局轴而机器轴在图 60.1% → 整体偏左。现与 machine 同模式：按
    .draw-bg 实际盒反推图内锚区（左上墙面/机器中轴/窗下墙区），写 inline px，
    CSS 百分比仍作 JS 运行前兜底。
+   v1.5.4（2026-12-15 Zac 批准主案A+B1）：底部节奏全部图锚定——统计条+按钮条合并
+   控制台面板（顶=机器底座+36px，整段距地毯≥40px，不足整体上移且不压机器）；标题区上移
+   至 120/64px 留呼吸感；获奖记录「窗下家具化」（窗中轴居中、顶齐护墙板上缘、底距地毯
+   24px）；首页按钮灯带底下方 20px、深底金边。
  */
 (function () {
   'use strict';
@@ -58,44 +62,52 @@
       tags[i].style.left = (ox + SOCKS[i][0] * w) + 'px';
       tags[i].style.top = (oy + SOCKS[i][1] * h) + 'px';
     }
-    // ── v1.5.3 HUD 锚定（Zac 2026-12-15 截图「这些位置也不对」全面检查）──
-    // 旧版 HUD 全按 .draw-layout 居中盒（max-width 1400 + margin auto、≥900px 高时
-    // 垂直居中）的百分比定位，与背景图特征区错配：首页按钮飘进窗口夜空、获奖记录
-    // 压机器右上角+右壁灯、标题/副标题/控制条/统计条居中于布局轴（图 50%）而机器
-    // 轴在 60.1% → 整体偏左。与 machine/sock-tag 同模式：按 .draw-bg 实际盒反推
-    // 图内锚区写 inline px，减去元素 offsetParent（.draw-layout）偏移。CSS 百分
-    // 比仍作 JS 运行前兜底。
+    // ── v1.5.4 HUD 锚定（Zac 2026-12-15 批准主案A+B1：统一图锚定+固定节奏+控制台化）──
+    // 图特征区（比例坐标）：灯带底 y=0.125、窗中轴 x=0.2645、护墙板上缘≈0.63（与窗底平）、
+    // 地毯顶 y=0.819、机器区 SCREEN。CSS 百分比仍仅作 JS 运行前兜底。
     var stageCx = ox + (SCREEN.l + SCREEN.w / 2) * w; // 机器区中轴（两壁灯之间）
     var mTop = oy + SCREEN.t * h;                     // 机器区顶（#screen-draw 坐标）
+    var mBot = oy + (SCREEN.t + SCREEN.h) * h;        // 机器底座
+    var carpetY = oy + 0.819 * h;                     // 地毯顶
     function hudLeft(el, x) { if (el) el.style.left = (x - dx) + 'px'; }
     function hudTop(el, y) { if (el) el.style.top = (y - dy) + 'px'; }
+    // 首页按钮：灯带底（图 y 0.125）下方 20px；深底金边样式见 scene-draw.css
     var elBack = sec.querySelector('.back-btn');
-    hudLeft(elBack, ox + 0.012 * w); // 左上墙面：灯带下、窗框左、壁炉上方
-    hudTop(elBack, oy + 0.16 * h);
+    hudLeft(elBack, ox + 0.012 * w);
+    hudTop(elBack, oy + 0.125 * h + 20);
+    // 标题区：标题机器顶上方 120px、副标题 64px——留出呼吸感，副标题不再贴机器顶框
     var elLabel = sec.querySelector('.stage-label');
     hudLeft(elLabel, stageCx);
-    hudTop(elLabel, mTop - 84); // 标题悬于机器顶边上方（字高 ~34px + 间隙）
+    hudTop(elLabel, mTop - 120);
     var elSub = sec.querySelector('.stage-sub');
     hudLeft(elSub, stageCx);
-    hudTop(elSub, mTop - 44); // 标题与机器顶边之间
-    var elCtl = sec.querySelector('.draw-controls');
-    hudLeft(elCtl, stageCx); // bottom 保留 CSS，仅纠正水平轴
-    var elStats = sec.querySelector('.stats-row');
-    hudLeft(elStats, stageCx);
-    // 获奖记录：窗下墙面区（图 0.255/0.645 起，底不越地毯 0.815），右缘避开统计/
-    // 控制条、左缘避开壁炉；空间不足（<200px 宽或 <60px 高）时保留 CSS 兜底位。
+    hudTop(elSub, mTop - 64);
+    // 控制台（B1）：统计条+按钮条合并为一块深玻璃金边面板，挂机器底座下方固定节奏。
+    // 顶=机器底座+36px；整段距地毯顶不足 40px 时整体上移，但不压机器（≥8px）。
+    var elConsole = sec.querySelector('.console-panel');
+    if (elConsole) {
+      var ch = elConsole.offsetHeight;
+      var cTop = mBot + 36;
+      var maxB = carpetY - 40;
+      if (ch && cTop + ch > maxB) cTop = Math.max(mBot + 8, maxB - ch);
+      hudLeft(elConsole, stageCx);
+      hudTop(elConsole, cTop);
+    }
+    // 获奖记录「窗下家具化」：面板水平居中于窗中轴（图 x 0.2645），顶边对齐护墙板上缘
+    // （y 0.638=窗底）+12px，底边距地毯 24px；右缘避开控制台、左缘避开壁炉；
+    // 空间不足（<200px 宽或 <60px 高）时保留 CSS 兜底位。
     var elSide = sec.querySelector('.side-col');
     if (elSide) {
-      var prefX = ox + 0.255 * w;
-      var pTop = oy + 0.645 * h;
-      var pCap = Math.min(oy + 0.815 * h, bh - 12);
+      var winCx = ox + 0.2645 * w;
+      var pTop = oy + 0.638 * h + 12;
+      var pCap = Math.min(oy + 0.819 * h - 24, bh - 12);
       var obst = Infinity;
-      if (elStats && elStats.offsetWidth) obst = Math.min(obst, stageCx - elStats.offsetWidth / 2 - 14);
-      if (elCtl && elCtl.offsetWidth) obst = Math.min(obst, stageCx - elCtl.offsetWidth / 2 - 14);
+      if (elConsole && elConsole.offsetWidth) obst = Math.min(obst, stageCx - elConsole.offsetWidth / 2 - 14);
       var floorX = ox + 0.17 * w; // 壁炉右缘 + 余量
-      if (obst - floorX >= 200 && pCap - pTop >= 60) {
-        var pw = Math.min(264, Math.max(200, obst - Math.max(prefX, floorX)));
-        var px = Math.max(Math.min(prefX, obst - pw), floorX);
+      var pw = 264, px = winCx - pw / 2;
+      if (px < floorX) { pw = Math.max(200, Math.min(264, 2 * (winCx - floorX))); px = floorX; }
+      if (px + pw > obst) pw = Math.max(0, obst - px);
+      if (pw >= 200 && pCap - pTop >= 60) {
         elSide.style.left = (px - dx) + 'px';
         elSide.style.top = (pTop - dy) + 'px';
         elSide.style.width = pw + 'px';

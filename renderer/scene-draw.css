@@ -41,9 +41,33 @@
   position: absolute; z-index: 3; top: 13%; left: 50%; transform: translateX(-50%);
   text-align: center; width: max-content; max-width: 82%;
 }
-#screen-draw .draw-controls { position: absolute; z-index: 3; bottom: 3%; left: 50%; transform: translateX(-50%); }
-#screen-draw .stats-row { position: absolute; z-index: 3; bottom: 11.5%; left: 50%; transform: translateX(-50%); }
-#screen-draw .back-btn { position: absolute; z-index: 3; top: 2.5%; left: 1.5%; }
+/* v1.5.4 控制台化（B1）：统计条+按钮条合并为一块深玻璃金边控制台面板，挂机器底座
+   下方固定节奏（JS 写 inline px：顶=机器底座+36px；此处为兜底默认+皮肤） */
+#screen-draw .console-panel {
+  position: absolute; z-index: 3;
+  left: 50%; top: 63%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: stretch; gap: 20px;
+  padding: 14px 18px; border-radius: 16px;
+  background: rgba(8, 18, 38, .62);
+  border: 1px solid rgba(245, 197, 66, .42);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .08);
+  backdrop-filter: blur(10px);
+}
+#screen-draw .console-panel .stats-row { position: static; transform: none; }
+#screen-draw .console-panel .draw-controls { position: static; transform: none; margin-top: 0; justify-content: center; }
+/* 控制台高度紧凑：窗口高度紧张时收紧统计/按钮内边距，让整块控制在机器与地毯之间 */
+@media (max-height: 820px) {
+  #screen-draw .console-panel { padding: 10px 14px; }
+  #screen-draw .console-panel .stat { padding: 6px 0 8px; }
+  #screen-draw .console-panel .stat-num { font-size: 20px; }
+  #screen-draw .console-panel .stat-cap { font-size: 11px; }
+}
+@media (max-height: 820px) and (min-width: 1301px) {
+  #screen-draw .console-panel .draw-controls .btn { padding: 8px 14px; font-size: 13px; }
+  #screen-draw .console-panel .draw-controls .btn.big { padding: 10px 22px; font-size: 15px; }
+}
+/* 首页按钮：深底金边（与控制台/机器底板一致）；位置见 JS（灯带底下方 20px） */
+#screen-draw .back-btn { position: absolute; z-index: 3; top: 2.5%; left: 1.5%; background: rgba(8, 18, 38, .72); }
 
 /* 侧栏 = 右侧 HUD 浮层（半透明玻璃） */
 #screen-draw .side-col {

@@ -1,7 +1,7 @@
 {
   "name": "christmas-lottery",
   "productName": "ChristmasLottery",
-  "version": "1.5.3",
+  "version": "1.5.4",
   "description": "Christmas Lucky Draw - festive party raffle desktop app",
   "main": "main.js",
   "scripts": {},

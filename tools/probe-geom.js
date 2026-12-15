@@ -48,13 +48,14 @@ function collect() {
     treeTop: [0.771, 0.175, 0.971, 0.72],
     gifts: [0.771, 0.7625, 0.929, 0.875],
     rug: [0.23, 0.819, 0.77, 0.98],
-    machine: [0.454, 0.30, 0.748, 0.604]
+    machine: [0.454, 0.30, 0.748, 0.604],
+    wains: [0, 0.63, 1, 0.63]
   };
   function z2v(z) { return { l: sr.left + ox + z[0] * w, t: sr.top + oy + z[1] * h, r: sr.left + ox + z[2] * w, b: sr.top + oy + z[3] * h }; }
   function R(sel) { var el = sec.querySelector(sel); if (!el) return null; var r = el.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom, cx: (r.left + r.right) / 2, w: r.width, h: r.height }; }
   var out = { vw: innerWidth, vh: innerHeight, stageCx: sr.left + ox + (0.454 + 0.147) * w, zones: {}, els: {} };
   for (var k in Z) out.zones[k] = z2v(Z[k]);
-  ['#machine', '.back-btn', '.stage-label', '.stage-sub', '.draw-controls', '.stats-row', '.side-col', '.winners-panel'].forEach(function (sel) { out.els[sel] = R(sel); });
+  ['#machine', '.back-btn', '.stage-label', '.stage-sub', '.draw-controls', '.stats-row', '.console-panel', '.side-col', '.winners-panel'].forEach(function (sel) { out.els[sel] = R(sel); });
   out.tagCount = sec.querySelectorAll('#sock-tags .sock-tag:not(.hidden)').length;
   return out;
 }
@@ -139,6 +140,20 @@ async function main() {
     ck('side!ctl/stats', !inter(side, E['.draw-controls']) && !inter(side, E['.stats-row']));
     ck('side above rug', side.b <= Math.min(Zz.rug.t, g.vh - 4) + 8);
     ck('side in screen', side.r <= g.vw - 2 && side.t >= 46 && side.l >= 2);
+    // v1.5.4：控制台节奏/标题呼吸感/首页按钮灯带对齐/记录面板窗轴居中
+    const con = E['.console-panel'];
+    ck('console@axis', near(con.cx, g.stageCx, 3));
+    ck('console!machine', !inter(con, Zz.machine));
+    ck('console under mbot', con.t >= Zz.machine.b + 4);
+    ck('console on rug', con.b <= Zz.rug.t + 2);
+    ck('console in screen', con.b <= g.vh - 4 && con.t >= 50);
+    ck('stats-ctl 20px', near(E['.draw-controls'].t - E['.stats-row'].b, 20, 6));
+    ck('back@garland+20', near(E['.back-btn'].t, Zz.garland.b + 20, 6));
+    ck('label@mtop-120', near(E['.stage-label'].t, Zz.machine.t - 120, 6));
+    ck('sub@mtop-64', near(E['.stage-sub'].t, Zz.machine.t - 64, 6));
+    ck('label-sub gap', E['.stage-sub'].t - E['.stage-label'].b >= 10);
+    ck('side@wains', side.t - Zz.wains.t >= 6 && side.t - Zz.wains.t <= 34);
+    ck('side@win-axis', Math.abs(side.cx - (Zz.win.l + Zz.win.r) / 2) <= 8);
     // 截图存证
     const shot = await send('Page.captureScreenshot', { format: 'jpeg', quality: 80 });
     fs.writeFileSync(path.join(OUT, `geom_${W}x${H}.jpg`), Buffer.from(shot.result.data, 'base64'));
@@ -146,7 +161,7 @@ async function main() {
     const bad = checks.filter(x => !x[1]);
     fails += bad.length;
     log(`--- ${W}x${H}: ${checks.length - bad.length}/${checks.length} PASS` + (bad.length ? ' FAIL: ' + bad.map(b => b[0]).join(', ') : ''));
-    log(`    back=[${E['.back-btn'].l.toFixed(0)},${E['.back-btn'].t.toFixed(0)}-${E['.back-btn'].r.toFixed(0)},${E['.back-btn'].b.toFixed(0)}] side=[${side.l.toFixed(0)},${side.t.toFixed(0)}-${side.r.toFixed(0)},${side.b.toFixed(0)}] label.cx=${E['.stage-label'].cx.toFixed(0)} axis=${g.stageCx.toFixed(0)} tags=${g.tagCount}`);
+    log(`    back=[${E['.back-btn'].l.toFixed(0)},${E['.back-btn'].t.toFixed(0)}-${E['.back-btn'].r.toFixed(0)},${E['.back-btn'].b.toFixed(0)}] side=[${side.l.toFixed(0)},${side.t.toFixed(0)}-${side.r.toFixed(0)},${side.b.toFixed(0)}] con=[${con.l.toFixed(0)},${con.t.toFixed(0)}-${con.r.toFixed(0)},${con.b.toFixed(0)}] rugGap=${(Zz.rug.t - con.b).toFixed(0)} axis=${g.stageCx.toFixed(0)} tags=${g.tagCount}`);
   }
 
   try { ws.close(); } catch (e) { }
