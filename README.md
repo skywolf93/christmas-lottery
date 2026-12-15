@@ -3,7 +3,7 @@
 A festive Christmas lucky-draw desktop app with a full Santa ceremony animation. Bilingual 中/EN interface.
 一个带完整圣诞老人仪式动画的圣诞抽奖桌面应用，中/EN 双语界面。
 
-![Home screen](docs/images/home-zh.png)
+![Santa's sleigh is on its way](docs/images/sleigh.gif)
 
 ## ✨ Features / 功能亮点
 
@@ -21,6 +21,16 @@ A festive Christmas lucky-draw desktop app with a full Santa ceremony animation.
 
 - Windows 10/11 x64，单文件便携版（约 113 MB）
 - 抽奖数据仅保存在本机，不联网上传 / All state stays on your machine
+
+## ⚠️ Windows SmartScreen
+
+The app is signed with a self-made certificate (not a paid certificate authority), so on first launch SmartScreen may show **"Windows protected your PC"**. This is expected for personally-signed software.
+
+应用使用自制签名证书（非付费 CA），首次运行若出现 **「Windows 已保护你的电脑」** 提示属正常现象：点击 **More info**（更多信息）→ **Run anyway**（仍要运行）即可。
+
+## 📺 Screenshots / 界面
+
+![Home screen](docs/images/home-zh.png)
 
 ## 🛠 Tech
 
