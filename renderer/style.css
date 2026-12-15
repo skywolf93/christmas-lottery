@@ -367,29 +367,6 @@ main { position: fixed; inset: 46px 0 0 0; z-index: 10; }
   position: absolute; inset: 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
 }
-.giftbox { position: relative; width: 210px; height: 205px; opacity: 0; transform: translateY(-40px); }
-.giftbox img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.gb-lid { transform-origin: 50% 36%; will-change: transform, opacity; }
-.giftbox.drop { opacity: 1; animation: boxDrop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) forwards; }
-@keyframes boxDrop {
-  0% { opacity: 0; transform: translateY(-120px) scale(0.7); }
-  60% { opacity: 1; transform: translateY(8px) scale(1.04); }
-  100% { opacity: 1; transform: none; }
-}
-.giftbox.shake { animation: boxShake 0.11s linear infinite; }
-@keyframes boxShake {
-  0% { transform: translate(0, 0) rotate(0); }
-  25% { transform: translate(-4px, 1px) rotate(-1.6deg); }
-  50% { transform: translate(3px, -2px) rotate(1.2deg); }
-  75% { transform: translate(-2px, 2px) rotate(-0.8deg); }
-  100% { transform: translate(4px, -1px) rotate(1.6deg); }
-}
-.giftbox.open { animation: boxPop 0.3s cubic-bezier(0.3, 1.6, 0.5, 1) forwards; }
-@keyframes boxPop {
-  0% { transform: scale(1); }
-  40% { transform: scale(1.12, 0.88) translateY(6px); }
-  100% { transform: scale(1); }
-}
 .cer-burst {
   position: absolute; top: 50%; left: 50%; width: 760px; height: 760px;
   margin: -380px 0 0 -380px;border-radius: 50%;
@@ -446,9 +423,6 @@ main { position: fixed; inset: 46px 0 0 0; z-index: 10; }
   opacity: 0; transform: translateY(10px); transition: opacity 0.4s 0.25s, transform 0.4s 0.25s;
 }
 #ceremony.name-on .cer-caption { opacity: 1; transform: none; }
-/* v1.1.1 C3：名字揭晓时礼盒退场，杜绝礼盒与名字/字幕压叠 */
-#ceremony.name-on .giftbox { animation: boxExit 0.45s ease-in forwards; }
-@keyframes boxExit { to { opacity: 0; transform: translateY(70px) scale(0.85); } }
 /* 光束缓慢摆动的活感 */
 #ceremony.on .cer-spot { animation: spotSway 6s ease-in-out infinite; transform-origin: 50% 0; }
 @keyframes spotSway {
@@ -456,7 +430,6 @@ main { position: fixed; inset: 46px 0 0 0; z-index: 10; }
   50% { transform: translateX(-50%) rotate(1.1deg); }
 }
 .cer-name, .cer-caption { z-index: 2; }
-.giftbox { z-index: 1; }
 /* v1.1.2 C4 光射线背景：慢转 conic 金射线 + screen 混合，name-on 淡入 */
 .cer-rays {
   position: absolute; top: 44%; left: 50%;
@@ -495,7 +468,6 @@ main { position: fixed; inset: 46px 0 0 0; z-index: 10; }
   #ceremony.name-on .cer-name .nm-ch { animation: none !important; opacity: 1 !important; transform: none !important; }
   #ceremony.name-on .cer-medal { animation: none !important; opacity: 1 !important; transform: none !important; }
   #ceremony.name-on .cer-rays { animation: none !important; }
-  .giftbox.shake { animation: none !important; }
 }
 
 /* ── 里程碑横幅 ── */
