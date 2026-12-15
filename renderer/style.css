@@ -63,12 +63,6 @@ input, textarea { font-family: var(--font); }
   background: linear-gradient(180deg, rgba(5, 10, 30, 0.82), rgba(5, 10, 30, 0.35) 80%, transparent);
 }
 .tb-left { display: flex; align-items: center; gap: 10px; }
-.tb-logo {
-  font-size: 20px; color: var(--gold-hi);
-  text-shadow: 0 0 12px rgba(245, 197, 66, 0.8);
-  animation: logoSpin 14s linear infinite;
-}
-@keyframes logoSpin { to { transform: rotate(360deg); } }
 .tb-title { font-family: var(--font-display); font-size: 14px; font-weight: 700; letter-spacing: 1px; color: var(--snow); }
 .tb-title em { font-style: normal; font-size: 11px; font-weight: 400; color: var(--text-dim); letter-spacing: 2px; margin-left: 6px; }
 .tb-right { display: flex; align-items: center; gap: 4px; -webkit-app-region: no-drag; }
@@ -533,7 +527,6 @@ main { position: fixed; inset: 46px 0 0 0; z-index: 10; }
 /* ── 线性图标 ── */
 .ic { width: 18px; height: 18px; flex: none; display: inline-block; vertical-align: -3px; }
 .tb-btn .ic { width: 16px; height: 16px; vertical-align: -2px; }
-.tb-logo .ic { width: 20px; height: 20px; }
 .btn.big .ic { width: 21px; height: 21px; }
 .empty-icon .ic { width: 40px; height: 40px; vertical-align: 0; filter: drop-shadow(0 0 10px rgba(245, 197, 66, 0.55)); }
 .head-ic { display: inline-flex; align-items: center; gap: 7px; color: var(--gold-hi); }
@@ -782,7 +775,7 @@ body.exiting { animation: appExit 0.34s ease forwards; }
   .hs-gift-b { height: 46px; left: calc(50% + 148px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .home-garland, .hs-tree, .hs-globe, .hs-open, .hs-gift-r, .hs-gift-b, .credit-medal, .credit-panel::after, .empty-icon, .cer-spot, .tb-logo, .splash-flake, .home-sleigh, .home-fall { animation: none !important; }
+  .home-garland, .hs-tree, .hs-globe, .hs-open, .hs-gift-r, .hs-gift-b, .credit-medal, .credit-panel::after, .empty-icon, .cer-spot, .splash-flake, .home-sleigh, .home-fall { animation: none !important; }
   .home-title, .home-sub, .home-card { animation-duration: 0.01s !important; }
   .home-title { animation: none !important; }
 }
@@ -871,10 +864,6 @@ body.exiting { animation: appExit 0.34s ease forwards; }
   .machine-lamps, .machine-glass::before, .reel-frame::before, .reel-frame::after, #machine.st-win .machine-marquee, #machine.st-idle .machine-marquee, #screen-draw .stage-label, #screen-draw .amb-snow, #screen-draw .amb-sweep { animation: none !important; }
 }
 
-/* v1.2.3 Genesys Matrix Christmas logo */
-.tb-logo-img { width: 22px; height: 22px; display: block; filter: drop-shadow(0 0 6px rgba(79,195,247,.5)); }
-.home-brand { width: min(300px, 62vw); height: auto; filter: drop-shadow(0 2px 12px rgba(0,0,0,.4)); }
-.credit-brand { width: min(280px, 70vw); height: auto; margin-top: 12px; opacity: .95; filter: drop-shadow(0 2px 10px rgba(0,0,0,.35)); }
 
 
 /* v1.5.8 i18n: language toggle button */
