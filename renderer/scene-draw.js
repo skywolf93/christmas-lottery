@@ -141,9 +141,11 @@
     if (!list || !tags.length) return;
     var names = [];
     for (var i = 0; i < list.children.length; i++) {
-      var t = (list.children[i].textContent || '').replace(/\s+/g, ' ').trim();
-      // 去掉序号徽章与时间戳，只留名字："#2 阿Lex 17:25" → "阿Lex"
-      t = t.replace(/^#\d+\s*/, '').replace(/\s*\d{1,2}:\d{2}\s*$/, '').trim();
+      // v1.5.7 fix(Zac 15:33 实测): 直读 .w-name 节点，不再从 textContent 正则刮名字。
+      // 列表 DOM 是 span 无空格拼接：textContent="#3115:33"，纯数字名字被 /#\d+/ 贪婪吞掉
+      // （徽章3＋名字1＋时间前两位15）只剩 ":33" —— 袜子显示 ":33/:33/:32" 而非名字 "1/4/3"。
+      var nameEl = list.children[i].querySelector('.w-name');
+      var t = nameEl ? (nameEl.textContent || '').replace(/\s+/g, ' ').trim() : '';
       if (t) names.push(t);
     }
     var last = names.slice(0, 3); // v1.5.6 fix(Bug C): 列表 DOM 最新在前（renderWinners reverse），slice(0,3) 才是「最近 3 位」；原 slice(-3) 取到最旧 3 位
