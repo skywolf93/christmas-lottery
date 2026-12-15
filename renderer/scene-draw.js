@@ -15,7 +15,14 @@
    上，machine 飞向右下角；小窗口偏移仅 ~20px 故此前冒烟（1024×640）
    未暴露。现改为：锚点相对 .draw-bg 实际盒计算，再减去 #machine
    offsetParent（.draw-layout）在 #screen-draw 内的偏移。clientWidth/
-   offsetLeft 均为 layout 值，不受切屏动画 transform 影响。 */
+   offsetLeft 均为 layout 值，不受切屏动画 transform 影响。
+   v1.5.3 修复（2026-12-15 Zac 截图「这些位置也不对」全面检查）：HUD（首页按钮/
+   标题/副标题/控制条/统计条/获奖记录）旧版全按 .draw-layout 居中盒百分比定位，与
+   背景图特征区错配——首页按钮飘进窗口夜空、获奖记录压机器右上角+右壁灯、标题与
+   控制条居中于布局轴而机器轴在图 60.1% → 整体偏左。现与 machine 同模式：按
+   .draw-bg 实际盒反推图内锚区（左上墙面/机器中轴/窗下墙区），写 inline px，
+   CSS 百分比仍作 JS 运行前兜底。
+ */
 (function () {
   'use strict';
   var IMG_W = 1536, IMG_H = 1024;
@@ -50,6 +57,52 @@
     for (var i = 0; i < tags.length && i < SOCKS.length; i++) {
       tags[i].style.left = (ox + SOCKS[i][0] * w) + 'px';
       tags[i].style.top = (oy + SOCKS[i][1] * h) + 'px';
+    }
+    // ── v1.5.3 HUD 锚定（Zac 2026-12-15 截图「这些位置也不对」全面检查）──
+    // 旧版 HUD 全按 .draw-layout 居中盒（max-width 1400 + margin auto、≥900px 高时
+    // 垂直居中）的百分比定位，与背景图特征区错配：首页按钮飘进窗口夜空、获奖记录
+    // 压机器右上角+右壁灯、标题/副标题/控制条/统计条居中于布局轴（图 50%）而机器
+    // 轴在 60.1% → 整体偏左。与 machine/sock-tag 同模式：按 .draw-bg 实际盒反推
+    // 图内锚区写 inline px，减去元素 offsetParent（.draw-layout）偏移。CSS 百分
+    // 比仍作 JS 运行前兜底。
+    var stageCx = ox + (SCREEN.l + SCREEN.w / 2) * w; // 机器区中轴（两壁灯之间）
+    var mTop = oy + SCREEN.t * h;                     // 机器区顶（#screen-draw 坐标）
+    function hudLeft(el, x) { if (el) el.style.left = (x - dx) + 'px'; }
+    function hudTop(el, y) { if (el) el.style.top = (y - dy) + 'px'; }
+    var elBack = sec.querySelector('.back-btn');
+    hudLeft(elBack, ox + 0.012 * w); // 左上墙面：灯带下、窗框左、壁炉上方
+    hudTop(elBack, oy + 0.16 * h);
+    var elLabel = sec.querySelector('.stage-label');
+    hudLeft(elLabel, stageCx);
+    hudTop(elLabel, mTop - 84); // 标题悬于机器顶边上方（字高 ~34px + 间隙）
+    var elSub = sec.querySelector('.stage-sub');
+    hudLeft(elSub, stageCx);
+    hudTop(elSub, mTop - 44); // 标题与机器顶边之间
+    var elCtl = sec.querySelector('.draw-controls');
+    hudLeft(elCtl, stageCx); // bottom 保留 CSS，仅纠正水平轴
+    var elStats = sec.querySelector('.stats-row');
+    hudLeft(elStats, stageCx);
+    // 获奖记录：窗下墙面区（图 0.255/0.645 起，底不越地毯 0.815），右缘避开统计/
+    // 控制条、左缘避开壁炉；空间不足（<200px 宽或 <60px 高）时保留 CSS 兜底位。
+    var elSide = sec.querySelector('.side-col');
+    if (elSide) {
+      var prefX = ox + 0.255 * w;
+      var pTop = oy + 0.645 * h;
+      var pCap = Math.min(oy + 0.815 * h, bh - 12);
+      var obst = Infinity;
+      if (elStats && elStats.offsetWidth) obst = Math.min(obst, stageCx - elStats.offsetWidth / 2 - 14);
+      if (elCtl && elCtl.offsetWidth) obst = Math.min(obst, stageCx - elCtl.offsetWidth / 2 - 14);
+      var floorX = ox + 0.17 * w; // 壁炉右缘 + 余量
+      if (obst - floorX >= 200 && pCap - pTop >= 60) {
+        var pw = Math.min(264, Math.max(200, obst - Math.max(prefX, floorX)));
+        var px = Math.max(Math.min(prefX, obst - pw), floorX);
+        elSide.style.left = (px - dx) + 'px';
+        elSide.style.top = (pTop - dy) + 'px';
+        elSide.style.width = pw + 'px';
+        elSide.style.minWidth = pw + 'px'; // 压过 style.css .side-col min-width:280px
+        elSide.style.maxHeight = (pCap - pTop) + 'px';
+        elSide.style.right = 'auto';
+      }
     }
     // 通知 reel.js 等依赖测量的模块重算 canvas
     // v1.4.8 修复：原先派发 'resize' 会触发本模块自己的 resize 监听 → rAF 无限反馈环，

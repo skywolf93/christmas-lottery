@@ -566,6 +566,17 @@ main { position: fixed; inset: 46px 0 0 0; z-index: 10; }
 @media (max-width: 1080px) {
   .side-col { min-width: 240px; }
 }
+
+/* v1.5.3 窄屏控制条紧凑：≤1300px 时常规宽度右缘会进右下礼物盒区
+   (图 x≥0.771)，收紧内边距/字号/图标，保持整条居于机器中轴
+   且避让礼物区（探针 ctl clean） */
+@media (max-width: 1300px) {
+  .draw-controls { gap: 7px; }
+  .draw-controls .btn { padding: 8px 10px; font-size: 12.5px; letter-spacing: 0.5px; }
+  .draw-controls .btn.big { padding: 10px 16px; font-size: 15px; }
+  .draw-controls .btn .ic { width: 15px; height: 15px; }
+  .draw-controls .btn.big .ic { width: 17px; height: 17px; }
+}
 @media (max-width: 900px) {
   .draw-layout { flex-direction: column; overflow-y: auto; }
   .side-col { max-width: none; flex-direction: row; }
