@@ -8,6 +8,7 @@ window.Reel = (() => {
   const ctx = cvs.getContext('2d');
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const TAU = Math.PI * 2;
+  const STEP_MAX = 1.15; // v1.5.6 fix(Bug A): 名字角间距上限(rad)——人少时压缩间距，保证窗口内始终有名字
 
   let W = 0, H = 0, DPR = 1;
   let items = [];           // 当前滚轮上的名字
@@ -49,7 +50,7 @@ window.Reel = (() => {
     ctx.clearRect(0, 0, W, H);
     const n = items.length;
     if (!n) return;
-    const step = TAU / n;
+    const step = Math.min(TAU / n, STEP_MAX);
     const R = H * 0.78;                 // 圆柱半径（px）
     const cy = H / 2;
     const baseFont = Math.min(34, Math.max(20, W * 0.055));
@@ -58,7 +59,8 @@ window.Reel = (() => {
     // 排序：先画远处（|a|大），后画近处，保证中心名字在最上层
     const list = [];
     for (let i = 0; i < n; i++) {
-      const a = norm(offset + i * step);
+      let a = norm(offset + i * step);
+      if (n === 1) a = 0; // v1.5.6 fix(Bug A): 只剩 1 人时钉在窗口中心（原环绕约 63% 时间空窗）
       if (Math.abs(a) > spread) continue;
       list.push({ i, a, depth: Math.cos(a) });
     }
@@ -158,8 +160,8 @@ window.Reel = (() => {
       S.vel = instVel;
       offset = S.start + S.total * eased;
 
-      // 过界 tick：滚轮每跨过一个名字格响一声
-      const step = TAU / items.length;
+      // 过界 tick：滚轮每跨过一个名字格响一声（间距与 draw() 一致）
+      const step = Math.min(TAU / items.length, STEP_MAX);
       const stepIdx = Math.floor(offset / step);
       if (stepIdx !== S.lastStep) {
         S.lastStep = stepIdx;
@@ -206,7 +208,7 @@ window.Reel = (() => {
     const names = opts.names && opts.names.length ? opts.names.slice() : ['❄'];
     items = names;
     const ti = Math.max(0, Math.min(names.length - 1, opts.targetIndex | 0));
-    const step = TAU / names.length;
+    const step = Math.min(TAU / names.length, STEP_MAX); // v1.5.6 fix(Bug A): 落点/tick 与 draw() 间距一致
     // 目标：offset ≡ -ti*step (mod 2π)
     const want = norm(-ti * step);
     let delta = norm(want - norm(offset));

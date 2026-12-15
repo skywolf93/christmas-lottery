@@ -146,7 +146,7 @@
       t = t.replace(/^#\d+\s*/, '').replace(/\s*\d{1,2}:\d{2}\s*$/, '').trim();
       if (t) names.push(t);
     }
-    var last = names.slice(-3); // FIFO：袜子只展示最近 3 位
+    var last = names.slice(0, 3); // v1.5.6 fix(Bug C): 列表 DOM 最新在前（renderWinners reverse），slice(0,3) 才是「最近 3 位」；原 slice(-3) 取到最旧 3 位
     for (var j = 0; j < tags.length; j++) {
       var nm = last[j] || '';
       tags[j].textContent = nm;

@@ -155,11 +155,13 @@
 
   function addNames(list, opts) {
     const silent = opts && opts.silent;
-    let added = 0, dup = 0;
+    let added = 0, dup = 0, trunc = 0;
     for (const raw of list) {
+      const clean = String(raw || '').replace(/\s+/g, ' ').trim();
       const name = normName(raw);
       if (!name) continue;
       if (exists(name)) { dup++; continue; }
+      if (clean.length > 24) trunc++; // v1.5.6 fix: 统计超长截断，给出反馈
       state.names.push({ id: uid(), name: name });
       added++;
     }
@@ -169,8 +171,9 @@
       if (added && dup) toast('已添加 ' + added + ' 人，跳过 ' + dup + ' 个重复名字');
       else if (added) toast('已添加 ' + added + ' 人 🎄');
       else if (dup) toast('这些名字已经在名单里啦');
+      if (trunc) toast('🎄 ' + trunc + ' 个名字超过 24 字，已自动截断'); // v1.5.6 fix: 不再静默截断
     }
-    return { added: added, dup: dup };
+    return { added: added, dup: dup, trunc: trunc };
   }
 
   function removeName(id) {
@@ -179,7 +182,8 @@
     const gone = state.names.splice(idx, 1)[0];
     const inDrawn = state.drawn.some((d) => d.id === id);
     state.drawn = state.drawn.filter((d) => d.id !== id);
-    state.drawn.forEach((d, i) => { d.round = i + 1; }); // v1.1.7 B2：删除赢家后重排 round，编号连续不重复
+    // v1.5.6 fix: 不再重排历史 round（原 v1.1.7 重排会让仪式横幅「第 N 位」与列表失配）；
+    // 允许跳号，新开奖由 commitAndReveal 的 max(round)+1 保证唯一
     syncMilestoneLevel();
     save(); renderRoster(); renderWinners(); updateStats();
     toast(inDrawn ? '已移除「' + gone.name + '」（含获奖记录）' : '已移除「' + gone.name + '」');
@@ -261,6 +265,7 @@
     el.modalBulk.classList.add('hidden');
     if (res.added) toast(res.dup ? '已添加 ' + res.added + ' 人，跳过 ' + res.dup + ' 个重复 🎄' : '已添加 ' + res.added + ' 人 🎄');
     else toast('没有新名字（可能都重复了）');
+    if (res.trunc) toast('🎄 ' + res.trunc + ' 个名字超过 24 字，已自动截断'); // v1.5.6 fix: 批量粘贴同样反馈
   });
 
   // ---------- 屏幕路由（v1.1.0：home / setting / credit / draw） ----------
@@ -456,7 +461,9 @@
     for (const L of [25, 50, 75, 100]) if (pct >= L - 1e-9) lv = L;
     return lv;
   }
-  function syncMilestoneLevel() { milestoneLevel = reachedLevel(); }
+  // v1.5.6 fix: 等级只升不降——撤销/删名后不回退，避免重抽再次触发同一百分比横幅；
+  // 仅「重置」将 milestoneLevel 归零（新一轮）
+  function syncMilestoneLevel() { milestoneLevel = Math.max(milestoneLevel, reachedLevel()); }
 
   function checkMilestone() {
     const lv = reachedLevel();

@@ -16,6 +16,7 @@ window.Ceremony = (() => {
   let busy = false;
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   let skipHit = false, skipRes = null, skipHintTimer = null;
+  let fastBannerReq = false, bannerSkipRes = null; // v1.5.6 fix(Bug B): 横幅段二次跳过状态
 
   /* pw = 可跳过等待：点击/空格立即兑现；run 每拍后查 skipHit 直落横幅 */
   function pw(ms) {
@@ -25,10 +26,22 @@ window.Ceremony = (() => {
       skipRes = () => { clearTimeout(t); res(); };
     });
   }
+  /* v1.5.6 fix(Bug B): 横幅段也可跳过——悬念拍第一击直落横幅；横幅/谢幕段任意一击快进到底 */
+  function bw(ms) {
+    if (fastBannerReq) return Promise.resolve();
+    return new Promise((res) => {
+      const t = setTimeout(res, ms);
+      bannerSkipRes = () => { clearTimeout(t); bannerSkipRes = null; res(); };
+    });
+  }
   function requestSkip() {
-    if (!busy || skipHit) return;
-    skipHit = true;
-    if (skipRes) skipRes();
+    if (!busy) return;
+    if (root.dataset.phase !== 'banner') { // 悬念拍：第一击跳悬念
+      if (!skipHit) { skipHit = true; if (skipRes) skipRes(); }
+      return;
+    }
+    fastBannerReq = true;
+    if (bannerSkipRes) bannerSkipRes();
   }
   function onSkipKey(e) {
     if (e.key === ' ' || e.key === 'Enter' || e.code === 'Space') { e.preventDefault(); requestSkip(); }
@@ -81,9 +94,9 @@ window.Ceremony = (() => {
     return bannerSequence(opts);
   }
 
-  /* 横幅+名字+奖章+彩带 ~4s → 谢幕（正常路径与跳过路径共用；不受 skip 影响） */
+  /* 横幅+名字+奖章+彩带 ~4s → 谢幕（正常路径与跳过路径共用；v1.5.6 起横幅段可二次跳过） */
   async function bannerSequence(opts) {
-    detachSkip();
+    // v1.5.6 fix(Bug B): 跳过监听保留到谢幕结束（cleanup 统一 detach），横幅中再按一次即快进
     root.classList.remove('skippable');
     setPhase('banner');
     Sound.pop();
@@ -95,7 +108,7 @@ window.Ceremony = (() => {
     Scene.setPaused(false);
     nameEl.classList.add('slam');
     root.classList.add('name-on');
-    await wait(letterInfo.doneMs);
+    await bw(letterInfo.doneMs);
     Sound.fanfare();
     medal.classList.add('on');
     Sound.medalDing();
@@ -104,16 +117,16 @@ window.Ceremony = (() => {
     setTimeout(() => Scene.firework(W * 0.78, H * 0.24, 'gold'), 260);
     setTimeout(() => Scene.firework(W * 0.55, H * 0.16, 'ice'), 520);
     setTimeout(() => Sound.applause(2.1), 430);
-    await wait(Math.max(600, 4000 - letterInfo.doneMs));
+    await bw(Math.max(600, 4000 - letterInfo.doneMs));
     setPhase('curtain');
-    await wait(700);
+    await bw(700);
     finish(opts);
   }
 
   async function run(opts) {
     if (busy) { if (opts.onDone) opts.onDone(); return; }
     busy = true;
-    skipHit = false; skipRes = null;
+    skipHit = false; skipRes = null; fastBannerReq = false; bannerSkipRes = null;
     setName(opts.name);
     const capText = '第 ' + opts.round + ' 位幸运儿';
     capEl.textContent = capText;
