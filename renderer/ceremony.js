@@ -128,7 +128,7 @@ window.Ceremony = (() => {
     busy = true;
     skipHit = false; skipRes = null; fastBannerReq = false; bannerSkipRes = null;
     setName(opts.name);
-    const capText = '第 ' + opts.round + ' 位幸运儿';
+    const capText = CL_I18N.t('cer.caption', { n: opts.round });
     capEl.textContent = capText;
     root.classList.remove('hidden', 'on');
     cleanup();

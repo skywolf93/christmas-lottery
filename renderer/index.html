@@ -40,16 +40,17 @@
   <div class="tb-left">
     <span class="tb-logo"><img class="tb-logo-img" src="assets/genesys-christmas-mark.svg" alt="Genesys Matrix"></span>
     <span class="tb-title">圣诞抽奖 <em>Christmas Lucky Draw</em></span>
-    <button id="btn-back" class="btn ghost small back-btn hidden"><svg class="ic"><use href="#i-home"/></svg><span class="btn-label">首页</span></button>
+    <button id="btn-back" class="btn ghost small back-btn hidden"><svg class="ic"><use href="#i-home"/></svg><span class="btn-label" data-i18n="nav.home">首页</span></button>
   </div>
   <div class="tb-right">
-    <button id="btn-winners" class="tb-btn hidden" title="获奖记录 显示/隐藏" aria-label="获奖记录开关" aria-pressed="true"><svg class="ic"><use href="#i-trophy"/></svg></button>
-    <button id="btn-sound" class="tb-btn" title="声音开关 (M)" aria-label="声音开关"><svg class="ic"><use id="use-sound" href="#i-sound"/></svg></button>
-    <button id="btn-fullscreen" class="tb-btn" title="全屏 (F11)" aria-label="全屏"><svg class="ic"><use id="use-fs" href="#i-fullscreen"/></svg></button>
+    <button id="btn-lang" class="tb-btn lang-btn" title="语言 · Language" aria-label="语言 Language">EN</button>
+    <button id="btn-winners" class="tb-btn hidden" title="获奖记录 显示/隐藏" aria-label="获奖记录开关" aria-pressed="true" data-i18n-title="win.title" data-i18n-aria="win.recordsAria"><svg class="ic"><use href="#i-trophy"/></svg></button>
+    <button id="btn-sound" class="tb-btn" title="声音开关 (M)" aria-label="声音开关" data-i18n-title="win.soundTitle" data-i18n-aria="win.soundAria"><svg class="ic"><use id="use-sound" href="#i-sound"/></svg></button>
+    <button id="btn-fullscreen" class="tb-btn" title="全屏 (F11)" aria-label="全屏" data-i18n-title="win.fsTitle" data-i18n-aria="win.fsAria"><svg class="ic"><use id="use-fs" href="#i-fullscreen"/></svg></button>
     <span class="tb-sep"></span>
-    <button id="btn-min" class="tb-btn win" title="最小化" aria-label="最小化">─</button>
-    <button id="btn-max" class="tb-btn win" title="最大化" aria-label="最大化">□</button>
-    <button id="btn-close" class="tb-btn win close" title="关闭" aria-label="关闭">✕</button>
+    <button id="btn-min" class="tb-btn win" title="最小化" aria-label="最小化" data-i18n-title="win.min" data-i18n-aria="win.min">─</button>
+    <button id="btn-max" class="tb-btn win" title="最大化" aria-label="最大化" data-i18n-title="win.max" data-i18n-aria="win.max">□</button>
+    <button id="btn-close" class="tb-btn win close" title="关闭" aria-label="关闭" data-i18n-title="win.close" data-i18n-aria="win.close">✕</button>
   </div>
 </header>
 
@@ -74,23 +75,23 @@
         <button id="home-start" class="home-card">
           <span class="home-card-ic"><svg class="ic"><use href="#i-dice"/></svg></span>
           <span class="home-card-label">Start</span>
-          <span class="home-card-sub">开始抽奖</span>
+          <span class="home-card-sub" data-i18n="draw.start">开始抽奖</span>
           <span id="home-start-badge" class="home-badge hidden">名单为空</span>
         </button>
         <button id="home-setting" class="home-card">
           <span class="home-card-ic"><svg class="ic"><use href="#i-gear"/></svg></span>
           <span class="home-card-label">Setting</span>
-          <span class="home-card-sub">名单设置</span>
+          <span class="home-card-sub" data-i18n="set.title">名单设置</span>
         </button>
         <button id="home-credit" class="home-card">
           <span class="home-card-ic"><svg class="ic"><use href="#i-medal"/></svg></span>
           <span class="home-card-label">Credit</span>
-          <span class="home-card-sub">制作者</span>
+          <span class="home-card-sub" data-i18n="home.credit">制作者</span>
         </button>
         <button id="home-exit" class="home-card danger">
           <span class="home-card-ic"><svg class="ic"><use href="#i-power"/></svg></span>
           <span class="home-card-label">Exit</span>
-          <span class="home-card-sub">退出程序</span>
+          <span class="home-card-sub" data-i18n="home.exit">退出程序</span>
         </button>
       </div>
       <div class="home-stats">
@@ -111,26 +112,26 @@
 
   <!-- ══ 名单设置屏 ══ -->
   <section id="screen-setting" class="screen">
-    <button id="setting-back" class="btn ghost small back-btn setting-back"><svg class="ic"><use href="#i-home"/></svg><span class="btn-label">首页</span></button>
+    <button id="setting-back" class="btn ghost small back-btn setting-back"><svg class="ic"><use href="#i-home"/></svg><span class="btn-label" data-i18n="nav.home">首页</span></button>
     <div class="panel glass roster-panel">
-      <h1 class="panel-title">名单设置</h1>
-      <p class="panel-sub">添加、改名或批量导入参与者 · 自动保存</p>
+      <h1 class="panel-title" data-i18n="set.title">名单设置</h1>
+      <p class="panel-sub" data-i18n="set.sub">添加、改名或批量导入参与者 · 自动保存</p>
       <div class="add-row">
-        <input id="input-name" type="text" maxlength="24" placeholder="输入名字，回车添加…" autocomplete="off">
-        <button id="btn-add" class="btn">添 加</button>
-        <button id="btn-bulk" class="btn ghost">批量粘贴</button>
+        <input id="input-name" type="text" maxlength="24" placeholder="输入名字，回车添加…" autocomplete="off" data-i18n-ph="set.inputPh">
+        <button id="btn-add" class="btn" data-i18n="common.add">添 加</button>
+        <button id="btn-bulk" class="btn ghost" data-i18n="common.bulk">批量粘贴</button>
       </div>
       <div class="roster-meta">
         <span id="roster-count" class="count-pill">0 人</span>
-        <span class="hint">点击名字可改名 · × 移除</span>
+        <span class="hint" data-i18n="roster.editHint">点击名字可改名 · × 移除</span>
       </div>
       <ul id="name-list" class="chip-grid"></ul>
       <div id="roster-empty" class="empty hidden">
         <div class="empty-icon"><svg class="ic"><use href="#i-gift"/></svg></div>
-        <p>名单还是空的，先添加参与者吧</p>
+        <p data-i18n="roster.empty">名单还是空的，先添加参与者吧</p>
       </div>
       <div class="roster-foot">
-        <button id="btn-start" class="btn primary big"><svg class="ic"><use href="#i-dice"/></svg><span class="btn-label">开始抽奖</span></button>
+        <button id="btn-start" class="btn primary big"><svg class="ic"><use href="#i-dice"/></svg><span class="btn-label" data-i18n="draw.start">开始抽奖</span></button>
       </div>
     </div>
   </section>
@@ -174,22 +175,22 @@
           <i class="c-gift gl g-red lg" aria-hidden="true"></i><i class="c-gift gl g-green sm" aria-hidden="true"></i>
           <i class="c-gift gr g-green lg" aria-hidden="true"></i><i class="c-gift gr g-red sm" aria-hidden="true"></i>
           <div class="stats-row">
-            <div class="stat glass"><span class="stat-num" id="stat-pool">0</span><span class="stat-cap">待抽</span></div>
-            <div class="stat glass"><span class="stat-num" id="stat-drawn">0</span><span class="stat-cap">已抽</span></div>
-            <div class="stat glass"><span class="stat-num" id="stat-total">0</span><span class="stat-cap">总人数</span></div>
+            <div class="stat glass"><span class="stat-num" id="stat-pool">0</span><span class="stat-cap" data-i18n="draw.statLeft">待抽</span></div>
+            <div class="stat glass"><span class="stat-num" id="stat-drawn">0</span><span class="stat-cap" data-i18n="draw.statDrawn">已抽</span></div>
+            <div class="stat glass"><span class="stat-num" id="stat-total">0</span><span class="stat-cap" data-i18n="draw.statTotal">总人数</span></div>
           </div>
           <div class="draw-controls">
-            <button id="btn-draw" class="btn primary big"><svg class="ic"><use href="#i-dice"/></svg><span class="btn-label">开始抽奖</span></button>
-            <button id="btn-undo" class="btn ghost"><svg class="ic"><use href="#i-undo"/></svg><span class="btn-label">撤销</span></button>
-            <button id="btn-reset" class="btn ghost danger"><svg class="ic"><use href="#i-reset"/></svg><span class="btn-label">重置</span></button>
+            <button id="btn-draw" class="btn primary big"><svg class="ic"><use href="#i-dice"/></svg><span class="btn-label" data-i18n="draw.start">开始抽奖</span></button>
+            <button id="btn-undo" class="btn ghost"><svg class="ic"><use href="#i-undo"/></svg><span class="btn-label" data-i18n="draw.undo">撤销</span></button>
+            <button id="btn-reset" class="btn ghost danger"><svg class="ic"><use href="#i-reset"/></svg><span class="btn-label" data-i18n="draw.reset">重置</span></button>
           </div>
         </div>
       </div>
       <aside class="side-col">
         <div class="panel glass winners-panel">
-          <div class="winners-head"><svg class="ic"><use href="#i-trophy"/></svg>获奖记录</div>
+          <div class="winners-head"><svg class="ic"><use href="#i-trophy"/></svg><span data-i18n="win.records">获奖记录</span></div>
           <ul id="winner-list"></ul>
-          <div id="winners-empty" class="empty small hidden"><p>还没有人获奖</p></div>
+          <div id="winners-empty" class="empty small hidden"><p data-i18n="win.empty">还没有人获奖</p></div>
         </div>
       </aside>
     </div>
@@ -200,10 +201,10 @@
   <section id="screen-credit" class="screen">
     <img class="credit-drift" src="assets/snow-drift.svg" alt="" aria-hidden="true">
     <div class="panel glass credit-panel">
-      <button id="credit-back" class="btn ghost small back-btn credit-back"><svg class="ic"><use href="#i-home"/></svg><span class="btn-label">首页</span></button>
+      <button id="credit-back" class="btn ghost small back-btn credit-back"><svg class="ic"><use href="#i-home"/></svg><span class="btn-label" data-i18n="nav.home">首页</span></button>
       <img class="credit-medal" src="assets/credit-medal.svg" alt="Medal emblem" aria-hidden="true">
       <h1 class="credit-name">Victor Tong</h1>
-      <div class="credit-role">CREATOR · DEVELOPER · 制作者</div>
+      <div class="credit-role" data-i18n="credit.role">CREATOR · DEVELOPER · 制作者</div>
       <div class="credit-divider" aria-hidden="true"></div>
       <p class="credit-quote">“May every draw bring a little Christmas magic.” 🎄</p>
       <div class="credit-meta">ChristmasLottery <span class="js-app-ver">v1.2.4</span> · Windows Portable</div>
@@ -233,7 +234,7 @@
   <div class="cer-goldsnow" aria-hidden="true"></div>
   <div class="cer-snow cer-snow-near" aria-hidden="true"></div>
   <div class="cer-flash" id="cer-flash" aria-hidden="true"></div>
-  <div class="cer-skip" id="cer-skip" aria-hidden="true">点击任意处或按空格跳过</div>
+  <div class="cer-skip" id="cer-skip" aria-hidden="true" data-i18n="cer.skip">点击任意处或按空格跳过</div>
 </div>
 
 <!-- 里程碑横幅 -->
@@ -242,23 +243,23 @@
 <!-- ══ 弹窗 ══ -->
 <div id="modal-bulk" class="modal hidden">
   <div class="modal-card glass" role="dialog" aria-modal="true" aria-labelledby="bulk-title">
-    <h2 id="bulk-title">批量粘贴名字</h2>
-    <p class="modal-sub">用换行、逗号或顿号分隔</p>
-    <textarea id="bulk-text" rows="8" placeholder="张三&#10;李四&#10;王五"></textarea>
+    <h2 id="bulk-title" data-i18n="bulk.title">批量粘贴名字</h2>
+    <p class="modal-sub" data-i18n="bulk.sub">用换行、逗号或顿号分隔</p>
+    <textarea id="bulk-text" rows="8" placeholder="张三&#10;李四&#10;王五" data-i18n-ph="bulk.ph"></textarea>
     <div class="modal-actions">
-      <button id="bulk-cancel" class="btn ghost">取消</button>
-      <button id="bulk-ok" class="btn primary">添 加</button>
+      <button id="bulk-cancel" class="btn ghost" data-i18n="common.cancel">取消</button>
+      <button id="bulk-ok" class="btn primary" data-i18n="common.add">添 加</button>
     </div>
   </div>
 </div>
 
 <div id="modal-confirm" class="modal hidden">
   <div class="modal-card glass" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
-    <h2 id="confirm-title">确认</h2>
+    <h2 id="confirm-title" data-i18n="common.confirm">确认</h2>
     <p id="confirm-msg" class="modal-sub"></p>
     <div class="modal-actions">
-      <button id="confirm-cancel" class="btn ghost">取消</button>
-      <button id="confirm-ok" class="btn danger">确 定</button>
+      <button id="confirm-cancel" class="btn ghost" data-i18n="common.cancel">取消</button>
+      <button id="confirm-ok" class="btn danger" data-i18n="common.ok">确 定</button>
     </div>
   </div>
 </div>
@@ -274,6 +275,7 @@
   </div>
 </div>
 
+<script src="i18n.js"></script>
 <script src="music.js"></script>
 <script src="scene.js"></script>
 <script src="reel.js"></script>

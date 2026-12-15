@@ -96,7 +96,7 @@ function createWindow() {
     }
     if (!failLoadShown) {
       failLoadShown = true;
-      try { dialog.showErrorBox('Christmas Lucky Draw', '页面加载失败（安装文件可能损坏）：' + desc); } catch { /* 对话框失败忽略 */ }
+      try { dialog.showErrorBox('Christmas Lucky Draw', '页面加载失败（安装文件可能损坏）Page load failed (installer may be corrupted): ' + desc); } catch { /* 对话框失败忽略 */ }
     }
   });
   win.on('closed', () => {

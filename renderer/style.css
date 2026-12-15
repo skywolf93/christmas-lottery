@@ -876,3 +876,6 @@ body.exiting { animation: appExit 0.34s ease forwards; }
 .home-brand { width: min(300px, 62vw); height: auto; filter: drop-shadow(0 2px 12px rgba(0,0,0,.4)); }
 .credit-brand { width: min(280px, 70vw); height: auto; margin-top: 12px; opacity: .95; filter: drop-shadow(0 2px 10px rgba(0,0,0,.35)); }
 
+
+/* v1.5.8 i18n: language toggle button */
+.lang-btn { width: auto; min-width: 36px; padding: 0 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; }

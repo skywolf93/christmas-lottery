@@ -47,7 +47,7 @@
     if (api) {
       // R10（1.2.8 候选）：磁盘写失败不再静默——state:save 返回 false/异常时 toast 提示，
       // 同文案自动合并计数；下次任意改动仍会防抖重试保存。
-      const warn = () => toast('保存失败：无法写入磁盘，下次操作将自动重试');
+      const warn = () => toast(CL_I18N.t('toast.saveFail'));
       try {
         const r = api.saveState(state);
         if (r && typeof r.then === 'function') r.then((ok) => { if (ok === false) warn(); }, warn);
@@ -168,10 +168,10 @@
     if (added) save();
     renderRoster();
     if (!silent) {
-      if (added && dup) toast('已添加 ' + added + ' 人，跳过 ' + dup + ' 个重复名字');
-      else if (added) toast('已添加 ' + added + ' 人 🎄');
-      else if (dup) toast('这些名字已经在名单里啦');
-      if (trunc) toast('🎄 ' + trunc + ' 个名字超过 24 字，已自动截断'); // v1.5.6 fix: 不再静默截断
+      if (added && dup) toast(CL_I18N.t('toast.addedSkip', { n: added, dup: dup }));
+      else if (added) toast(CL_I18N.t('toast.added', { n: added }));
+      else if (dup) toast(CL_I18N.t('toast.dupOnly'));
+      if (trunc) toast(CL_I18N.t('toast.trunc', { n: trunc })); // v1.5.6 fix: 不再静默截断
     }
     return { added: added, dup: dup, trunc: trunc };
   }
@@ -186,14 +186,14 @@
     // 允许跳号，新开奖由 commitAndReveal 的 max(round)+1 保证唯一
     syncMilestoneLevel();
     save(); renderRoster(); renderWinners(); updateStats();
-    toast(inDrawn ? '已移除「' + gone.name + '」（含获奖记录）' : '已移除「' + gone.name + '」');
+    toast(inDrawn ? CL_I18N.t('toast.removedDrawn', { name: gone.name }) : CL_I18N.t('toast.removed', { name: gone.name }));
   }
 
   function renameName(id, newName) {
     const name = normName(newName);
     const n = state.names.find((x) => x.id === id);
     if (!n || !name || name === n.name) { renderRoster(); return; }
-    if (exists(name, n.id)) { toast('这个名字已经存在'); renderRoster(); return; }
+    if (exists(name, n.id)) { toast(CL_I18N.t('toast.nameExists')); renderRoster(); return; }
     n.name = name;
     state.drawn.forEach((d) => { if (d.id === id) d.name = name; });
     save(); renderRoster(); renderWinners();
@@ -202,16 +202,16 @@
   function renderRoster() {
     el.nameList.innerHTML = '';
     el.rosterEmpty.classList.toggle('hidden', state.names.length > 0);
-    el.rosterCount.textContent = state.names.length + ' 人';
+    el.rosterCount.textContent = CL_I18N.t('roster.count', { n: state.names.length });
     state.names.forEach((n, i) => {
       const li = document.createElement('li');
       li.className = 'name-chip';
       li.style.animationDelay = Math.min(i * 0.03, 0.6) + 's';
       const span = document.createElement('span');
       span.textContent = n.name;
-      span.title = '点击改名';
+      span.title = CL_I18N.t('roster.renameHint');
       const x = document.createElement('button');
-      x.className = 'chip-x'; x.textContent = '×'; x.title = '移除';
+      x.className = 'chip-x'; x.textContent = '×'; x.title = CL_I18N.t('roster.removeHint');
       x.addEventListener('click', (e) => { e.stopPropagation(); removeName(n.id); });
       li.appendChild(span); li.appendChild(x);
       li.addEventListener('click', () => startEdit(li, span, n));
@@ -263,9 +263,9 @@
     const parts = el.bulkText.value.split(/[\n,，、;；\t]+/);
     const res = addNames(parts, { silent: true });
     el.modalBulk.classList.add('hidden');
-    if (res.added) toast(res.dup ? '已添加 ' + res.added + ' 人，跳过 ' + res.dup + ' 个重复 🎄' : '已添加 ' + res.added + ' 人 🎄');
-    else toast('没有新名字（可能都重复了）');
-    if (res.trunc) toast('🎄 ' + res.trunc + ' 个名字超过 24 字，已自动截断'); // v1.5.6 fix: 批量粘贴同样反馈
+    if (res.added) toast(res.dup ? CL_I18N.t('toast.addedSkipDup', { n: res.added, dup: res.dup }) : CL_I18N.t('toast.added', { n: res.added }));
+    else toast(CL_I18N.t('toast.noNew'));
+    if (res.trunc) toast(CL_I18N.t('toast.trunc', { n: res.trunc })); // v1.5.6 fix: 批量粘贴同样反馈
   });
 
   // ---------- 屏幕路由（v1.1.0：home / setting / credit / draw） ----------
@@ -284,7 +284,7 @@
     if (name === current || navLock || !screenEl(name)) return;
     // v1.4.10: 抽奖/仪式进行期间禁止切屏——防止转盘期间删名导致幽灵赢家、仪式横幅盖到其他屏
     if (current === 'draw' && name !== 'draw' && (spinning || Ceremony.busy)) {
-      toast('抽奖进行中，稍等一下 🎄');
+      toast(CL_I18N.t('toast.busy'));
       return;
     }
     const from = screenEl(current), to = screenEl(name);
@@ -301,7 +301,7 @@
   }
 
   function goDraw() {
-    if (state.names.length < 2) { toast('至少添加 2 位参与者才能开始哦'); go('setting'); return; }
+    if (state.names.length < 2) { toast(CL_I18N.t('toast.needTwo')); go('setting'); return; }
     Sound.click();
     go('draw');
   }
@@ -330,11 +330,11 @@
 
   function updateHomeStats() {
     const total = state.names.length, drawn = state.drawn.length;
-    el.homeStatNames.textContent = total + ' 人在名单';
-    el.homeStatDrawn.textContent = drawn + ' 位已产生';
-    el.homeStatLeft.textContent = Math.max(0, total - drawn) + ' 位待抽';
-    if (total === 0) { el.homeBadge.textContent = '名单为空'; el.homeBadge.classList.remove('hidden'); }
-    else if (total < 2) { el.homeBadge.textContent = '再加 ' + (2 - total) + ' 人'; el.homeBadge.classList.remove('hidden'); }
+    el.homeStatNames.textContent = CL_I18N.t('home.statNames', { n: total });
+    el.homeStatDrawn.textContent = CL_I18N.t('home.statDrawn', { n: drawn });
+    el.homeStatLeft.textContent = CL_I18N.t('home.statLeft', { n: Math.max(0, total - drawn) });
+    if (total === 0) { el.homeBadge.textContent = CL_I18N.t('home.badgeEmpty'); el.homeBadge.classList.remove('hidden'); }
+    else if (total < 2) { el.homeBadge.textContent = CL_I18N.t('home.badgeMore', { n: 2 - total }); el.homeBadge.classList.remove('hidden'); }
     else el.homeBadge.classList.add('hidden');
   }
 
@@ -353,10 +353,10 @@
   function resetStageIdle() {
     Reel.setIdle();
     setMachineState('idle');
-    el.stageLabel.textContent = state.drawn.length ? '继续抽奖' : '准备好了吗？';
+    el.stageLabel.textContent = state.drawn.length ? CL_I18N.t('stage.continue') : CL_I18N.t('stage.ready');
     el.stageSub.textContent = state.drawn.length
-      ? '已抽出 ' + state.drawn.length + ' 位，剩余 ' + pool().length + ' 人参与'
-      : '点击「开始抽奖」，抽出第一位幸运儿';
+      ? CL_I18N.t('stage.progress', { drawn: state.drawn.length, left: pool().length })
+      : CL_I18N.t('stage.firstHint');
     updateDrawButton();
   }
 
@@ -366,11 +366,11 @@
   }
   function updateDrawButton() {
     const p = pool().length;
-    if (spinning || Ceremony.busy) { el.btnDraw.disabled = true; setDrawLabel('抽奖中…'); return; }
-    if (state.names.length === 0) { el.btnDraw.disabled = true; setDrawLabel('先添加参与者'); return; }
-    if (p === 0) { el.btnDraw.disabled = true; setDrawLabel('全部抽完 · 点「重置」开新一轮'); return; }
+    if (spinning || Ceremony.busy) { el.btnDraw.disabled = true; setDrawLabel(CL_I18N.t('draw.spinning')); return; }
+    if (state.names.length === 0) { el.btnDraw.disabled = true; setDrawLabel(CL_I18N.t('draw.needNames')); return; }
+    if (p === 0) { el.btnDraw.disabled = true; setDrawLabel(CL_I18N.t('draw.allDone')); return; }
     el.btnDraw.disabled = false;
-    setDrawLabel(state.drawn.length ? '再来一次' : '开始抽奖');
+    setDrawLabel(state.drawn.length ? CL_I18N.t('draw.again') : CL_I18N.t('draw.start'));
   }
 
   function animateNum(node, to) {
@@ -407,13 +407,13 @@
   function startSpin() {
     if (spinning || Ceremony.busy) return;
     const p = pool();
-    if (!p.length) { toast('所有人都抽完啦，点「重置」开新一轮 🎄'); return; }
+    if (!p.length) { toast(CL_I18N.t('toast.allDoneSpin')); return; }
     spinning = true;
     setMachineState('spin');
     Sound.ensure();
     Sound.riser(1.25);
-    el.stageLabel.textContent = '好运降临中…';
-    el.stageSub.textContent = '命运之轮转动中';
+    el.stageLabel.textContent = CL_I18N.t('stage.lucky');
+    el.stageSub.textContent = CL_I18N.t('stage.wheel');
     updateDrawButton();
 
     const targetIdx = cryptoPick(p.length);
@@ -440,8 +440,8 @@
       round: round,
       onDone: () => {
         setMachineState('win');
-        el.stageLabel.textContent = '🎉 第 ' + round + ' 位幸运儿';
-        el.stageSub.textContent = '恭喜 ' + target.name + '！掌声在哪里 👏';
+        el.stageLabel.textContent = CL_I18N.t('stage.winner', { n: round });
+        el.stageSub.textContent = CL_I18N.t('stage.congrats', { name: target.name });
         renderWinners();
         updateStats();
         checkMilestone();
@@ -470,10 +470,10 @@
     if (lv <= milestoneLevel) return;
     milestoneLevel = lv;
     const texts = {
-      25: '🎄 25% 达成！圣诞树更亮了',
-      50: '🎄 50% 达成！过半啦，气氛升温',
-      75: '🎄 75% 达成！高潮就在前方',
-      100: '🎄🎁 全部抽完！完美收官'
+      25: CL_I18N.t('ms25'),
+      50: CL_I18N.t('ms50'),
+      75: CL_I18N.t('ms75'),
+      100: CL_I18N.t('ms100')
     };
     showMilestone(texts[lv]);
     Sound.bell();
@@ -489,15 +489,15 @@
     if (!state.drawn.length || spinning || Ceremony.busy) return;
     // v1.4.9: undo adds confirmation (same confirm box as reset), prevent accidental pop-back
     const last = state.drawn[state.drawn.length - 1];
-    showConfirm('撤销抽奖', '确定要撤销吗？「' + last.name + '」将回到奖池。', () => {
+    showConfirm(CL_I18N.t('confirm.undoTitle'), CL_I18N.t('confirm.undoMsg', { name: last.name }), () => {
       Sound.click();
       state.drawn.pop();
       save();
       syncMilestoneLevel();
       Reel.setIdle();
       setMachineState('idle');
-      el.stageLabel.textContent = '已撤销';
-      el.stageSub.textContent = '「' + last.name + '」已放回奖池';
+      el.stageLabel.textContent = CL_I18N.t('stage.undone');
+      el.stageSub.textContent = CL_I18N.t('stage.undoneSub', { name: last.name });
       renderWinners();
       updateStats();
     });
@@ -505,19 +505,19 @@
 
   el.btnReset.addEventListener('click', () => {
     if (spinning || Ceremony.busy) return;
-    if (!state.drawn.length) { toast('还没有获奖记录，名单是完整的'); return; }
-    showConfirm('重置抽奖', '确定要重置吗？' + state.drawn.length + ' 条获奖记录将被清空，所有人回到起点（名单保留）。', () => {
+    if (!state.drawn.length) { toast(CL_I18N.t('toast.noRecords')); return; }
+    showConfirm(CL_I18N.t('confirm.resetTitle'), CL_I18N.t('confirm.resetMsg', { n: state.drawn.length }), () => {
       Sound.click();
       state.drawn = [];
       save();
       milestoneLevel = 0;
       Reel.setIdle();
       setMachineState('idle');
-      el.stageLabel.textContent = '新一轮开始！';
-      el.stageSub.textContent = '点击「开始抽奖」';
+      el.stageLabel.textContent = CL_I18N.t('stage.newRound');
+      el.stageSub.textContent = CL_I18N.t('stage.tapStart');
       renderWinners();
       updateStats();
-      toast('已重置，新一轮开始 ❄️');
+      toast(CL_I18N.t('toast.reset'));
     });
   });
 
@@ -568,8 +568,8 @@
   function renderSoundBtn() {
     const use = el.btnSound.querySelector('use');
     if (use) use.setAttribute('href', state.sound ? '#i-sound' : '#i-mute');
-    el.btnSound.title = state.sound ? '静音 (M)' : '开启声音 (M)';
-    el.btnSound.setAttribute('aria-label', state.sound ? '静音' : '开启声音');
+    el.btnSound.title = state.sound ? CL_I18N.t('sound.muteTitle') : CL_I18N.t('sound.onTitle');
+    el.btnSound.setAttribute('aria-label', state.sound ? CL_I18N.t('sound.muteAria') : CL_I18N.t('sound.onAria'));
   }
   function toggleSound() {
     state.sound = !state.sound;
@@ -604,6 +604,20 @@
     }
   });
   el.btnFullscreen.addEventListener('click', toggleFullscreen);
+
+  // ---------- 语言切换（v1.5.8） ----------
+  const btnLang = $('btn-lang');
+  if (btnLang) btnLang.addEventListener('click', () => {
+    Sound.click();
+    CL_I18N.set(CL_I18N.lang === 'zh' ? 'en' : 'zh');
+  });
+  CL_I18N.onChange(() => {
+    renderRoster();
+    renderWinners();
+    renderSoundBtn();
+    if (!spinning && !Ceremony.busy) resetStageIdle();
+    updateStats();
+  });
 
   // ---------- 快捷键 ----------
   window.addEventListener('keydown', (e) => {
