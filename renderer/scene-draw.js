@@ -1,8 +1,21 @@
 /* ══ scene-draw.js — 客厅背景叠加层定位 + 袜子名字槽 ══
    独立模块：不改动 app.js/reel.js；后于 app.js 加载。
-   原理：背景图 1536x1024 以 object-fit:cover 铺满窗口 →
-   cover 数学反推图内锚点（袜子×3、机器屏幕区）的视口 px，
-   写入 #machine 与 .sock-tag 的 inline 定位；resize/切屏时重算。 */
+   原理：背景图 1536x1024 以 object-fit:cover 铺满 .draw-bg（= #screen-draw
+   padding box，注意不是整个视口：main 固定 inset:46px 0 0 0 让位标题栏，
+   #screen-draw 另有 14/18px padding）→ cover 数学反推图内锚点
+   （袜子×3、机器屏幕区），再换算进各元素的定位容器坐标系，
+   写入 #machine 与 .sock-tag 的 inline 定位；resize/切屏时重算。
+
+   v1.5.1 修复（2026-12-15 Zac 截图「位置都那么奇怪」）：
+   旧版按 window.innerWidth/innerHeight 算锚点后直接写 left/top，但
+   ① 图盒原点/尺寸 ≠ 视口原点/尺寸（标题栏+padding）；
+   ② #machine 的定位容器 .draw-layout 是 max-width:1240px（≥900px 高
+   媒体查询 1400px）+ margin:auto 居中、max-height:820px 垂直居中——
+   大窗口（如 2560×1440 最大化）下居中偏移 (+580,+259) 叠加在视口坐标
+   上，machine 飞向右下角；小窗口偏移仅 ~20px 故此前冒烟（1024×640）
+   未暴露。现改为：锚点相对 .draw-bg 实际盒计算，再减去 #machine
+   offsetParent（.draw-layout）在 #screen-draw 内的偏移。clientWidth/
+   offsetLeft 均为 layout 值，不受切屏动画 transform 影响。 */
 (function () {
   'use strict';
   var IMG_W = 1536, IMG_H = 1024;
@@ -14,12 +27,23 @@
     var sec = document.getElementById('screen-draw');
     var m = document.getElementById('machine');
     if (!sec || !m || !sec.classList.contains('active')) return;
-    var W = window.innerWidth, H = window.innerHeight;
-    var s = Math.max(W / IMG_W, H / IMG_H);
+    var bg = sec.querySelector('.draw-bg');
+    if (!bg) return;
+    var bw = bg.clientWidth, bh = bg.clientHeight; // 图的实际显示盒（= #screen-draw padding box）
+    if (!bw || !bh) return;
+    var s = Math.max(bw / IMG_W, bh / IMG_H);
     var w = IMG_W * s, h = IMG_H * s;
-    var ox = (W - w) / 2, oy = (H - h) / 2;
-    m.style.left = (ox + SCREEN.l * w) + 'px';
-    m.style.top = (oy + SCREEN.t * h) + 'px';
+    var ox = (bw - w) / 2, oy = (bh - h) / 2; // 图内容原点，.draw-bg 局部坐标
+    // .draw-bg 与 #sock-tags 均 inset:0 → 原点同在 #screen-draw padding box，
+    // 袜子标签直接用锚点；#machine 容器是 .draw-layout（被 padding 内缩 +
+    // max-width/max-height 居中），需减去它在 #screen-draw 内的偏移。
+    // （.draw-layout 无 border/padding，offsetLeft/Top 即所需；Chromium 下
+    // offsetLeft 以 offsetParent padding edge 计，#screen-draw 无 border，两种语义同值。）
+    var dl = m.offsetParent;
+    var dx = 0, dy = 0;
+    if (dl && dl !== sec && sec.contains(dl)) { dx = dl.offsetLeft; dy = dl.offsetTop; }
+    m.style.left = (ox + SCREEN.l * w - dx) + 'px';
+    m.style.top = (oy + SCREEN.t * h - dy) + 'px';
     m.style.width = (SCREEN.w * w) + 'px';
     m.style.height = (SCREEN.h * h) + 'px';
     var tags = document.querySelectorAll('#sock-tags .sock-tag');
