@@ -27,6 +27,7 @@ function healthWrite(obj) {
 }
 
 let win = null;
+let uiLang = null; // renderer 上报的界面语言（'zh'/'en'），原生对话框按此取词
 
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) {
@@ -61,7 +62,7 @@ function createWindow() {
     frame: false,
     show: false,
     backgroundColor: '#0a1128',
-    title: '圣诞抽奖 · Christmas Lucky Draw',
+    title: (app.getLocale().toLowerCase().indexOf('zh') === 0 ? '圣诞抽奖' : 'Christmas Lucky Draw'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
@@ -96,7 +97,13 @@ function createWindow() {
     }
     if (!failLoadShown) {
       failLoadShown = true;
-      try { dialog.showErrorBox('Christmas Lucky Draw', '页面加载失败（安装文件可能损坏）Page load failed (installer may be corrupted): ' + desc); } catch { /* 对话框失败忽略 */ }
+      const zh = uiLang ? uiLang === 'zh' : app.getLocale().toLowerCase().indexOf('zh') === 0;
+      try {
+        dialog.showErrorBox(
+          zh ? '圣诞抽奖' : 'Christmas Lucky Draw',
+          zh ? '页面加载失败（安装文件可能损坏）：' + desc : 'Page load failed (installer may be corrupted): ' + desc
+        );
+      } catch { /* 对话框失败忽略 */ }
     }
   });
   win.on('closed', () => {
@@ -137,6 +144,10 @@ ipcMain.handle('state:save', (_event, data) => {
 });
 
 ipcMain.handle('app:version', () => app.getVersion());
+
+ipcMain.on('app:set-lang', (_event, l) => {
+  uiLang = (l === 'zh' || l === 'en') ? l : null;
+});
 
 ipcMain.on('win:minimize', () => {
   if (win) win.minimize();

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: blob:; connect-src 'self' data: blob:">
-<title>圣诞抽奖 · Christmas Lucky Draw</title>
+<title>圣诞抽奖</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="scene-draw.css">
 <link rel="stylesheet" href="ceremony.css">
@@ -39,11 +39,11 @@
 <header id="titlebar">
   <div class="tb-left">
     <span class="tb-logo"><img class="tb-logo-img" src="assets/genesys-christmas-mark.svg" alt="Genesys Matrix"></span>
-    <span class="tb-title">圣诞抽奖 <em>Christmas Lucky Draw</em></span>
+    <span class="tb-title"><span data-i18n-show="zh">圣诞抽奖</span><span data-i18n-show="en">Christmas Lucky Draw</span></span>
     <button id="btn-back" class="btn ghost small back-btn hidden"><svg class="ic"><use href="#i-home"/></svg><span class="btn-label" data-i18n="nav.home">首页</span></button>
   </div>
   <div class="tb-right">
-    <button id="btn-lang" class="tb-btn lang-btn" title="语言 · Language" aria-label="语言 Language">EN</button>
+    <button id="btn-lang" class="tb-btn lang-btn" title="切换到英文界面" aria-label="切换到英文界面" data-i18n-title="lang.tip" data-i18n-aria="lang.tip">EN</button>
     <button id="btn-winners" class="tb-btn hidden" title="获奖记录 显示/隐藏" aria-label="获奖记录开关" aria-pressed="true" data-i18n-title="win.title" data-i18n-aria="win.recordsAria"><svg class="ic"><use href="#i-trophy"/></svg></button>
     <button id="btn-sound" class="tb-btn" title="声音开关 (M)" aria-label="声音开关" data-i18n-title="win.soundTitle" data-i18n-aria="win.soundAria"><svg class="ic"><use id="use-sound" href="#i-sound"/></svg></button>
     <button id="btn-fullscreen" class="tb-btn" title="全屏 (F11)" aria-label="全屏" data-i18n-title="win.fsTitle" data-i18n-aria="win.fsAria"><svg class="ic"><use id="use-fs" href="#i-fullscreen"/></svg></button>
@@ -68,29 +68,29 @@
       <img class="home-garland" src="assets/garland.svg" alt="" aria-hidden="true">
       <img class="home-brand" src="assets/genesys-christmas-full.svg" alt="Genesys Matrix">
       <div class="home-title-block">
-        <h1 class="home-title">圣诞抽奖</h1>
-        <div class="home-sub">CHRISTMAS LUCKY DRAW</div>
+        <h1 class="home-title" data-i18n="brand.name">圣诞抽奖</h1>
+        <div class="home-sub" data-i18n-show="en">CHRISTMAS LUCKY DRAW</div>
       </div>
       <div class="home-menu">
         <button id="home-start" class="home-card">
           <span class="home-card-ic"><svg class="ic"><use href="#i-dice"/></svg></span>
-          <span class="home-card-label">Start</span>
+          <span class="home-card-label" data-i18n="home.kStart">开始</span>
           <span class="home-card-sub" data-i18n="draw.start">开始抽奖</span>
           <span id="home-start-badge" class="home-badge hidden">名单为空</span>
         </button>
         <button id="home-setting" class="home-card">
           <span class="home-card-ic"><svg class="ic"><use href="#i-gear"/></svg></span>
-          <span class="home-card-label">Setting</span>
+          <span class="home-card-label" data-i18n="home.kSetting">设置</span>
           <span class="home-card-sub" data-i18n="set.title">名单设置</span>
         </button>
         <button id="home-credit" class="home-card">
           <span class="home-card-ic"><svg class="ic"><use href="#i-medal"/></svg></span>
-          <span class="home-card-label">Credit</span>
+          <span class="home-card-label" data-i18n="home.kCredit">致谢</span>
           <span class="home-card-sub" data-i18n="home.credit">制作者</span>
         </button>
         <button id="home-exit" class="home-card danger">
           <span class="home-card-ic"><svg class="ic"><use href="#i-power"/></svg></span>
-          <span class="home-card-label">Exit</span>
+          <span class="home-card-label" data-i18n="home.kExit">退出</span>
           <span class="home-card-sub" data-i18n="home.exit">退出程序</span>
         </button>
       </div>
@@ -106,7 +106,7 @@
         <img class="hs-gift-r" src="assets/gift_red_closed.webp" alt="">
         <img class="hs-gift-b" src="assets/gift_blue_closed.webp" alt="">
       </div>
-      <div class="home-foot"><span class="js-app-ver">v1.2.4</span> · MERRY CHRISTMAS &amp; GOOD LUCK 🎄</div>
+      <div class="home-foot"><span class="js-app-ver">v1.2.4</span> · <span data-i18n="home.festive">圣诞快乐 · 好运连连 🎄</span></div>
     </div>
   </section>
 
@@ -153,7 +153,7 @@
           </div>
           <div id="machine" class="machine st-idle">
             <img class="machine-cabinet" src="assets/machine-cabinet.svg" alt="" aria-hidden="true">
-            <div id="machine-marquee" class="machine-marquee">LUCKY DRAW</div>
+            <div id="machine-marquee" class="machine-marquee" data-i18n="draw.marquee">幸运抽奖</div>
             <div class="machine-lamps mt" aria-hidden="true"></div>
             <div class="machine-lamps ml" aria-hidden="true"></div>
             <div class="machine-lamps mr" aria-hidden="true"></div>
@@ -167,7 +167,7 @@
             <div class="machine-glass" aria-hidden="true"></div>
             <!-- v1.5.9 顶框彩灯串（灯泡节点由 scene-draw.js 生成） -->
             <div class="frame-garland" aria-hidden="true"></div>
-            <div class="machine-plate" aria-hidden="true">MERRY CHRISTMAS &amp; GOOD LUCK</div>
+            <div class="machine-plate" aria-hidden="true" data-i18n="draw.plate">圣诞快乐 · 好运连连</div>
           </div>
         </div>
         <div class="console-panel" id="console-panel">
@@ -204,10 +204,10 @@
       <button id="credit-back" class="btn ghost small back-btn credit-back"><svg class="ic"><use href="#i-home"/></svg><span class="btn-label" data-i18n="nav.home">首页</span></button>
       <img class="credit-medal" src="assets/credit-medal.svg" alt="Medal emblem" aria-hidden="true">
       <h1 class="credit-name">Victor Tong</h1>
-      <div class="credit-role" data-i18n="credit.role">CREATOR · DEVELOPER · 制作者</div>
+      <div class="credit-role" data-i18n="credit.role">创作者 · 开发者</div>
       <div class="credit-divider" aria-hidden="true"></div>
-      <p class="credit-quote">“May every draw bring a little Christmas magic.” 🎄</p>
-      <div class="credit-meta">ChristmasLottery <span class="js-app-ver">v1.2.4</span> · Windows Portable</div>
+      <p class="credit-quote" data-i18n="credit.quote">“愿每一次抽奖，都带来一点圣诞的魔法。” 🎄</p>
+      <div class="credit-meta">ChristmasLottery <span class="js-app-ver">v1.2.4</span> · <span data-i18n="credit.platform">Windows 便携版</span></div>
       <img class="credit-brand" src="assets/genesys-christmas-full.svg" alt="Genesys Matrix">
     </div>
   </section>
@@ -270,8 +270,8 @@
 <div id="splash">
   <div class="splash-inner">
     <img class="splash-flake" src="assets/splash-flake.svg" width="110" height="110" alt="" aria-hidden="true">
-    <div class="splash-title">圣诞抽奖</div>
-    <div class="splash-sub">CHRISTMAS LUCKY DRAW</div>
+    <div class="splash-title" data-i18n="brand.name">圣诞抽奖</div>
+    <div class="splash-sub" data-i18n-show="en">CHRISTMAS LUCKY DRAW</div>
   </div>
 </div>
 

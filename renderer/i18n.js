@@ -4,13 +4,26 @@
    · 静态元素属性：data-i18n（文本）/ data-i18n-title / data-i18n-aria / data-i18n-ph（placeholder）
    · 语言持久化 localStorage('cl_lang')；默认按系统 locale 检测（zh* → 中文，其余 → 英文）
    · ?lang=zh|en URL 参数为 QC/测试覆盖（不持久化）
-   · 品牌锁定字（圣诞抽奖 / CHRISTMAS LUCKY DRAW / splash）不入词典，两种语言下保持原样
+   · v1.5.9 单语言纯净度：中文模式全中文、英文模式全英文（品牌字/装饰小标随语言切换）
+   · data-i18n-show="zh|en"：元素仅在该语言下显示（CSS .i18n-hide）
    ═══════════════════════════════════════════════════════════ */
 window.CL_I18N = (() => {
   const KEY = '***';
 
   const DICT = {
     zh: {
+      'doc.title': '圣诞抽奖',
+      'brand.name': '圣诞抽奖',
+      'lang.tip': '切换到英文界面',
+      'home.kStart': '开始',
+      'home.kSetting': '设置',
+      'home.kCredit': '致谢',
+      'home.kExit': '退出',
+      'home.festive': '圣诞快乐 · 好运连连 🎄',
+      'credit.quote': '“愿每一次抽奖，都带来一点圣诞的魔法。” 🎄',
+      'credit.platform': 'Windows 便携版',
+      'draw.marquee': '幸运抽奖',
+      'draw.plate': '圣诞快乐 · 好运连连',
       'nav.home': '首页',
       'win.title': '获奖记录 显示/隐藏',
       'win.recordsAria': '获奖记录开关',
@@ -49,7 +62,7 @@ window.CL_I18N = (() => {
       'draw.statTotal': '总人数',
       'win.records': '获奖记录',
       'win.empty': '还没有人获奖',
-      'credit.role': 'CREATOR · DEVELOPER · 制作者',
+      'credit.role': '创作者 · 开发者',
       'cer.skip': '点击任意处或按空格跳过',
       'cer.caption': '第 {n} 位幸运儿',
       'bulk.title': '批量粘贴名字',
@@ -100,6 +113,18 @@ window.CL_I18N = (() => {
       'sound.onAria': '开启声音'
     },
     en: {
+      'doc.title': 'Christmas Lucky Draw',
+      'brand.name': 'Christmas Lucky Draw',
+      'lang.tip': 'Switch to Chinese interface',
+      'home.kStart': 'Start',
+      'home.kSetting': 'Setting',
+      'home.kCredit': 'Credit',
+      'home.kExit': 'Exit',
+      'home.festive': 'MERRY CHRISTMAS & GOOD LUCK 🎄',
+      'credit.quote': '“May every draw bring a little Christmas magic.” 🎄',
+      'credit.platform': 'Windows Portable',
+      'draw.marquee': 'LUCKY DRAW',
+      'draw.plate': 'MERRY CHRISTMAS & GOOD LUCK',
       'nav.home': 'Home',
       'win.title': 'Winners show/hide',
       'win.recordsAria': 'Winners toggle',
@@ -218,14 +243,21 @@ window.CL_I18N = (() => {
     return s;
   }
 
+  function notifyMain() {
+    try { if (window.lottery && window.lottery.setLang) window.lottery.setLang(lang); } catch (e) { /* 浏览器降级忽略 */ }
+  }
+
   function apply() {
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    try { document.title = t('doc.title'); } catch (e) { /* ignore */ }
     const btn = document.getElementById('btn-lang');
     if (btn) btn.textContent = lang === 'zh' ? 'EN' : '中';
     document.querySelectorAll('[data-i18n]').forEach((n) => { n.textContent = t(n.getAttribute('data-i18n')); });
     document.querySelectorAll('[data-i18n-title]').forEach((n) => { n.title = t(n.getAttribute('data-i18n-title')); });
     document.querySelectorAll('[data-i18n-aria]').forEach((n) => { n.setAttribute('aria-label', t(n.getAttribute('data-i18n-aria'))); });
     document.querySelectorAll('[data-i18n-ph]').forEach((n) => { n.placeholder = t(n.getAttribute('data-i18n-ph')); });
+    document.querySelectorAll('[data-i18n-show]').forEach((n) => { n.classList.toggle('i18n-hide', n.getAttribute('data-i18n-show') !== lang); });
+    notifyMain();
     listeners.forEach((fn) => { try { fn(lang); } catch (e) { /* ignore */ } });
   }
 
