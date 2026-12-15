@@ -26,6 +26,12 @@
    控制台面板（顶=机器底座+36px，整段距地毯≥40px，不足整体上移且不压机器）；标题区上移
    至 120/64px 留呼吸感；获奖记录「窗下家具化」（窗中轴居中、顶齐护墙板上缘、底距地毯
    24px）；首页按钮灯带底下方 20px、深底金边。
+   v1.5.5（2026-12-15 Zac 13:33 标注截图「放到上面如何？」）：首页按钮移入标题栏（标题右侧，
+   仅抽奖屏可见）；获奖记录优先右上墙面（紧贴上边、树星左侧、标题右侧、机器上方），
+   小窗空间不足时回退 v1.5.4 窗下家具化。
+   v1.5.6（2026-12-15 Zac 13:40 标注截图「放到这边然后做一个开关？」）：获奖记录改为「角落开关」——
+   标题栏右上角加奖杯按钮控制显隐（默认展开贴右上角：右缘距边 14px、顶距标题栏下 10px，
+   窄窗左缘避开机器右缘收缩宽度）；收起后树星完整可见。移除 v1.5.5 右上墙面/窗下双分支。
  */
 (function () {
   'use strict';
@@ -33,10 +39,19 @@
   // 图内锚点（占 1536x1024 的比例）
   var SOCKS = [[0.0352, 0.5111], [0.0762, 0.5148], [0.1139, 0.503]];
   var SCREEN = { l: 0.454, t: 0.30, w: 0.294, h: 0.304 }; // 轮盘区：居中于两壁灯之间，底边贴腰线上方（新基底 wall5_00001，2026-12-10）
+  // v1.5.6：获奖记录「角落开关」状态——标题栏奖杯按钮控制显隐，localStorage 记忆
+  var winnersOpen = true;
+  try { var _wo = localStorage.getItem('cl_winners_open'); if (_wo !== null) winnersOpen = (_wo === '1'); } catch (e) { }
 
   function layout() {
     var sec = document.getElementById('screen-draw');
     var m = document.getElementById('machine');
+    // v1.5.5：首页按钮已移入标题栏（Zac 13:33「放到上面」）——仅抽奖屏激活时可见
+    var elBackTb = document.getElementById('btn-back');
+    if (elBackTb) elBackTb.classList.toggle('hidden', !(sec && sec.classList.contains('active')));
+    // v1.5.6：获奖记录角落开关按钮同样仅抽奖屏可见
+    var elWinTb = document.getElementById('btn-winners');
+    if (elWinTb) elWinTb.classList.toggle('hidden', !(sec && sec.classList.contains('active')));
     if (!sec || !m || !sec.classList.contains('active')) return;
     var bg = sec.querySelector('.draw-bg');
     if (!bg) return;
@@ -71,50 +86,47 @@
     var carpetY = oy + 0.819 * h;                     // 地毯顶
     function hudLeft(el, x) { if (el) el.style.left = (x - dx) + 'px'; }
     function hudTop(el, y) { if (el) el.style.top = (y - dy) + 'px'; }
-    // 首页按钮：灯带底（图 y 0.125）下方 20px；深底金边样式见 scene-draw.css
-    var elBack = sec.querySelector('.back-btn');
-    hudLeft(elBack, ox + 0.012 * w);
-    hudTop(elBack, oy + 0.125 * h + 20);
-    // 标题区：标题机器顶上方 120px、副标题 64px——留出呼吸感，副标题不再贴机器顶框
-    var elLabel = sec.querySelector('.stage-label');
-    hudLeft(elLabel, stageCx);
-    hudTop(elLabel, mTop - 120);
-    var elSub = sec.querySelector('.stage-sub');
-    hudLeft(elSub, stageCx);
-    hudTop(elSub, mTop - 64);
+    // v1.5.8 标题灯牌化：label+sub 合成发光灯牌挂机器顶框——牌底对齐机器顶（吊耳装饰伸入框顶）
+    var elSign = sec.querySelector('.stage-sign');
+    if (elSign) {
+      hudLeft(elSign, stageCx);
+      hudTop(elSign, mTop - elSign.offsetHeight);
+    }
     // 控制台（B1）：统计条+按钮条合并为一块深玻璃金边面板，挂机器底座下方固定节奏。
     // 顶=机器底座+36px；整段距地毯顶不足 40px 时整体上移，但不压机器（≥8px）。
     var elConsole = sec.querySelector('.console-panel');
     if (elConsole) {
+      // v1.5.7：控制台宽度对齐机器屏幕宽（Zac 13:48「这个地方还可以优化」——窄浮板→整体控制台）。
+      // CSS min-width:max-content 兜底：机器比内容窄（小窗）时仍按内容撑开，不溢出。
+      elConsole.style.width = (SCREEN.w * w) + 'px';
       var ch = elConsole.offsetHeight;
-      var cTop = mBot + 36;
+      var cTop = mBot + 46; // v1.5.8 垂直节奏：机底+8px 金铭牌(~28px)+10px → 控制台，整列成一体
       var maxB = carpetY - 40;
-      if (ch && cTop + ch > maxB) cTop = Math.max(mBot + 8, maxB - ch);
+      var tight = false;
+      if (ch && cTop + ch > maxB) { cTop = Math.max(mBot + 8, maxB - ch); tight = true; }
+      // v1.5.8：垂直空间不足（小窗）控制台贴机器底座、铭牌无处可放 → 隐藏铭牌避免重叠
+      var elPlate = m.querySelector('.machine-plate');
+      if (elPlate) elPlate.style.display = tight ? 'none' : '';
       hudLeft(elConsole, stageCx);
       hudTop(elConsole, cTop);
     }
-    // 获奖记录「窗下家具化」：面板水平居中于窗中轴（图 x 0.2645），顶边对齐护墙板上缘
-    // （y 0.638=窗底）+12px，底边距地毯 24px；右缘避开控制台、左缘避开壁炉；
-    // 空间不足（<200px 宽或 <60px 高）时保留 CSS 兜底位。
+    // 获奖记录（v1.5.6 Zac 13:40「放到这边然后做一个开关」）：角落开关——标题栏奖杯按钮
+    // 控制显隐（winnersOpen）。展开时贴右上角：右缘距场景右 14px、顶距标题栏下 10px；
+    // 宽 264，窄窗下左缘避开机器右缘（+8px）收缩宽度、仍右对齐贴角。收起时整块 display:none。
     var elSide = sec.querySelector('.side-col');
-    if (elSide) {
-      var winCx = ox + 0.2645 * w;
-      var pTop = oy + 0.638 * h + 12;
-      var pCap = Math.min(oy + 0.819 * h - 24, bh - 12);
-      var obst = Infinity;
-      if (elConsole && elConsole.offsetWidth) obst = Math.min(obst, stageCx - elConsole.offsetWidth / 2 - 14);
-      var floorX = ox + 0.17 * w; // 壁炉右缘 + 余量
-      var pw = 264, px = winCx - pw / 2;
-      if (px < floorX) { pw = Math.max(200, Math.min(264, 2 * (winCx - floorX))); px = floorX; }
-      if (px + pw > obst) pw = Math.max(0, obst - px);
-      if (pw >= 200 && pCap - pTop >= 60) {
-        elSide.style.left = (px - dx) + 'px';
-        elSide.style.top = (pTop - dy) + 'px';
-        elSide.style.width = pw + 'px';
-        elSide.style.minWidth = pw + 'px'; // 压过 style.css .side-col min-width:280px
-        elSide.style.maxHeight = (pCap - pTop) + 'px';
-        elSide.style.right = 'auto';
-      }
+    if (elSide && winnersOpen) {
+      var mRight = ox + (SCREEN.l + SCREEN.w) * w; // 机器右缘（draw-bg 局部）
+      var rightX = bw - 14;
+      var pw = 264, px = rightX - pw;
+      if (px < mRight + 8) { px = mRight + 8; pw = Math.max(0, rightX - px); }
+      var topY = 10;
+      var capBot = bh - 14;
+      elSide.style.left = (px - dx) + 'px';
+      elSide.style.top = (topY - dy) + 'px';
+      elSide.style.width = pw + 'px';
+      elSide.style.minWidth = pw + 'px'; // 压过 style.css .side-col min-width:280px
+      elSide.style.maxHeight = Math.max(60, capBot - topY) + 'px';
+      elSide.style.right = 'auto';
     }
     // 通知 reel.js 等依赖测量的模块重算 canvas
     // v1.4.8 修复：原先派发 'resize' 会触发本模块自己的 resize 监听 → rAF 无限反馈环，
@@ -166,4 +178,54 @@
     layout(); syncSocks();
     if (++tries > 20) clearInterval(iv);
   }, 500);
+
+  // v1.5.6：获奖记录角落开关——标题栏奖杯按钮切换显隐，localStorage 记忆
+  function applyWinnersToggle() {
+    var side = document.querySelector('#screen-draw .side-col');
+    var btn = document.getElementById('btn-winners');
+    if (side) side.classList.toggle('hidden', !winnersOpen);
+    if (btn) { btn.classList.toggle('on', winnersOpen); btn.setAttribute('aria-pressed', winnersOpen ? 'true' : 'false'); }
+  }
+  var btnWinners = document.getElementById('btn-winners');
+  if (btnWinners) btnWinners.addEventListener('click', function () {
+    winnersOpen = !winnersOpen;
+    try { localStorage.setItem('cl_winners_open', winnersOpen ? '1' : '0'); } catch (e) { }
+    applyWinnersToggle();
+    layoutSoon();
+  });
+  applyWinnersToggle();
+
+  // v1.5.9 圣诞氛围：机器顶框彩灯串——灯泡节点一次性生成（flex space-between 自适应宽度），
+  // 红/金/绿循环＋负 animation-delay 错相形成流动 chase；纯装饰节点，不参与几何。
+  var BULB_COLORS = ['#ff6b57', '#ffd166', '#6ee7a0'];
+  (function buildGarland() {
+    var fg = document.querySelector('#screen-draw .frame-garland');
+    if (!fg || fg.children.length) return;
+    for (var i = 0; i < 15; i++) {
+      var b = document.createElement('i');
+      b.className = 'bulb';
+      var c = BULB_COLORS[i % 3];
+      b.style.background = 'radial-gradient(circle at 35% 30%, #fff 15%, ' + c + ' 50%, ' + c + ' 100%)';
+      b.style.boxShadow = '0 0 9px 2px ' + c + '55, 0 0 2px rgba(255,255,255,.45)';
+      b.style.animationDelay = (-i * 0.21).toFixed(2) + 's';
+      fg.appendChild(b);
+    }
+  })();
+
+  // v1.5.9 开奖金雪庆：仪式层关闭（揭晓完成或跳过）→ 抽奖屏金雪暴+灯牌增亮+彩灯闪 3s。
+  //  observer 监听 #ceremony class 变化，不侵入 ceremony.js/app.js；skip 分支同样覆盖。
+  var secDraw = document.getElementById('screen-draw');
+  var cerRoot = document.getElementById('ceremony');
+  function winCelebrate() {
+    if (!secDraw) return;
+    secDraw.classList.remove('cl-winfx');
+    void secDraw.offsetWidth;
+    secDraw.classList.add('cl-winfx');
+    setTimeout(function () { secDraw.classList.remove('cl-winfx'); }, 3000);
+  }
+  if (cerRoot && secDraw) {
+    new MutationObserver(function () {
+      if (cerRoot.classList.contains('hidden')) winCelebrate();
+    }).observe(cerRoot, { attributes: true, attributeFilter: ['class'] });
+  }
 })();

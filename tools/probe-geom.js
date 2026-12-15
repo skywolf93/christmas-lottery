@@ -49,13 +49,20 @@ function collect() {
     gifts: [0.771, 0.7625, 0.929, 0.875],
     rug: [0.23, 0.819, 0.77, 0.98],
     machine: [0.454, 0.30, 0.748, 0.604],
-    wains: [0, 0.63, 1, 0.63]
+    wains: [0, 0.63, 1, 0.63],
+    star: [0.855, 0.08, 0.965, 0.27]
   };
   function z2v(z) { return { l: sr.left + ox + z[0] * w, t: sr.top + oy + z[1] * h, r: sr.left + ox + z[2] * w, b: sr.top + oy + z[3] * h }; }
   function R(sel) { var el = sec.querySelector(sel); if (!el) return null; var r = el.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom, cx: (r.left + r.right) / 2, w: r.width, h: r.height }; }
   var out = { vw: innerWidth, vh: innerHeight, stageCx: sr.left + ox + (0.454 + 0.147) * w, zones: {}, els: {} };
   for (var k in Z) out.zones[k] = z2v(Z[k]);
-  ['#machine', '.back-btn', '.stage-label', '.stage-sub', '.draw-controls', '.stats-row', '.console-panel', '.side-col', '.winners-panel'].forEach(function (sel) { out.els[sel] = R(sel); });
+  ['#machine', '.stage-label', '.stage-sub', '.draw-controls', '.stats-row', '.console-panel', '.side-col', '.winners-panel', '.stage-sign', '.machine-plate'].forEach(function (sel) { out.els[sel] = R(sel); });
+  var bbEl = document.getElementById('btn-back');
+  if (bbEl) { var br = bbEl.getBoundingClientRect(); var bcs = getComputedStyle(bbEl); out.els['#btn-back'] = { l: br.left, t: br.top, r: br.right, b: br.bottom, cx: (br.left + br.right) / 2, w: br.width, h: br.height, vis: bcs.display !== 'none' && br.width > 0 }; } else { out.els['#btn-back'] = null; }
+  var bwEl = document.getElementById('btn-winners');
+  if (bwEl) { var bwr = bwEl.getBoundingClientRect(); var bwcs = getComputedStyle(bwEl); out.els['#btn-winners'] = { l: bwr.left, t: bwr.top, r: bwr.right, b: bwr.bottom, cx: (bwr.left + bwr.right) / 2, w: bwr.width, h: bwr.height, vis: bwcs.display !== 'none' && bwr.width > 0, on: bwEl.classList.contains('on') }; } else { out.els['#btn-winners'] = null; }
+  out.backInDraw = !!sec.querySelector('.back-btn');
+  out.geo = { bw: bw, bh: bh, s: s, w: w, h: h, ox: ox, oy: oy, srTop: sr.top, srLeft: sr.left };
   out.tagCount = sec.querySelectorAll('#sock-tags .sock-tag:not(.hidden)').length;
   return out;
 }
@@ -100,6 +107,12 @@ async function main() {
   await evalJs(`(()=>{const ul=document.getElementById('winner-list');const names=['Ann','Bo','Cid','Dee','Eve'];for(let i=0;i<5;i++){const li=document.createElement('li');li.className='gold';li.innerHTML='<span class="w-round">#'+(i+1)+'</span><span class="w-name">'+names[i]+'</span><span class="w-time">12:0'+i+'</span>';ul.appendChild(li);}return ul.children.length})()`);
   await sleep(400);
 
+  // v1.5.6 角落开关测试：默认展开 → 点按钮收起（side-col 隐藏、按钮灭）→ 再点展开（按钮亮）
+  const togR = await evalJs(`(()=>{const side=document.querySelector('#screen-draw .side-col');const btn=document.getElementById('btn-winners');const d0=side.classList.contains('hidden');btn.click();const d1=side.classList.contains('hidden');const on1=btn.classList.contains('on');btn.click();const d2=side.classList.contains('hidden');const on2=btn.classList.contains('on');return{defaultHidden:d0,afterOff:d1,offOn:on1,afterOn:d2,onOn:on2}})()`);
+  if (!(togR.defaultHidden === false && togR.afterOff === true && togR.offOn === false && togR.afterOn === false && togR.onOn === true)) { log('TOGGLE_TEST_FAIL', JSON.stringify(togR)); cleanup(); clearTimeout(HARD); process.exit(1); }
+  log('toggle OK: default-open, off hides, on shows');
+  await sleep(300);
+
   const SIZES = [[2560, 1388], [1920, 1080], [1366, 768], [1024, 640]];
   let fails = 0;
   for (const [W, H] of SIZES) {
@@ -111,11 +124,10 @@ async function main() {
     const ck = (name, cond) => checks.push([name, !!cond]);
     // 回归：机器仍锚定在图内机器区
     ck('machine@zone', near(E['#machine'].l, Zz.machine.l, 4) && near(E['#machine'].t, Zz.machine.t, 4) && near(E['#machine'].r, Zz.machine.r, 4) && near(E['#machine'].b, Zz.machine.b, 4));
-    // 首页按钮：左上墙面，不碰窗/灯带/壁炉
-    ck('back!win', !inter(E['.back-btn'], Zz.win));
-    ck('back!garland', !inter(E['.back-btn'], Zz.garland));
-    ck('back!fire', !inter(E['.back-btn'], Zz.fire));
-    ck('back!side', !inter(E['.back-btn'], E['.side-col']));
+    // 首页按钮（v1.5.5）：已移入标题栏（标题右侧），仅抽奖屏可见
+    const bb = E['#btn-back'];
+    ck('back@titlebar', !!bb && bb.vis && bb.t >= 2 && bb.b <= 44 && bb.l >= 80 && bb.l <= g.vw * 0.5);
+    ck('back!inDraw', !g.backInDraw);
     // 标题/副标题：机器中轴上方，不压机器/壁灯/窗
     ck('label@axis', near(E['.stage-label'].cx, g.stageCx, 3));
     ck('label!machine', !inter(E['.stage-label'], Zz.machine));
@@ -130,17 +142,13 @@ async function main() {
     ck('ctl clean', !inter(E['.draw-controls'], Zz.machine) && !inter(E['.draw-controls'], Zz.treeTop) && !inter(E['.draw-controls'], Zz.gifts) && !inter(E['.draw-controls'], Zz.win) && !inter(E['.draw-controls'], Zz.fire));
     ck('stats@axis', near(E['.stats-row'].cx, g.stageCx, 3));
     ck('stats clean', !inter(E['.stats-row'], Zz.machine) && !inter(E['.stats-row'], Zz.treeTop) && !inter(E['.stats-row'], Zz.gifts) && !inter(E['.stats-row'], Zz.win) && !inter(E['.stats-row'], Zz.fire));
-    // 获奖记录：不压机器/壁灯/窗/树/礼物/控制条/统计条；底不越地毯(软)+不出屏
+    // 获奖记录（v1.5.6 角落开关，展开态）：贴右上角、不压机器（窄窗收缩宽度避开）、不压控制台/统计、不出屏。
+    // 树星/壁灯/树冠等背景区在展开态允许被遮——开关收起即完整可见（见上方 toggle 测试）。
     const side = E['.side-col'];
     ck('side!machine', !inter(side, Zz.machine));
-    ck('side!sconces', !inter(side, Zz.sconceL) && !inter(side, Zz.sconceR));
-    ck('side!win', !inter(side, Zz.win));
-    ck('side!tree', !inter(side, Zz.tree));
-    ck('side!gifts', !inter(side, Zz.gifts));
     ck('side!ctl/stats', !inter(side, E['.draw-controls']) && !inter(side, E['.stats-row']));
-    ck('side above rug', side.b <= Math.min(Zz.rug.t, g.vh - 4) + 8);
-    ck('side in screen', side.r <= g.vw - 2 && side.t >= 46 && side.l >= 2);
-    // v1.5.4：控制台节奏/标题呼吸感/首页按钮灯带对齐/记录面板窗轴居中
+    ck('side in screen', side.r <= g.vw - 2 && side.t >= 46 && side.l >= 2 && side.b <= g.vh - 2);
+    // v1.5.4：控制台节奏/标题呼吸感；v1.5.5 记录面板位置断言见下方分支
     const con = E['.console-panel'];
     ck('console@axis', near(con.cx, g.stageCx, 3));
     ck('console!machine', !inter(con, Zz.machine));
@@ -148,12 +156,17 @@ async function main() {
     ck('console on rug', con.b <= Zz.rug.t + 2);
     ck('console in screen', con.b <= g.vh - 4 && con.t >= 50);
     ck('stats-ctl 20px', near(E['.draw-controls'].t - E['.stats-row'].b, 20, 6));
-    ck('back@garland+20', near(E['.back-btn'].t, Zz.garland.b + 20, 6));
-    ck('label@mtop-120', near(E['.stage-label'].t, Zz.machine.t - 120, 6));
-    ck('sub@mtop-64', near(E['.stage-sub'].t, Zz.machine.t - 64, 6));
+    ck('sign@mtop', near(E['.stage-sign'].b, Zz.machine.t, 8)); ck('plate ok', E['.machine-plate'].w === 0 || (E['.machine-plate'].t >= Zz.machine.b && !inter(E['.machine-plate'], E['.console-panel'])));
+    ck('sub in sign', E['.stage-sub'].t >= E['.stage-sign'].t && E['.stage-sub'].b <= E['.stage-sign'].b);
     ck('label-sub gap', E['.stage-sub'].t - E['.stage-label'].b >= 10);
-    ck('side@wains', side.t - Zz.wains.t >= 6 && side.t - Zz.wains.t <= 34);
-    ck('side@win-axis', Math.abs(side.cx - (Zz.win.l + Zz.win.r) / 2) <= 8);
+    // v1.5.6：角落位置——右缘距视口右 ~14px、顶距场景顶 ~10px、宽 200~264；开关按钮在标题栏右上角且开启态、不压树星
+    const G = g.geo;
+    const bwBtn = E['#btn-winners'];
+    ck('winBtn@titlebar', !!bwBtn && bwBtn.vis && bwBtn.t >= 2 && bwBtn.b <= 44 && bwBtn.l >= g.vw * 0.55);
+    ck('winBtn on', !!bwBtn && bwBtn.on);
+    ck('side@corner-right', near(side.r, g.vw - 14, 18));
+    ck('side@corner-top', near(side.t, G.srTop + 10, 12));
+    ck('side width', side.w >= 200 && side.w <= 266);
     // 截图存证
     const shot = await send('Page.captureScreenshot', { format: 'jpeg', quality: 80 });
     fs.writeFileSync(path.join(OUT, `geom_${W}x${H}.jpg`), Buffer.from(shot.result.data, 'base64'));
@@ -161,7 +174,7 @@ async function main() {
     const bad = checks.filter(x => !x[1]);
     fails += bad.length;
     log(`--- ${W}x${H}: ${checks.length - bad.length}/${checks.length} PASS` + (bad.length ? ' FAIL: ' + bad.map(b => b[0]).join(', ') : ''));
-    log(`    back=[${E['.back-btn'].l.toFixed(0)},${E['.back-btn'].t.toFixed(0)}-${E['.back-btn'].r.toFixed(0)},${E['.back-btn'].b.toFixed(0)}] side=[${side.l.toFixed(0)},${side.t.toFixed(0)}-${side.r.toFixed(0)},${side.b.toFixed(0)}] con=[${con.l.toFixed(0)},${con.t.toFixed(0)}-${con.r.toFixed(0)},${con.b.toFixed(0)}] rugGap=${(Zz.rug.t - con.b).toFixed(0)} axis=${g.stageCx.toFixed(0)} tags=${g.tagCount}`);
+    log(`    tb=[${bb ? bb.l.toFixed(0) + ',' + bb.t.toFixed(0) : 'null'}] winBtn=[${bwBtn ? bwBtn.l.toFixed(0) + ',' + bwBtn.t.toFixed(0) : 'null'}] side=[${side.l.toFixed(0)},${side.t.toFixed(0)}-${side.r.toFixed(0)},${side.b.toFixed(0)}] w=${side.w.toFixed(0)} con=[${con.l.toFixed(0)},${con.t.toFixed(0)}-${con.r.toFixed(0)},${con.b.toFixed(0)}] axis=${g.stageCx.toFixed(0)} tags=${g.tagCount}`);
   }
 
   try { ws.close(); } catch (e) { }

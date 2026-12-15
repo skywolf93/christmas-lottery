@@ -338,7 +338,13 @@ main { position: fixed; inset: 46px 0 0 0; z-index: 10; }
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 .btn.ghost:hover { border-color: var(--gold); box-shadow: 0 4px 18px rgba(245, 197, 66, 0.22); }
-.btn.ghost.danger { color: #ff9ba3; border-color: rgba(230, 57, 70, 0.5); }
+.btn.ghost.danger {
+  /* v1.5.8 重置降级（Zac 批准）：显式压过 .btn.danger 的实心红渐变（同优先级靠后覆盖的 bug），
+     回到描边红——开始抽奖保持唯一高饱和焦点 */
+  background: rgba(48, 16, 24, 0.6);
+  color: #ff9ba3; border-color: rgba(230, 57, 70, 0.5);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
 .btn.ghost.danger:hover { border-color: var(--red); box-shadow: 0 4px 18px rgba(230, 57, 70, 0.3); }
 .btn.primary { box-shadow: 0 8px 26px rgba(245, 197, 66, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -2px 0 rgba(122, 78, 0, 0.4); }
 .btn.danger {
@@ -862,7 +868,7 @@ body.exiting { animation: appExit 0.34s ease forwards; }
   50% { text-shadow: 0 0 18px rgba(245, 197, 66, 0.95); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .machine-lamps, .machine-glass::before, .reel-frame::before, .reel-frame::after, #machine.st-win .machine-marquee, #machine.st-idle .machine-marquee { animation: none !important; }
+  .machine-lamps, .machine-glass::before, .reel-frame::before, .reel-frame::after, #machine.st-win .machine-marquee, #machine.st-idle .machine-marquee, #screen-draw .stage-label, #screen-draw .amb-snow, #screen-draw .amb-sweep { animation: none !important; }
 }
 
 /* v1.2.3 Genesys Matrix Christmas logo */

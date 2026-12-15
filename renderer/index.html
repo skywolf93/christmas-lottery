@@ -40,8 +40,10 @@
   <div class="tb-left">
     <span class="tb-logo"><img class="tb-logo-img" src="assets/genesys-christmas-mark.svg" alt="Genesys Matrix"></span>
     <span class="tb-title">圣诞抽奖 <em>Christmas Lucky Draw</em></span>
+    <button id="btn-back" class="btn ghost small back-btn hidden"><svg class="ic"><use href="#i-home"/></svg><span class="btn-label">首页</span></button>
   </div>
   <div class="tb-right">
+    <button id="btn-winners" class="tb-btn hidden" title="获奖记录 显示/隐藏" aria-label="获奖记录开关" aria-pressed="true"><svg class="ic"><use href="#i-trophy"/></svg></button>
     <button id="btn-sound" class="tb-btn" title="声音开关 (M)" aria-label="声音开关"><svg class="ic"><use id="use-sound" href="#i-sound"/></svg></button>
     <button id="btn-fullscreen" class="tb-btn" title="全屏 (F11)" aria-label="全屏"><svg class="ic"><use id="use-fs" href="#i-fullscreen"/></svg></button>
     <span class="tb-sep"></span>
@@ -136,12 +138,18 @@
   <!-- ══ 抽奖屏 ══ -->
   <section id="screen-draw" class="screen">
     <div class="draw-bg" aria-hidden="true"><img src="assets/livingroom-bg.webp" alt=""></div>
+    <!-- v1.5.9 全场飘雪：背景画之上、物件层之下，两层错速斜落 -->
+    <div id="draw-snow" aria-hidden="true"><span class="ds-a"></span><span class="ds-b"></span></div>
+    <!-- v1.5.9 开奖金雪庆：仪式关闭后 2.6s 金雪暴＋灯牌增亮＋彩灯闪 -->
+    <div id="win-snow" aria-hidden="true"></div>
     <div class="draw-layout">
       <div class="stage-col">
-        <button id="btn-back" class="btn ghost small back-btn"><svg class="ic"><use href="#i-home"/></svg><span class="btn-label">首页</span></button>
         <div class="panel glass stage-panel">
-          <div id="stage-label" class="stage-label">准备好了吗？</div>
-          <div id="stage-sub" class="stage-sub">点击「开始抽奖」，抽出第一位幸运儿</div>
+          <div class="stage-sign" id="stage-sign">
+            <i class="sign-snow" aria-hidden="true"></i>
+            <div id="stage-label" class="stage-label">准备好了吗？</div>
+            <div id="stage-sub" class="stage-sub">点击「开始抽奖」，抽出第一位幸运儿</div>
+          </div>
           <div id="machine" class="machine st-idle">
             <img class="machine-cabinet" src="assets/machine-cabinet.svg" alt="" aria-hidden="true">
             <div id="machine-marquee" class="machine-marquee">LUCKY DRAW</div>
@@ -151,14 +159,20 @@
             <div id="reel-frame" class="reel-frame">
               <canvas id="reel"></canvas>
               <div class="reel-glow"></div>
+              <div class="reel-amb" aria-hidden="true"><span class="amb-snow"></span><span class="amb-sweep"></span></div>
               <div class="reel-pointer left">▶</div>
               <div class="reel-pointer right">◀</div>
             </div>
             <div class="machine-glass" aria-hidden="true"></div>
+            <!-- v1.5.9 顶框彩灯串（灯泡节点由 scene-draw.js 生成） -->
+            <div class="frame-garland" aria-hidden="true"></div>
             <div class="machine-plate" aria-hidden="true">MERRY CHRISTMAS &amp; GOOD LUCK</div>
           </div>
         </div>
         <div class="console-panel" id="console-panel">
+          <!-- v1.5.9 礼物盒：坐控制台顶边铭牌两侧（机器底角节奏） -->
+          <i class="c-gift gl g-red lg" aria-hidden="true"></i><i class="c-gift gl g-green sm" aria-hidden="true"></i>
+          <i class="c-gift gr g-green lg" aria-hidden="true"></i><i class="c-gift gr g-red sm" aria-hidden="true"></i>
           <div class="stats-row">
             <div class="stat glass"><span class="stat-num" id="stat-pool">0</span><span class="stat-cap">待抽</span></div>
             <div class="stat glass"><span class="stat-num" id="stat-drawn">0</span><span class="stat-cap">已抽</span></div>
@@ -216,6 +230,7 @@
     <div class="snowman sm-l"><span class="sn-arm a-l"></span><span class="sn-arm a-r"></span></div>
     <div class="snowman sm-r"><span class="sn-arm a-l"></span><span class="sn-arm a-r"></span></div>
   </div>
+  <div class="cer-goldsnow" aria-hidden="true"></div>
   <div class="cer-snow cer-snow-near" aria-hidden="true"></div>
   <div class="cer-flash" id="cer-flash" aria-hidden="true"></div>
   <div class="cer-skip" id="cer-skip" aria-hidden="true">点击任意处或按空格跳过</div>

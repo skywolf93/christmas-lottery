@@ -76,8 +76,11 @@ window.Reel = (() => {
       if (!isCenter && !idleEmblem) alpha *= 0.78;     // 非中心列压暗，突出主名
       if (alpha <= 0.01) continue;
 
-      let fs = baseFont * scale * (isCenter ? 1.18 : 1) * (idleEmblem ? 1.9 : 1);
-      if (idleEmblem) y += Math.sin(idlePhase * 2.2) * 3; // 待机徽记轻浮沉
+      let fs = baseFont * scale * (isCenter ? 1.18 : 1) * (idleEmblem ? 2.7 : 1);
+      if (idleEmblem) {
+        fs *= 1 + Math.sin(idlePhase * 5.5) * 0.05;       // v1.5.8 呼吸：~4.5s 周期微缩放
+        y += Math.sin(idlePhase * 2.2) * 3;               // 轻浮沉
+      }
       if (isCenter) {
         // 自适应字号：长名字按比例缩，杜绝裁切出窗
         ctx.font = `900 ${fs}px "Segoe UI","Microsoft YaHei",sans-serif`;
@@ -109,7 +112,7 @@ window.Reel = (() => {
 
       if (isCenter || idleEmblem) {
         ctx.shadowColor = 'rgba(245,197,66,0.95)';
-        ctx.shadowBlur = 22 * scale;
+        ctx.shadowBlur = idleEmblem ? (26 + Math.sin(idlePhase * 5.5) * 10) * scale : 22 * scale; // 待机徽记呼吸光晕
         ctx.fillStyle = '#ffe08a';
         ctx.fillText(text, W / 2, y);
         ctx.shadowBlur = 0;
