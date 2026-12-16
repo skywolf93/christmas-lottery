@@ -29,7 +29,7 @@ Click **More info** → **Run anyway** to proceed.
 
 ## 📺 Screenshots
 
-![Home screen](docs/images/home-zh.png)
+![Home screen](docs/images/home-en.png)
 
 ## 🛠 Tech
 
