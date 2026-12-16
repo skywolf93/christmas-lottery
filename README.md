@@ -31,6 +31,10 @@ Click **More info** → **Run anyway** to proceed.
 
 ![Home screen](docs/images/home-en.png)
 
+## 💛 Support
+
+If Christmas Lucky Draw brings a little festive joy to your holidays, you can [buy me a coffee ☕](https://buymeacoffee.com/skywolf) — it keeps this open-source project going.
+
 ## 🛠 Tech
 
 Electron 33 · electron-builder 25 · vanilla-JS renderer (no framework) · WebP assets

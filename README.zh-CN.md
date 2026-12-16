@@ -31,6 +31,10 @@
 
 ![主界面](docs/images/home-zh.png)
 
+## 💛 支持
+
+如果这个应用给你的节日添了一点乐趣，欢迎[请我喝杯咖啡 ☕](https://buymeacoffee.com/skywolf)——支持这个开源项目持续更新。
+
 ## 🛠 技术栈
 
 Electron 33 · electron-builder 25 · 原生 JS 渲染（无框架）· WebP 资产
